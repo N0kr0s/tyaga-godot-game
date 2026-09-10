@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://doydsj4qad4xy"]
+
+[ext_resource type="Script" uid="uid://ctb14u7eqelvw" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://c4e84syda84i8" path="res://scripts/texture_rect.gd" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://1tsu8i154gnb" path="res://scripts/logout_button.gd" id="3_sugp2"]
+
+[node name="Control" type="Control" unique_id=712634907 node_paths=PackedStringArray("label1", "label2")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_0wfyh")
+label1 = NodePath("MarginContainer/VBoxContainer/MarginContainer2/Label")
+label2 = NodePath("MarginContainer/VBoxContainer/MarginContainer3/Label")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=563218734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1548736547]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1181642322]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = -279
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=897879025]
+layout_mode = 2
+script = ExtResource("2_sugp2")
+
+[node name="MarginContainer4" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1534513159]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 112
+theme_override_constants/margin_top = 471
+theme_override_constants/margin_right = 144
+theme_override_constants/margin_bottom = 0
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer4" unique_id=306495939]
+layout_mode = 2
+theme_override_font_sizes/font_size = 127
+text = "Logout"
+script = ExtResource("3_sugp2")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=271735785]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 783
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = -376
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2" unique_id=116809662]
+layout_mode = 2
+theme_override_font_sizes/font_size = 150
+text = "Name: N0kros"
+horizontal_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1597171667]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 112
+theme_override_constants/margin_top = 471
+theme_override_constants/margin_right = 144
+theme_override_constants/margin_bottom = 0
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer3" unique_id=2137458509]
+layout_mode = 2
+theme_override_font_sizes/font_size = 127
+text = "Scores: 1000"
+horizontal_alignment = 1

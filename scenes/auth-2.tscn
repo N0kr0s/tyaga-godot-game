@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bsa3ltqwsntgy"]
+
+[ext_resource type="Script" uid="uid://c1mqyvs2gkv86" path="res://scripts/auth.gd" id="1_ro4lu"]
+
+[node name="Control" type="Control" unique_id=2133372014 node_paths=PackedStringArray("auth_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ro4lu")
+auth_button = NodePath("MarginContainer/VBoxContainer/MarginContainer/Button")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=622255528]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1662815471]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=158307843]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 1000
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 1000
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=1764810260]
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "Войти через Telegram"

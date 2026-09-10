@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://xik502a80dsm"]
+
+[ext_resource type="Texture2D" uid="uid://dw7niiaot4nq6" path="res://tiles-2.png" id="1_shrtn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8dk44"]
+atlas = ExtResource("1_shrtn")
+region = Rect2(138, 434, 268, 289)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npxjw"]
+atlas = ExtResource("1_shrtn")
+region = Rect2(573, 131, 367, 243)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pufym"]
+atlas = ExtResource("1_shrtn")
+region = Rect2(1098, 87, 299, 289)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rrfk"]
+atlas = ExtResource("1_shrtn")
+region = Rect2(1582, 139, 276, 249)
+
+[node name="lower_menu" type="HBoxContainer" unique_id=2114950393]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer4" type="MarginContainer" parent="." unique_id=1075263493]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer4" unique_id=1613429963]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_8dk44")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=272941354]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = -15
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer" unique_id=1951662048]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_npxjw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1181564913]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer2" unique_id=1707203826]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_pufym")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MarginContainer3" type="MarginContainer" parent="." unique_id=1447587097]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer3" unique_id=590570883]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_0rrfk")
+ignore_texture_size = true
+stretch_mode = 5
