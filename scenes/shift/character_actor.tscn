@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shift/character_actor.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/shift/impatience.gd" id="impatience"]
+[ext_resource type="Resource" path="res://assets/shift/appearances/01.tres" id="appearance"]
+
+[sub_resource type="Gradient" id="ShadowGradient"]
+colors = PackedColorArray(0.06, 0.03, 0.04, 0.4, 0.06, 0.03, 0.04, 0)
+[sub_resource type="GradientTexture2D" id="Shadow"]
+gradient = SubResource("ShadowGradient")
+width = 128
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+[sub_resource type="Animation" id="Arrive"]
+resource_name = "arrive"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath(":travel_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.65, 0.85, 1),
+"transitions": PackedFloat32Array(2, 0.65, 0.6, 2, 1),
+"update": 0,
+"values": [0.0, 0.32, 0.9, 1.015, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(":gait_phase")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.4, 0.7, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
+"update": 0,
+"values": [0.0, 0.05, 0.38, 0.76, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(":travel_lean")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.65, 0.85, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.0, 6.0, 3.0, -2.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Gesture/Walk:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.65, 0.85, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.97, 1.04), Vector2(1.025, 0.975), Vector2(1.04, 0.96), Vector2(1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/path = NodePath(".")
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3, 0.67),
+"values": [{"method": &"step", "args": []}, {"method": &"step", "args": []}]
+}
+
+[sub_resource type="Animation" id="Leave"]
+resource_name = "leave"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath(":travel_progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.28, 0.65, 1),
+"transitions": PackedFloat32Array(2, 0.65, 0.6, 2, 1),
+"update": 0,
+"values": [0.0, -0.025, 0.08, 0.6, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(":gait_phase")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.14, 0.4, 0.7, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
+"update": 0,
+"values": [0.0, 0.05, 0.38, 0.76, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(":travel_lean")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.28, 0.65, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.0, -4.0, 9.0, 6.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Gesture/Walk:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.28, 0.65, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 0.94), Vector2(0.96, 1.05), Vector2(1.02, 0.98), Vector2(1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/path = NodePath(".")
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3, 0.67),
+"values": [{"method": &"step", "args": []}, {"method": &"step", "args": []}]
+}
+
+[sub_resource type="Animation" id="IdleAnimation"]
+resource_name = "idle"
+length = 1.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(":idle_phase")
+tracks/0/interp = 1
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="MotionLibrary"]
+_data = {
+&"arrive": SubResource("Arrive"),
+&"leave": SubResource("Leave")
+}
+
+[sub_resource type="AnimationLibrary" id="IdleLibrary"]
+_data = {
+&"idle": SubResource("IdleAnimation")
+}
+
+
+[node name="CharacterActor" type="Node2D"]
+script = ExtResource("script")
+appearance = ExtResource("appearance")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = SubResource("Shadow")
+scale = Vector2(1.25, 0.6)
+
+[node name="Gesture" type="Node2D" parent="."]
+position = Vector2(0, -330)
+
+[node name="Walk" type="Node2D" parent="Gesture"]
+
+[node name="Idle" type="Node2D" parent="Gesture/Walk"]
+
+[node name="Impatience" type="Node2D" parent="Gesture/Walk/Idle"]
+script = ExtResource("impatience")
+
+[node name="Sprite" type="Sprite2D" parent="Gesture/Walk/Idle/Impatience"]
+centered = false
+
+[node name="Motion" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("MotionLibrary")}
+
+[node name="Idle" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("IdleLibrary")}
+

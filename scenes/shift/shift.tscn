@@ -1,0 +1,510 @@
+[gd_scene format=3 uid="uid://p4lkhcxegqw"]
+
+[ext_resource type="PackedScene" path="res://scenes/shift/audio.tscn" id="audio"]
+[ext_resource type="Resource" path="res://data/shift/case_01.tres" id="case0"]
+[ext_resource type="Resource" path="res://data/shift/case_02.tres" id="case1"]
+[ext_resource type="Resource" path="res://data/shift/case_03.tres" id="case2"]
+[ext_resource type="Resource" path="res://data/shift/case_04.tres" id="case3"]
+[ext_resource type="Resource" path="res://data/shift/case_05.tres" id="case4"]
+[ext_resource type="Resource" path="res://data/shift/case_06.tres" id="case5"]
+[ext_resource type="Resource" path="res://data/shift/case_07.tres" id="case6"]
+[ext_resource type="Resource" path="res://data/shift/case_08.tres" id="case7"]
+[ext_resource type="Resource" path="res://data/shift/case_09.tres" id="case8"]
+[ext_resource type="Resource" path="res://data/shift/case_10.tres" id="case9"]
+[ext_resource type="Resource" path="res://data/shift/case_11.tres" id="case10"]
+[ext_resource type="Resource" path="res://data/shift/case_12.tres" id="case11"]
+[ext_resource type="Script" uid="uid://d3m0emevdb413" path="res://scripts/shift/customer_case.gd" id="case_script"]
+[ext_resource type="PackedScene" path="res://scenes/shift/environment.tscn" id="environment"]
+[ext_resource type="Script" uid="uid://cyxw4m4334me5" path="res://scripts/shift/gesture_controller.gd" id="gesture"]
+[ext_resource type="PackedScene" uid="uid://okq7buxgk7bq" path="res://scenes/shift/inspection.tscn" id="inspection"]
+[ext_resource type="Script" uid="uid://7lox42he8sdx" path="res://scripts/shift/pause_input.gd" id="pause_script"]
+[ext_resource type="PackedScene" path="res://scenes/shift/shift_report.tscn" id="report"]
+[ext_resource type="Script" path="res://scripts/shift/online_shift.gd" id="script"]
+[ext_resource type="PackedScene" uid="uid://b72sdlrun73ai" path="res://scenes/shift/shop.tscn" id="shop"]
+[ext_resource type="Theme" uid="uid://cenh6o8svxm3u" path="res://assets/shift/ui/theme.tres" id="theme"]
+
+[ext_resource type="Texture2D" path="res://assets/shift/ui/mood_sheet.svg" id="mood_sheet"]
+[ext_resource type="Script" path="res://scripts/shift/mood.gd" id="mood_script"]
+
+
+[ext_resource type="Texture2D" path="res://tiles-3.png" id="tiles"]
+
+
+[ext_resource type="Script" path="res://scripts/shift/game_api.gd" id="game_api"]
+
+[sub_resource type="AtlasTexture" id="GearIcon"]
+atlas = ExtResource("tiles")
+region = Rect2(596, 43, 157, 157)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="CashIcon"]
+atlas = ExtResource("tiles")
+region = Rect2(208, 546, 160, 140)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Happy"]
+atlas = ExtResource("mood_sheet")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Impatient"]
+atlas = ExtResource("mood_sheet")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Angry"]
+atlas = ExtResource("mood_sheet")
+region = Rect2(512, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(0.985, 0.975, 0.94, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.80, 0.83, 0.87, 1)
+
+[node name="Shift" type="Control" unique_id=1047638855]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+customers = Array[ExtResource("case_script")]([ExtResource("case0"), ExtResource("case1"), ExtResource("case2"), ExtResource("case3"), ExtResource("case4"), ExtResource("case5"), ExtResource("case6"), ExtResource("case7"), ExtResource("case8"), ExtResource("case9"), ExtResource("case10"), ExtResource("case11")])
+
+[node name="Shop" parent="." unique_id=1581940552 instance=ExtResource("shop")]
+layout_mode = 1
+
+[node name="Inspection" parent="." unique_id=1701228828 instance=ExtResource("inspection")]
+visible = false
+layout_mode = 1
+
+[node name="Environment" parent="." unique_id=946872266 instance=ExtResource("environment")]
+
+[node name="Audio" parent="." unique_id=1116447461 instance=ExtResource("audio")]
+
+[node name="Gestures" type="Node" parent="." unique_id=76245501]
+script = ExtResource("gesture")
+
+[node name="GapTimer" type="Timer" parent="." unique_id=177832417]
+one_shot = true
+
+[node name="ReactionTimer" type="Timer" parent="." unique_id=1579177995]
+one_shot = true
+
+[node name="TransferTimer" type="Timer" parent="." unique_id=1981982603]
+one_shot = true
+
+[node name="AngryHoldTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HintTimer" type="Timer" parent="." unique_id=1769092831]
+one_shot = true
+
+[node name="PauseInput" type="Node" parent="." unique_id=1852453486]
+process_mode = 3
+script = ExtResource("pause_script")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=568594906]
+process_mode = 3
+layer = 20
+
+[node name="Shell" type="Control" parent="UI" unique_id=276825358]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+theme = ExtResource("theme")
+
+[node name="Mood" type="TextureRect" parent="UI/Shell"]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 84.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = SubResource("Happy")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("mood_script")
+emotions = Array[Texture2D]([SubResource("Happy"), SubResource("Impatient"), SubResource("Angry")])
+
+[node name="MoneyPaper" type="Panel" parent="UI/Shell" unique_id=101228324]
+layout_mode = 0
+offset_left = 1004.0
+offset_top = 20.0
+offset_right = 1184.0
+offset_bottom = 71.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="Money" type="Label" parent="UI/Shell" unique_id=1663295412]
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 25.0
+offset_right = 1168.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0.20, 0.24, 0.29, 1)
+theme_override_font_sizes/font_size = 28
+text = "0 ₽"
+horizontal_alignment = 2
+
+[node name="PauseButton" type="Button" parent="UI/Shell" unique_id=929028714]
+layout_mode = 0
+offset_left = 1202.0
+offset_top = 20.0
+offset_right = 1259.0
+offset_bottom = 71.0
+text = ""
+icon = SubResource("GearIcon")
+expand_icon = true
+theme_override_constants/icon_max_width = 32
+
+[node name="Status" type="Label" parent="UI/Shell" unique_id=578493366]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 24.0
+offset_right = 985.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="UI/Shell" unique_id=1261879840]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 660.0
+offset_right = 1250.0
+offset_bottom = 698.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "← отказ   ·   → продажа   ·   ↓ документ     /     A · D · S"
+horizontal_alignment = 2
+
+[node name="SwipeHint" type="Label" parent="UI/Shell" unique_id=1914196925]
+visible = false
+layout_mode = 0
+offset_left = 520.0
+offset_top = 535.0
+offset_right = 1020.0
+offset_bottom = 605.0
+theme_override_colors/font_color = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 40
+text = "ПРОДАТЬ →"
+horizontal_alignment = 1
+
+[node name="Notice" type="Panel" parent="UI/Shell" unique_id=953882782]
+visible = false
+layout_mode = 0
+offset_left = 580.0
+offset_top = 481.0
+offset_right = 1230.0
+offset_bottom = 641.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="Title" type="Label" parent="UI/Shell/Notice" unique_id=1050356443]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 630.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.20, 0.24, 0.29, 1)
+theme_override_font_sizes/font_size = 18
+text = "ПРОДАЖА"
+
+[node name="Text" type="Label" parent="UI/Shell/Notice" unique_id=1662919788]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 43.0
+offset_right = 630.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(0.20, 0.24, 0.29, 1)
+theme_override_font_sizes/font_size = 24
+text = "+150 ₽"
+autowrap_mode = 2
+
+[node name="Start" type="Control" parent="UI/Shell" unique_id=207941857]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="UI/Shell/Start" unique_id=853252719]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.025, 0.04, 0.65)
+
+[node name="Title" type="Label" parent="UI/Shell/Start" unique_id=2021232296]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 230.0
+offset_right = 970.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "СМЕНА У ПРИЛАВКА"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI/Shell/Start" unique_id=1283538691]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 315.0
+offset_right = 970.0
+offset_bottom = 365.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "Посмотри. Проверь, если нужно. Реши."
+horizontal_alignment = 1
+
+[node name="Begin" type="Button" parent="UI/Shell/Start" unique_id=1358508416]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 410.0
+offset_right = 840.0
+offset_bottom = 478.0
+text = "Начать смену →"
+
+[node name="CatalogError" type="Label" parent="UI/Shell/Start"]
+visible = false
+layout_mode = 0
+offset_left = 100.0
+offset_top = 500.0
+offset_right = 1180.0
+offset_bottom = 690.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.7, 0.62, 1)
+autowrap_mode = 3
+
+[node name="Pause" type="Control" parent="UI/Shell" unique_id=1556786958]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="UI/Shell/Pause" unique_id=611381624]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.025, 0.04, 0.9)
+
+[node name="Title" type="Label" parent="UI/Shell/Pause" unique_id=466189648]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 155.0
+offset_right = 850.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 38
+text = "ПАУЗА"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="UI/Shell/Pause" unique_id=1659840716]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 255.0
+offset_right = 840.0
+offset_bottom = 319.0
+text = "Продолжить"
+
+[node name="Mute" type="Button" parent="UI/Shell/Pause" unique_id=345139368]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 337.0
+offset_right = 840.0
+offset_bottom = 401.0
+text = "Звук: включён"
+
+[node name="Help" type="Label" parent="UI/Shell/Pause" unique_id=552169931]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 440.0
+offset_right = 1050.0
+offset_bottom = 610.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 23
+text = "Прилавок: A / ← — отказ, D / → — продажа, S / ↓ — паспорт.
+Стол: тяни предметы; страница — увеличить; сгиб / C — закрыть.
+Верни паспорт к покупателю или нажми Esc.
+P — пауза."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Results" parent="UI/Shell" unique_id=1517042212 instance=ExtResource("report")]
+visible = false
+
+[node name="Portrait" type="Control" parent="UI/Shell" unique_id=2086845729]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="UI/Shell/Portrait" unique_id=1872706651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.04, 0.07, 1)
+
+[node name="Message" type="Label" parent="UI/Shell/Portrait" unique_id=1204989654]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 270.0
+offset_right = 1070.0
+offset_bottom = 430.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Поверни устройство горизонтально"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[editable path="Shop"]
+[editable path="Shop/Seller"]
+[editable path="Shop/Customer"]
+[editable path="Shop/DialogueLayer/Dialogue"]
+[editable path="Inspection"]
+[editable path="Inspection/DeskLayer/Items/Passport"]
+[editable path="Inspection/DeskLayer/Items/Phone"]
+[editable path="UI/Shell/Results"]
+
+
+[node name="CashIcon" type="TextureRect" parent="UI/Shell"]
+layout_mode = 0
+offset_left = 1012.0
+offset_top = 30.0
+offset_right = 1044.0
+offset_bottom = 58.0
+mouse_filter = 2
+texture = SubResource("CashIcon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GameAPI" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("game_api")
+
+[node name="Request" type="HTTPRequest" parent="GameAPI"]
+timeout = 3.0
+
+[node name="OnlinePoll" type="Timer" parent="."]
+process_mode = 3
+wait_time = 0.5
+
+[node name="Training" type="Button" parent="UI/Shell/Start"]
+offset_left = 440.0
+offset_top = 485.0
+offset_right = 840.0
+offset_bottom = 535.0
+text = "Тренировка без наград"
+
+[node name="Progress" type="Button" parent="UI/Shell/Pause"]
+offset_left = 440.0
+offset_top = 419.0
+offset_right = 840.0
+offset_bottom = 483.0
+text = "Квесты и достижения"
+
+[node name="Progress" type="Panel" parent="UI/Shell"]
+visible = false
+offset_left = 180.0
+offset_top = 40.0
+offset_right = 1100.0
+offset_bottom = 680.0
+theme_override_styles/panel = SubResource("Paper")
+
+[node name="Title" type="Label" parent="UI/Shell/Progress"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 880.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.2,0.24,0.29,1)
+text = "Квесты и достижения"
+
+[node name="Tabs" type="TabContainer" parent="UI/Shell/Progress"]
+offset_left = 24.0
+offset_top = 65.0
+offset_right = 896.0
+offset_bottom = 545.0
+
+[node name="Quests" type="RichTextLabel" parent="UI/Shell/Progress/Tabs"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.2,0.24,0.29,1)
+text = "Загрузка квестов…"
+
+[node name="Achievements" type="RichTextLabel" parent="UI/Shell/Progress/Tabs"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.2,0.24,0.29,1)
+text = "Загрузка достижений…"
+
+[node name="Global" type="Control" parent="UI/Shell/Progress/Tabs"]
+layout_mode = 2
+
+[node name="Event" type="Label" parent="UI/Shell/Progress/Tabs/Global"]
+offset_left = 20.0
+offset_top = 30.0
+offset_right = 820.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.2,0.24,0.29,1)
+text = "Новый год! · Нет связи с сервером"
+autowrap_mode = 2
+
+[node name="EventBar" type="ProgressBar" parent="UI/Shell/Progress/Tabs/Global"]
+offset_left = 20.0
+offset_top = 170.0
+offset_right = 820.0
+offset_bottom = 205.0
+max_value = 1.0
+step = 0.0
+
+[node name="Close" type="Button" parent="UI/Shell/Progress"]
+offset_left = 24.0
+offset_top = 565.0
+offset_right = 896.0
+offset_bottom = 615.0
+text = "Назад"
+
+[node name="ProgressPoll" type="Timer" parent="."]
+process_mode = 3
+wait_time = 15.0
+
+[node name="Abandon" type="Button" parent="UI/Shell/Pause"]
+offset_left = 440.0
+offset_top = 501.0
+offset_right = 840.0
+offset_bottom = 565.0
+text = "Отменить смену без наград"

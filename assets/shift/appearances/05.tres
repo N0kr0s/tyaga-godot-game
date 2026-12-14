@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterAppearance" format=3 uid="uid://dfx2fbojsynlu"]
+
+[ext_resource type="Script" uid="uid://dybr6x3g1wtxw" path="res://scripts/shift/character_appearance.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://c1eu41j182y8h" path="res://assets/shift/characters/05.png" id="texture"]
+
+[sub_resource type="AtlasTexture" id="Photo"]
+atlas = ExtResource("texture")
+region = Rect2(247, 12, 285, 320)
+filter_clip = true
+
+[resource]
+script = ExtResource("script")
+display_name = "Игорь"
+texture = ExtResource("texture")
+photo = SubResource("Photo")
+idle_period = 3.95
+voice_pitch = 1.12

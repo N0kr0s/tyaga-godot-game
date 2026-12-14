@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/shift/ui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/shift/phone.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/shift/documents/smartphone.png" id="phone"]
+
+
+[node name="Phone" type="Control"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 480.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+focus_position = Vector2(815, 84)
+focus_scale = Vector2(1.3, 1.3)
+
+[node name="Body" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 480.0
+mouse_filter = 2
+texture = ExtResource("phone")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Screen" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 84.0
+offset_right = 258.0
+offset_bottom = 428.0
+mouse_filter = 2
+color = Color(0.175, 0.19, 0.22, 1)
+
+[node name="Date" type="Label" parent="Screen"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 10.0
+offset_right = 194.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+text = "28 октября 2026"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Time" type="Label" parent="Screen"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 82.0
+offset_right = 194.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+text = "16:00"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Year" type="Label" parent="Screen"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 180.0
+offset_right = 194.0
+offset_bottom = 212.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+text = "28.10.2026"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Note" type="Label" parent="Screen"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 280.0
+offset_right = 194.0
+offset_bottom = 310.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.96, 0.92, 0.84, 1)
+text = "Календарь смены"
+horizontal_alignment = 1
+autowrap_mode = 2
+

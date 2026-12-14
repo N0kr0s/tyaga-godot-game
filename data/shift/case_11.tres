@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ShiftCustomer" format=3]
+
+[ext_resource type="Script" path="res://scripts/shift/customer_case.gd" id="script"]
+[ext_resource type="Resource" path="res://assets/shift/appearances/05.tres" id="appearance"]
+
+[resource]
+script = ExtResource("script")
+case_id = "case_11"
+first_name = "Игорь"
+last_name = "Морозов"
+patronymic = "Павлович"
+birth_year = 1951
+birth_month = 2
+birth_day = 24
+greeting = "Я немного тороплюсь. Можно побыстрее?"
+document_reply = "Паспорт? Вот. Всё с собой."
+waiting_reply = "Вы не торопитесь. Я всё равно автобус жду."
+photo_reply = "Там свет ужасный был."
+refusal_reply = "Ладно, пойду."
+sale_reply = "Ага, спасибо."
+starts_closed = false
+appearance = ExtResource("appearance")

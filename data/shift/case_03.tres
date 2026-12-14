@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ShiftCustomer" format=3]
+
+[ext_resource type="Script" path="res://scripts/shift/customer_case.gd" id="script"]
+[ext_resource type="Resource" path="res://assets/shift/appearances/02.tres" id="appearance"]
+
+[resource]
+script = ExtResource("script")
+case_id = "case_03"
+first_name = "Нина"
+last_name = "Белова"
+patronymic = "Андреевна"
+birth_year = 1954
+birth_month = 5
+birth_day = 29
+greeting = "Добрый вечер. Что-нибудь без сладкого."
+document_reply = "Да я тут часто покупаю… Ладно, держите."
+waiting_reply = "Ну что там? Дата вроде читается."
+photo_reply = "Каждый раз это фото напоминает про очередь."
+refusal_reply = "А, ясно. До свидания."
+sale_reply = "Отлично, до встречи."
+starts_closed = true
+appearance = ExtResource("appearance")

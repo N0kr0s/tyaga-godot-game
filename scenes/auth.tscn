@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dkfuldu1muctn" path="res://strawberry_sheet-2.png" id="1_brbbq"]
 [ext_resource type="SpriteFrames" uid="uid://d1b4imksbj685" path="res://new_sprite_frames.tres" id="2_r67kn"]
 
+[ext_resource type="Theme" path="res://assets/shift/ui/theme.tres" id="game_theme"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_kri5q"]
 atlas = ExtResource("1_brbbq")
 region = Rect2(1235, 477, 247, 280)
@@ -18,40 +20,42 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8n18e")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1866148741]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=411021692]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1247201108]
-layout_mode = 2
-
-[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1170638782]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1613578046]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Control2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1782302167]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Control" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1356179851]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=411021692]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+offset_left = -192.0
+offset_top = -216.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
 texture = SubResource("AtlasTexture_kri5q")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("1_5p55f")
 sprite_frames = ExtResource("2_r67kn")
+
+[node name="Training" type="Button" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 660.0
+offset_right = 186.0
+offset_bottom = 704.0
+theme = ExtResource("game_theme")
+text = "Тренировка"
+tooltip_text = "Без сети, сохранения и наград"
+
+[node name="OpenAuth" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 530.0
+offset_top = 336.0
+offset_right = 750.0
+offset_bottom = 384.0
+theme = ExtResource("game_theme")
+text = "Открыть вход"

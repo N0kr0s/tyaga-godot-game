@@ -1,6 +1,8 @@
 class_name TyagaPlayerAuth
 extends Node
 
+signal authorization_url_ready(url: String)
+
 const POLL_INTERVAL_SECONDS := 1.0
 const DEVICE_AUTH_TIMEOUT_SECONDS := 300.0
 
@@ -68,6 +70,7 @@ func authenticate_player() -> Dictionary:
 			"error": "invalid_device_auth_start_response"
 		}
 
+	authorization_url_ready.emit(auth_url)
 	OS.shell_open(auth_url)
 
 	var deadline: float = (

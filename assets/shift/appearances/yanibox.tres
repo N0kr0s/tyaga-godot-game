@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterAppearance" format=3]
+[ext_resource type="Script" path="res://scripts/shift/character_appearance.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/shift/characters/yanibox.png" id="texture"]
+[resource]
+script = ExtResource("script")
+display_name = "yanibox"
+texture = ExtResource("texture")
+foot_uv = Vector2(0.49, 0.94)
+idle_period = 4.1

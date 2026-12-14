@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ShiftCustomer" format=3]
+
+[ext_resource type="Script" path="res://scripts/shift/customer_case.gd" id="script"]
+[ext_resource type="Resource" path="res://assets/shift/appearances/06.tres" id="appearance"]
+
+[resource]
+script = ExtResource("script")
+case_id = "case_12"
+first_name = "Максим"
+last_name = "Волков"
+patronymic = "Дмитриевич"
+birth_year = 1988
+birth_month = 10
+birth_day = 27
+greeting = "Здрасьте. Сейчас вспомню, что просили."
+document_reply = "Да я тут часто покупаю… Ладно, держите."
+waiting_reply = "Ну что там? Дата вроде читается."
+photo_reply = "Каждый раз это фото напоминает про очередь."
+refusal_reply = "А, ясно. До свидания."
+sale_reply = "Отлично, до встречи."
+starts_closed = true
+appearance = ExtResource("appearance")

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="256" viewBox="0 0 768 256">
+  <!-- Hand-drawn vector sticker sheet: happy / impatient / furious. -->
+  <g stroke-linejoin="miter" stroke-linecap="square">
+    <g>
+      <path d="M44 74 79 42 110 48 137 30 180 43 204 76 213 114 202 142 216 181 178 212 144 205 109 223 73 204 40 170 46 139 29 111Z" fill="#8acb43" stroke="#111116" stroke-width="26"/>
+      <path d="M44 74 79 42 110 48 137 30 180 43 204 76 213 114 202 142 216 181 178 212 144 205 109 223 73 204 40 170 46 139 29 111Z" fill="#8acb43" stroke="#fffcee" stroke-width="13"/>
+      <path d="M65 108 83 92 103 104M143 100 163 88 181 103" fill="none" stroke="#15151b" stroke-width="11"/>
+      <path d="M68 143 99 170 137 181 168 165 186 136 153 149 108 155Z" fill="#15151b"/>
+      <path d="m94 154 29 7 28-4-10 10-19 1Z" fill="#fffcee"/>
+      <path d="m48 27-9-13m164 25 14-13m-4 190 17 6" stroke="#111116" stroke-width="13"/>
+      <path d="m48 27-9-13m164 25 14-13m-4 190 17 6" stroke="#fffcee" stroke-width="5"/>
+    </g>
+    <g transform="translate(256)">
+      <path d="M40 82 66 44 108 49 136 31 175 51 203 48 216 91 205 127 218 162 188 197 151 211 118 201 85 220 49 195 37 159 43 128 29 106Z" fill="#edc64a" stroke="#111116" stroke-width="26"/>
+      <path d="M40 82 66 44 108 49 136 31 175 51 203 48 216 91 205 127 218 162 188 197 151 211 118 201 85 220 49 195 37 159 43 128 29 106Z" fill="#edc64a" stroke="#fffcee" stroke-width="13"/>
+      <path d="m60 93 47 10-5 13-38-4Zm80 11 44-16 5 19-43 11Z" fill="#15151b"/>
+      <path d="m84 113 8 13m68-12-5 13" stroke="#15151b" stroke-width="9"/>
+      <path d="m77 170 36-9 24 7 37-7" fill="none" stroke="#15151b" stroke-width="12"/>
+      <path d="m216 21-4 24m15-22 8 18M31 193l-13 12" stroke="#111116" stroke-width="13"/>
+      <path d="m216 21-4 24m15-22 8 18M31 193l-13 12" stroke="#fffcee" stroke-width="5"/>
+    </g>
+    <g transform="translate(512)">
+      <path d="M33 87 57 59 59 29 95 43 127 29 156 44 195 33 205 73 226 101 210 130 218 173 186 190 172 215 134 206 103 222 74 201 40 194 43 154 27 125Z" fill="#e9504d" stroke="#111116" stroke-width="26"/>
+      <path d="M33 87 57 59 59 29 95 43 127 29 156 44 195 33 205 73 226 101 210 130 218 173 186 190 172 215 134 206 103 222 74 201 40 194 43 154 27 125Z" fill="#e9504d" stroke="#fffcee" stroke-width="13"/>
+      <path d="m58 82 54 28-12 20-35-16Zm80 28 54-30-7 34-34 16Z" fill="#15151b"/>
+      <path d="m84 111 14 7m55-2 17-9" stroke="#fffcee" stroke-width="5"/>
+      <path d="m68 174 23-26 35 7 38-9 24 25-16 22-35-8-35 8Z" fill="#15151b"/>
+      <path d="m90 157 19 5 15-1 16-2 17-3 15 13-25-3-18 6-16-5-29 5Z" fill="#fffcee"/>
+      <path d="m24 52-9-18m10-11 13 14m181 158 18 7m-17 13 11 7" stroke="#111116" stroke-width="13"/>
+      <path d="m24 52-9-18m10-11 13 14m181 158 18 7m-17 13 11 7" stroke="#fffcee" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

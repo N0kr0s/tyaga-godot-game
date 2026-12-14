@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterAppearance" format=3 uid="uid://ude0ladidkvk"]
+
+[ext_resource type="Script" uid="uid://dybr6x3g1wtxw" path="res://scripts/shift/character_appearance.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://c3m0yvnq4kcix" path="res://assets/shift/characters/06.png" id="texture"]
+
+[sub_resource type="AtlasTexture" id="Photo"]
+atlas = ExtResource("texture")
+region = Rect2(276, 10, 270, 315)
+filter_clip = true
+
+[resource]
+script = ExtResource("script")
+display_name = "Максим"
+texture = ExtResource("texture")
+photo = SubResource("Photo")
+idle_period = 4.140000000000001
+voice_pitch = 1.16

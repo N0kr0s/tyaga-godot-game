@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ShiftCustomer" format=3]
+
+[ext_resource type="Script" path="res://scripts/shift/customer_case.gd" id="script"]
+[ext_resource type="Resource" path="res://assets/shift/appearances/01.tres" id="appearance"]
+
+[resource]
+script = ExtResource("script")
+case_id = "case_01"
+first_name = "Алексей"
+last_name = "Орлов"
+patronymic = "Сергеевич"
+birth_year = 2005
+birth_month = 10
+birth_day = 28
+greeting = "Здравствуйте. Жидкость с ягодами есть?"
+document_reply = "Да, конечно. Сейчас достану."
+waiting_reply = "Я на фото не очень. Не выспался человек."
+photo_reply = "Да, это я. Просто другая причёска."
+refusal_reply = "Понятно. Тогда ничего не надо."
+sale_reply = "Спасибо. Хорошего вечера!"
+starts_closed = false
+appearance = ExtResource("appearance")

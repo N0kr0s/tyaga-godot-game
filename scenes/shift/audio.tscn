@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shift/audio.gd" id="script"]
+[ext_resource type="Resource" path="res://assets/shift/audio/bank.tres" id="bank"]
+
+
+[node name="Audio" type="Node"]
+script = ExtResource("script")
+bank = ExtResource("bank")
+
+[node name="Effects" type="Node" parent="."]
+
+[node name="Effect0" type="AudioStreamPlayer" parent="Effects"]
+bus = &"ShiftSFX"
+
+[node name="Effect1" type="AudioStreamPlayer" parent="Effects"]
+bus = &"ShiftSFX"
+
+[node name="Effect2" type="AudioStreamPlayer" parent="Effects"]
+bus = &"ShiftSFX"
+
+[node name="Effect3" type="AudioStreamPlayer" parent="Effects"]
+bus = &"ShiftSFX"
+
+[node name="Shop" type="AudioStreamPlayer" parent="."]
+bus = &"ShiftAmbience"
+playback_type = 2
+
+[node name="Street" type="AudioStreamPlayer" parent="."]
+bus = &"ShiftAmbience"
+playback_type = 2
+

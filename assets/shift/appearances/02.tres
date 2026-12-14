@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CharacterAppearance" format=3 uid="uid://drlaqfr3ye01n"]
+
+[ext_resource type="Script" uid="uid://dybr6x3g1wtxw" path="res://scripts/shift/character_appearance.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://l8tmyh5nmjm1" path="res://assets/shift/characters/02.png" id="texture"]
+
+[sub_resource type="AtlasTexture" id="Photo"]
+atlas = ExtResource("texture")
+region = Rect2(245, 30, 270, 315)
+filter_clip = true
+
+[resource]
+script = ExtResource("script")
+display_name = "Нина"
+texture = ExtResource("texture")
+photo = SubResource("Photo")
+idle_period = 3.38

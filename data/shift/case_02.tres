@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ShiftCustomer" format=3]
+
+[ext_resource type="Script" path="res://scripts/shift/customer_case.gd" id="script"]
+[ext_resource type="Resource" path="res://assets/shift/appearances/04.tres" id="appearance"]
+
+[resource]
+script = ExtResource("script")
+case_id = "case_02"
+first_name = "Кира"
+last_name = "Серова"
+patronymic = "Игоревна"
+birth_year = 2009
+birth_month = 4
+birth_day = 12
+greeting = "Я на минуту. Одну жидкость, пожалуйста."
+document_reply = "Паспорт? Вот. Всё с собой."
+waiting_reply = "Вы не торопитесь. Я всё равно автобус жду."
+photo_reply = "Там свет ужасный был."
+refusal_reply = "Ладно, пойду."
+sale_reply = "Ага, спасибо."
+starts_closed = false
+appearance = ExtResource("appearance")
