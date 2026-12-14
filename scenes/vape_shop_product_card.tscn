@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vape_shop/product_card.gd" id="1_ivbjb"]
+[ext_resource type="Texture2D" path="res://assets/vape_shop/icons/liquid_0.svg" id="2_rqh7i"]
+[ext_resource type="FontFile" path="res://assets/vape_shop/fonts/NotoSans-Bold.ttf" id="3_qfxl0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w6jts"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.972549, 0.9647059, 0.9372549, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.83137256, 0.84313726, 0.8117647, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wd2f"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.89411765, 0.92941177, 0.9411765, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22352941, 0.49019608, 0.654902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="ProductCard" type="Button" unique_id=1612553839]
+custom_minimum_size = Vector2(0, 123)
+clip_contents = true
+size_flags_horizontal = 3
+tooltip_text = "Манго · 2%
+30 мл · солевой состав"
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_w6jts")
+script = ExtResource("1_ivbjb")
+selection_style = SubResource("StyleBoxFlat_2wd2f")
+
+[node name="CardLayout" type="HBoxContainer" parent="." unique_id=281994501]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -9.0
+offset_bottom = -6.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="CardLayout" unique_id=929029708]
+custom_minimum_size = Vector2(58, 0)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_rqh7i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="CardLayout" unique_id=2043265492]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="ProductName" type="Label" parent="CardLayout/Info" unique_id=1093862806]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.14117648, 0.20392157, 0.25490198, 1)
+theme_override_fonts/font = ExtResource("3_qfxl0")
+theme_override_font_sizes/font_size = 19
+text = "Манго"
+text_overrun_behavior = 3
+
+[node name="Attributes" type="Label" parent="CardLayout/Info" unique_id=1401799045]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.14117648, 0.20392157, 0.25490198, 1)
+theme_override_font_sizes/font_size = 19
+text = "2%"
+
+[node name="Details" type="Label" parent="CardLayout/Info" unique_id=530357986]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.4627451, 0.50980395, 0.5411765, 1)
+theme_override_font_sizes/font_size = 14
+text = "30 мл · солевой состав"
+text_overrun_behavior = 3
+
+[node name="Price" type="Label" parent="CardLayout/Info" unique_id=1951179503]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4627451, 0.50980395, 0.5411765, 1)
+theme_override_font_sizes/font_size = 15
+text = "300 ₽  ·  в наличии"
+
+[node name="Check" type="Label" parent="." unique_id=1260123962]
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_top = 4.0
+offset_right = -45.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.22352941, 0.49019608, 0.654902, 1)
+theme_override_fonts/font = ExtResource("3_qfxl0")
+theme_override_font_sizes/font_size = 22
+text = "✓"

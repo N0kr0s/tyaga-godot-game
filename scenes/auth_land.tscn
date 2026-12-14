@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dk1bnct6ykinc"]
+
+[ext_resource type="Script" uid="uid://bscup3gt6lpvo" path="res://scripts/texture_rect2.gd" id="1_5p55f"]
+[ext_resource type="Texture2D" uid="uid://dkfuldu1muctn" path="res://strawberry_sheet-2.png" id="1_brbbq"]
+[ext_resource type="SpriteFrames" uid="uid://d1b4imksbj685" path="res://new_sprite_frames.tres" id="2_r67kn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6m50o"]
+atlas = ExtResource("1_brbbq")
+region = Rect2(1729, 477, 247, 280)
+
+[node name="Control" type="Control" unique_id=1429235661]
+layout_mode = 3
+anchor_right = 1.8330001
+anchor_bottom = 0.45000002
+offset_right = 0.35998535
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1866148741]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1247201108]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=1170638782]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1613578046]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1782302167]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1356179851]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=411021692]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = SubResource("AtlasTexture_6m50o")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1_5p55f")
+sprite_frames = ExtResource("2_r67kn")

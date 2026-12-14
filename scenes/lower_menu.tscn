@@ -24,54 +24,56 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 0
 
-[node name="MarginContainer4" type="MarginContainer" parent="." unique_id=1075263493]
+[node name="ProfileSlot" type="CenterContainer" parent="." unique_id=1075263493]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer4" unique_id=1613429963]
+[node name="TextureButton" type="TextureButton" parent="ProfileSlot" unique_id=1613429963]
+custom_minimum_size = Vector2(102, 110)
 layout_mode = 2
+tooltip_text = "Профиль"
+mouse_default_cursor_shape = 2
 texture_normal = SubResource("AtlasTexture_8dk44")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=272941354]
+[node name="GameSlot" type="CenterContainer" parent="." unique_id=272941354]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_left = -15
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer" unique_id=1951662048]
+[node name="TextureButton" type="TextureButton" parent="GameSlot" unique_id=1951662048]
+custom_minimum_size = Vector2(166, 110)
 layout_mode = 2
+tooltip_text = "Играть"
+mouse_default_cursor_shape = 2
 texture_normal = SubResource("AtlasTexture_npxjw")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1181564913]
+[node name="ShopSlot" type="CenterContainer" parent="." unique_id=1181564913]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_bottom = 15
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer2" unique_id=1707203826]
+[node name="TextureButton" type="TextureButton" parent="ShopSlot" unique_id=1707203826]
+custom_minimum_size = Vector2(114, 110)
 layout_mode = 2
+tooltip_text = "Магазин"
+mouse_default_cursor_shape = 2
 texture_normal = SubResource("AtlasTexture_pufym")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="MarginContainer3" type="MarginContainer" parent="." unique_id=1447587097]
+[node name="MenuSlot" type="CenterContainer" parent="." unique_id=1447587097]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer3" unique_id=590570883]
+[node name="TextureButton" type="TextureButton" parent="MenuSlot" unique_id=590570883]
+custom_minimum_size = Vector2(122, 110)
 layout_mode = 2
+tooltip_text = "Меню"
+mouse_default_cursor_shape = 2
 texture_normal = SubResource("AtlasTexture_0rrfk")
 ignore_texture_size = true
 stretch_mode = 5
