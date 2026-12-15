@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/shift/ui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/office/dialogue.gd" id="script"]
+
+
+[sub_resource type="StyleBoxFlat" id="Bubble"]
+bg_color = Color(0.985, 0.975, 0.94, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.83, 0.87, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[node name="Dialogue" type="Control"]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 92.0
+offset_right = 800.0
+offset_bottom = 232.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Paper" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(20, 112, -15, 145, 60, 112)
+color = Color(0.985, 0.975, 0.94, 1)
+
+[node name="Outline" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(3, 3, 460, 0, 470, 115, 50, 116, -25, 155, 20, 116, 0, 112, 3, 3)
+width = 2.5
+default_color = Color(0.2, 0.13, 0.14, 1)
+antialiased = true
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 447.0
+offset_bottom = 105.0
+mouse_filter = 0
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.20, 0.24, 0.29, 1)
+text = "Реплика персонажа офиса"
+autowrap_mode = 2
+
+[node name="Bubble" type="Panel" parent="."]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 470.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Bubble")
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"ShiftVoice"
+volume_db = -12.0
+

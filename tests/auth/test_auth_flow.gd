@@ -28,7 +28,7 @@ func make_auth(restored: bool, hold: bool, calls: Dictionary) -> Control:
 func wait_game() -> void:
 	for frame in range(20):
 		await process_frame
-		if is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/shift/shift.tscn":
+		if is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/office/main.tscn":
 			return
 
 func clear_scene() -> void:
@@ -43,14 +43,14 @@ func _run() -> void:
 	var restored_calls := {"restore": 0, "authenticate": 0}
 	make_auth(true, false, restored_calls)
 	await wait_game()
-	check(is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/shift/shift.tscn", "Restored session opens actual game scene")
+	check(is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/office/main.tscn", "Restored session opens actual game scene")
 	check(root.content_scale_aspect == expected_game_aspect, "Game stretch policy restored")
 	check(restored_calls.restore == 1 and restored_calls.authenticate == 0, "Saved session does not repeat device login")
 	await clear_scene()
 	var fresh_calls := {"restore": 0, "authenticate": 0}
 	make_auth(false, false, fresh_calls)
 	await wait_game()
-	check(is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/shift/shift.tscn", "Successful fresh login opens actual game scene")
+	check(is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/office/main.tscn", "Successful fresh login opens actual game scene")
 	check(fresh_calls.restore == 1 and fresh_calls.authenticate == 1, "Fresh authorization starts automatically")
 	await clear_scene()
 	var pending_calls := {"restore": 0, "authenticate": 0}
@@ -111,8 +111,8 @@ func _run() -> void:
 	root.get_node("PlayerData").token="not-a-session"
 	training_auth._open_training()
 	await wait_game()
-	check(current_scene.scene_file_path=="res://scenes/shift/shift.tscn","Offline training opens game from auth")
-	check(root.get_node("PlayerData").token.is_empty() and not current_scene.online,"Offline training has no authenticated rewards")
+	check(current_scene.scene_file_path=="res://scenes/office/main.tscn","Offline training opens game from auth")
+	check(root.get_node("PlayerData").token.is_empty() and not current_scene.get_node("Interactions").online,"Offline training has no authenticated rewards")
 	await clear_scene()
 	print("AUTH CHECKS: %d passed, %d failed" % [checks - failures.size(), failures.size()])
 	quit(0 if failures.is_empty() else 1)

@@ -24,6 +24,7 @@ func next_customer(model: CounterShiftSession) -> void:
 
 func make_game() -> Control:
 	var scene = load("res://scenes/shift/shift.tscn").instantiate()
+	scene.return_to_office = false
 	scene.progress_path = ""
 	scene.auto_start = true
 	scene.pause_when_unfocused = false
@@ -50,7 +51,7 @@ func expire() -> void:
 
 func _run() -> void:
 	var adult: ShiftCustomer = load("res://data/shift/case_01.tres").duplicate()
-	check(adult.patience_seconds == 10.0, "Default patience is ten seconds")
+	check(adult.patience_seconds == 12.0, "Default patience is twelve seconds")
 	adult.patience_seconds = 20.0 # Explicit budget for timing scenarios below.
 	var minor: ShiftCustomer = load("res://data/shift/case_02.tres")
 	var model := CounterShiftSession.new()

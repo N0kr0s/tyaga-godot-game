@@ -78,8 +78,8 @@ func _ready() -> void:
 		push_warning(progress_store.last_error)
 	session.shop_rate_changed.connect(_save_shop_rate)
 	$HintTimer.timeout.connect(func(): $UI/Shell/Hint.hide())
-	$UI/Shell/Start/Begin.pressed.connect(_begin_from_start)
 	$UI/Shell/PauseButton.pressed.connect(func(): set_paused(true))
+	$UI/Shell/Pause/Exit.pressed.connect(_exit_game)
 	$UI/Shell/Pause/Resume.pressed.connect(func(): set_paused(false))
 	$UI/Shell/Pause/Mute.pressed.connect(_toggle_mute)
 	$UI/Shell/Results/Receipt/Restart.pressed.connect(_restart)
@@ -88,6 +88,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_check_orientation)
 	$Inspection.hide()
 	$Shop/Customer.hide()
+	$Shop.stop_presentation()
 	_check_orientation()
 	_load_customers()
 	if auto_start:
@@ -100,7 +101,6 @@ func _load_customers() -> void:
 		customers = catalog.customers
 	else:
 		customers.clear()
-		$UI/Shell/Start/Begin.disabled = true
 		$UI/Shell/Start/Subtitle.text = "Исправь каталог покупателей и перезапусти сцену."
 		$UI/Shell/Start/CatalogError.text = "\n".join(catalog.errors.slice(0, 3))
 		$UI/Shell/Start/CatalogError.show()
@@ -311,7 +311,7 @@ func _on_decision(sell: bool) -> void:
 	$Gestures.set_context(0)
 	$UI/Shell/SwipeHint.hide()
 	$Shop/Customer.reset_gesture()
-	$Shop/Feedback.notify(session.shop_rate - previous_rate, result.violation)
+	$Shop/Feedback.notify(session.shop_rate - previous_rate, result.violation or result.fine > 0)
 	$Shop.speak(result.npc_reply, session.current.appearance)
 	$UI/Shell/Notice/Title.text = "ШТРАФ" if result.fine > 0 else ("ПРОДАЖА" if sell else "ОТКАЗ")
 	$UI/Shell/Notice/Text.text = result.reply if result.fine > 0 else ("+%d ₽" % int(result.amount) if sell else "Без продажи")
@@ -368,6 +368,7 @@ func _show_results() -> void:
 	receipt.get_node("Breakdown").text = "Выручка %d ₽  /  Штрафы %d ₽" % [session.gross_income, session.fines]
 	receipt.get_node("Reviews").text = "\n\n".join(session.reviews.slice(maxi(0, session.reviews.size() - 2)))
 	_update_customer_mood()
+	$UI/Shell/Results/Receipt/Restart.text = "В офис"
 	$UI/Shell/Results.show()
 
 func _restart() -> void:
@@ -404,3 +405,6 @@ func _check_orientation() -> void:
 func _exit_tree() -> void:
 	if paused_by_minigame:
 		get_tree().paused = false
+
+func _exit_game() -> void:
+	GameExit.leave(get_tree())

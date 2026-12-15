@@ -1,4 +1,6 @@
 extends "res://scripts/shift/shift.gd"
+var force_training := false
+@export var return_to_office := true
 var online := false
 var online_started := false
 var last_phase_name := ""
@@ -12,47 +14,67 @@ var predicted := 0.0
 var pause_requested := false
 var command_waiting := false
 var pause_sequence := 0
+var starting := false
+var offline_fallback := false
 func _ready() -> void:
 	online = not PlayerData.token.is_empty()
+	if get_tree().get_meta("next_shift_training", false):
+		online = false
+		force_training = true
+		get_tree().remove_meta("next_shift_training")
 	if online: progress_path=""
+	var requested_auto_start := auto_start
+	auto_start=false
 	super._ready()
+	auto_start=requested_auto_start
 	$OnlinePoll.timeout.connect(_poll)
 	$ProgressPoll.timeout.connect(func():
 		if $UI/Shell/Progress.visible and not $GameAPI.busy:_show_progress())
 	$ProgressPoll.start()
 	$Inspection/DeskLayer/Items/Passport.open_requested.connect(func(): _send("open"))
-	$UI/Shell/Pause/Progress.pressed.connect(_show_progress)
-	$UI/Shell/Pause/Abandon.pressed.connect(_abandon)
+	$UI/Shell/Pause/Office.pressed.connect(_return_to_office)
 	$UI/Shell/Progress/Tabs.set_tab_title(0,"Квесты")
 	$UI/Shell/Progress/Tabs.set_tab_title(1,"Достижения")
 	$UI/Shell/Progress/Tabs.set_tab_title(2,"Общее событие")
 	$UI/Shell/Progress/Close.pressed.connect(func(): $UI/Shell/Progress.hide())
-	$UI/Shell/Start/Training.pressed.connect(_training)
-	if not online:
-		$UI/Shell/Start/Begin.text="Начать тренировку"
-		$UI/Shell/Start/Training.hide()
-	if online:
-		$Inspection/DeskLayer/Items/Passport.require_server_approval=true
-		await $GameAPI.refresh()
-func _training() -> void:
+	var from_office: bool=get_tree().get_meta("office_start_work",false)
+	if from_office:
+		get_tree().remove_meta("office_start_work")
+	if auto_start:
+		_begin_from_start()
+	elif session.mode==CounterShiftSession.Mode.READY and (from_office or get_tree().current_scene==self):
+		_begin_from_start.call_deferred()
+func _training(connection_failed := false) -> void:
+	offline_fallback=connection_failed
 	online=false
+	force_training=true
+	online_started=false
 	progress_path=""
 	$Inspection/DeskLayer/Items/Passport.require_server_approval=false
-	$UI/Shell/Start/Subtitle.text="Тренировка — без сохранения и наград"
-	$UI/Shell/Results/Receipt/Title.text="Тренировка завершена."
+	$UI/Shell/Offline.show()
+	$UI/Shell/Results/Receipt/Title.text="Офлайн-смена завершена."
 	super._begin_from_start()
 func _begin_from_start() -> void:
-	if not PlayerData.token.is_empty():
+	if starting or session.mode!=CounterShiftSession.Mode.READY:return
+	starting=true
+	$Shop.stop_presentation()
+	if not force_training and not PlayerData.token.is_empty():
 		online=true
 		$Inspection/DeskLayer/Items/Passport.require_server_approval=true
 	if not online:
-		_training();return
+		_training();starting=false;return
+	$UI/Shell/Offline.hide()
+	$UI/Shell/Start/Subtitle.text="Подключение к серверу…"
+	var profile: Dictionary=await $GameAPI.call_api(HTTPClient.METHOD_GET,"/me/profile")
+	if profile.is_empty():
+		_training(true);starting=false;return
+	PlayerData.apply_server_profile(profile)
 	$UI/Shell/Results/Receipt/Title.text="Смена закрыта."
-	$UI/Shell/Start/Begin.disabled=true
 	var result: Dictionary = await $GameAPI.begin()
-	$UI/Shell/Start/Begin.disabled=false
 	if result.is_empty():
-		$UI/Shell/Start/Subtitle.text=$GameAPI.error_message;return
+		_training(true);starting=false;return
+	starting=false
+	passport_data_visit=-1
 	finish_pending=false
 	online_started=true;last_phase_name="";last_visit=-1;last_outcome=-1
 	var first_day := {"year":2026,"month":10,"day":28,"hour":12,"minute":0,"second":0}
@@ -65,8 +87,11 @@ func _save_shop_rate(value: float) -> void:
 	# Only the server may commit progression; training never writes a balance.
 	pass
 func _restart() -> void:
-	if online: _begin_from_start()
-	else: super._restart()
+	if not return_to_office:
+		super._restart()
+		return
+	get_tree().set_meta("office_training", not online and not offline_fallback)
+	get_tree().change_scene_to_file("res://scenes/office/main.tscn")
 func _process(delta: float) -> void:
 	if not online:
 		super._process(delta);return
@@ -102,6 +127,10 @@ func _send(action: String) -> void:
 	if command:
 		if command_waiting:return
 		command_waiting=true
+		$Gestures.set_context(0)
+		if action=="return":
+			$Inspection/DialogueLayer/Return.disabled=true
+			for item in $Inspection/DeskLayer/Items.get_children():item.suspend_input()
 		while $GameAPI.busy and online_started:
 			await get_tree().process_frame
 	if not online_started or $GameAPI.busy:
@@ -149,9 +178,16 @@ func _apply_state() -> void:
 	var previous_phase := last_phase_name
 	var changed := phase!=last_phase_name
 	last_phase_name=phase
+	if previous_phase.is_empty() and session.current!=null:
+		$Shop.restore_customer(session.current)
+		if phase in ["to_desk","desk","to_counter"]:
+			$Shop.hide()
+			$Inspection.show()
 	match phase:
 		"gap":
 			session.mode=CounterShiftSession.Mode.GAP
+			$Shop/Customer.hide()
+			$Shop.stop_presentation()
 			if float(s.elapsed)>=180 and not completing:
 				_finalize();return
 			if float(s.elapsed)>=float(s.ready_at) and not $GameAPI.busy:
@@ -163,6 +199,7 @@ func _apply_state() -> void:
 			session.mode=CounterShiftSession.Mode.COUNTER
 			$Shop.show();$Inspection.hide()
 			if changed:
+				$Shop.restore_customer(session.current)
 				$Shop/Customer.reset_gesture(true)
 				$Shop.speak(session.current.line(&"return_reply" if previous_phase == "to_counter" else &"greeting"),session.current.appearance)
 			$Gestures.set_context(1)
@@ -171,6 +208,11 @@ func _apply_state() -> void:
 			if changed:$Shop.hide();$Inspection.show();$Inspection.enter(session.clock.datetime())
 		"desk":
 			session.mode=CounterShiftSession.Mode.DESK
+			if changed and previous_phase!="to_desk":
+				$Shop.hide()
+				$Inspection.show()
+				$Inspection.enter(session.clock.datetime())
+				if s.current.get("opened",false):$Inspection/DeskLayer/Items/Passport.server_open()
 			$Gestures.set_context(2)
 		"to_counter":
 			session.mode=CounterShiftSession.Mode.TO_COUNTER
@@ -191,7 +233,7 @@ func _apply_state() -> void:
 					$UI/Shell/Notice/Title.text="ШТРАФ" if outcome.fine>0 else ("ПРОДАЖА" if outcome.sold else "ОТКАЗ")
 					$UI/Shell/Notice/Text.text="−%d ₽" % int(outcome.fine) if outcome.fine>0 else ("+%d ₽" % int(outcome.amount) if outcome.sold else "Без продажи")
 					$UI/Shell/Notice.show()
-				$Shop/Feedback.notify(float(outcome.get("delta",0)),outcome.get("violation",false))
+				$Shop/Feedback.notify(float(outcome.get("delta",0)),outcome.get("violation",false) or int(outcome.get("fine",0)) > 0)
 		"leaving":
 			session.mode=CounterShiftSession.Mode.LEAVING
 			if changed:$Inspection.hide();$Shop.show();$Shop.leave(departure_seconds);$UI/Shell/Notice.hide()
@@ -208,6 +250,7 @@ func _finalize() -> void:
 	$OnlinePoll.stop();online_started=false
 	session.mode=CounterShiftSession.Mode.FINISHED
 	super._show_results()
+	$UI/Shell/Results/Receipt/Restart.text="В офис"
 	$UI/Shell/Status.text="Первая смена — достижение получено!" if result.first_shift else "Прогресс сохранён"
 func _begin_arrival() -> void:
 	if not online:super._begin_arrival()
@@ -251,9 +294,13 @@ func _show_progress() -> void:
 	if online:await $GameAPI.refresh()
 	var p: Dictionary=$GameAPI.progression
 	var text := "Деньги: %s ₽\n\n" % p.get("money","—")
+	var active_quests := 0
 	for q in p.get("quests",[]):
-		var status := "Выполнен" if q.get("completed_at")!=null else ("Выполняется" if q.get("available",false) else "Пока недоступно")
+		if q.get("completed_at")!=null or not q.get("accepted",false):continue
+		active_quests+=1
+		var status := "Выполнен" if q.get("completed_at")!=null else ("Выполняется" if q.get("accepted",false) else ("Доступен в офисе" if q.get("available",false) else "Пока недоступно"))
 		text+="%s\n%s\nНаграда: %s очков · %s\n\n" % [q.get("name",""),q.get("description",""),int(q.get("reward_points",0)),status]
+	if active_quests==0:text+="Нет активных квестов"
 	$UI/Shell/Progress/Tabs/Quests.text=text
 	text=""
 	for a in p.get("achievements",[]):
@@ -281,6 +328,30 @@ func _abandon() -> void:
 	$UI/Shell/Results.hide()
 	$UI/Shell/Start/Subtitle.text="Смена отменена. Награды не начислены."
 
+func _return_to_office() -> void:
+	if completing:return
+	$UI/Shell/Pause/Office.disabled=true
+	$OnlinePoll.stop()
+	while $GameAPI.busy or command_waiting:
+		await get_tree().process_frame
+	await _abandon()
+	if online and online_started:
+		$UI/Shell/Pause/Office.disabled=false
+		$UI/Shell/Pause/Help.text="Не удалось отменить смену: "+$GameAPI.error_message
+		$OnlinePoll.start()
+		return
+	return_to_office=true
+	_restart()
+
 func _update_phase(progress: float) -> void:
 	super._update_phase(progress)
-	if not online:$UI/Shell/Status.text="Тренировка · без наград"
+	if not online:$UI/Shell/Status.text=""
+
+func _exit_game() -> void:
+	$UI/Shell/Pause/Exit.disabled=true
+	$OnlinePoll.stop()
+	while $GameAPI.busy or command_waiting:
+		await get_tree().process_frame
+	if online and online_started and not $GameAPI.run_id.is_empty() and not finish_pending:
+		await $GameAPI.call_api(HTTPClient.METHOD_POST,"/me/shifts/%s/abandon" % $GameAPI.run_id)
+	GameExit.leave(get_tree())

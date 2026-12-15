@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b72sdlrun73ai"]
 
-[ext_resource type="Texture2D" uid="uid://cjccmutcp83c0" path="res://assets/shift/characters/yanibox.png" id="6_cfbyw"]
+[ext_resource type="Texture2D" uid="uid://cjccmutcp83c0" path="res://assets/shift/characters/players/yanibox.png" id="6_cfbyw"]
 [ext_resource type="Texture2D" uid="uid://dt5xxdi44eo42" path="res://assets/shift/characters/tyaga_shop_gray(1).png" id="7_hqkrr"]
 [ext_resource type="Texture2D" uid="uid://cm66ukaj0mduv" path="res://assets/shift/characters/01.png" id="8_s7voi"]
 [ext_resource type="PackedScene" path="res://scenes/shift/character_actor.tscn" id="actor"]
@@ -54,7 +54,7 @@ offset_right = 230.0
 offset_bottom = 58.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 20
-text = "внимание полиции"
+text = "+ внимание полиции"
 
 [node name="Seller" parent="." unique_id=1650744460 instance=ExtResource("actor")]
 position = Vector2(955, 775)
@@ -91,6 +91,7 @@ position = Vector2(-270, 840)
 layer = 10
 
 [node name="Dialogue" parent="DialogueLayer" unique_id=1420193163 instance=ExtResource("dialogue")]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 295.0

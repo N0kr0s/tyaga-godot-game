@@ -1,0 +1,289 @@
+[gd_scene format=3 uid="uid://dxuhajh8spo34"]
+
+[ext_resource type="Texture2D" uid="uid://ccykvnisvmblu" path="res://assets/office/assets/backgrounds/1.png" id="1_0l1fl"]
+[ext_resource type="Texture2D" uid="uid://ctvspeka84lgg" path="res://assets/office/assets/characters/Охранник с телефоном-3.png" id="2_a67i2"]
+[ext_resource type="Texture2D" uid="uid://dnyrqxlayvn8o" path="res://assets/office/assets/characters/Уставший клерк с кружкой кофе-4.png" id="3_oqgsf"]
+[ext_resource type="Texture2D" uid="uid://cs8anqlu2x5u6" path="res://assets/office/assets/characters/Архивариус с папкой «Дело»-5.png" id="4_ea3n3"]
+[ext_resource type="Texture2D" uid="uid://cjccmutcp83c0" path="res://assets/shift/characters/players/yanibox.png" id="4_oqgsf"]
+[ext_resource type="Texture2D" uid="uid://bqbrsjklw62ky" path="res://assets/office/assets/characters/Кабан Кабаныч в кресле босса-2.png" id="5_1rveb"]
+[ext_resource type="Texture2D" uid="uid://i07nut8rak8b" path="res://assets/office/assets/characters/Самоуверенная HR-босс с сигаретой-1.png" id="6_bjq40"]
+[ext_resource type="Texture2D" uid="uid://b1xkjva47swes" path="res://assets/office/assets/characters/Успешный менеджер проверяет часы-6.png" id="7_gtmmn"]
+[ext_resource type="Texture2D" uid="uid://cveo1e2eu0gvl" path="res://assets/office/assets/backgrounds/2.png" id="8_lft5c"]
+[ext_resource type="Script" uid="uid://ed784ujvbmcx" path="res://scripts/network/game_api.gd" id="api"]
+[ext_resource type="Shader" uid="uid://ue5qe0f2qa04" path="res://assets/office/shaders/camera_blur.gdshader" id="camera_blur"]
+[ext_resource type="Script" uid="uid://b12co27fbcat5" path="res://scripts/office/composition.gd" id="composition"]
+[ext_resource type="PackedScene" path="res://scenes/office/event_marker.tscn" id="event_marker"]
+[ext_resource type="Shader" uid="uid://bwwpw1pwlnys6" path="res://assets/office/shaders/interactable.gdshader" id="highlight"]
+[ext_resource type="Script" uid="uid://c1u2lcjf5jy4f" path="res://scripts/office/interactions.gd" id="interactions"]
+[ext_resource type="Script" uid="uid://b33v5lcbr1q21" path="res://scripts/office/menu_input.gd" id="menu_input"]
+[ext_resource type="Script" uid="uid://55lxakuj3pq4" path="res://scripts/office/office.gd" id="office"]
+[ext_resource type="Script" uid="uid://d203wwmrvoexk" path="res://scripts/office/npc.gd" id="office_npc"]
+[ext_resource type="PackedScene" path="res://scenes/office/ui.tscn" id="office_ui"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f4ap"]
+resource_local_to_scene = true
+atlas = ExtResource("1_0l1fl")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="ShaderMaterial" id="Highlight_guard"]
+resource_local_to_scene = true
+shader = ExtResource("highlight")
+shader_parameter/highlight = 0.0
+
+[sub_resource type="ShaderMaterial" id="Highlight_coffee_clerk"]
+resource_local_to_scene = true
+shader = ExtResource("highlight")
+shader_parameter/highlight = 0.0
+
+[sub_resource type="ShaderMaterial" id="Highlight_archivist"]
+resource_local_to_scene = true
+shader = ExtResource("highlight")
+shader_parameter/highlight = 0.0
+
+[sub_resource type="ShaderMaterial" id="Highlight_boss"]
+resource_local_to_scene = true
+shader = ExtResource("highlight")
+shader_parameter/highlight = 0.0
+
+[sub_resource type="ShaderMaterial" id="Highlight_hr"]
+resource_local_to_scene = true
+shader = ExtResource("highlight")
+shader_parameter/highlight = 0.0
+
+[sub_resource type="ShaderMaterial" id="Highlight_manager"]
+resource_local_to_scene = true
+shader = ExtResource("highlight")
+shader_parameter/highlight = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tghu0"]
+resource_local_to_scene = true
+atlas = ExtResource("8_lft5c")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="ShaderMaterial" id="CameraBlurMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("camera_blur")
+shader_parameter/blur_lod = 0.0
+
+[node name="Control" type="Control" unique_id=973401638]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("office")
+
+[node name="Composition" type="Control" parent="." unique_id=1333313396]
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+script = ExtResource("composition")
+
+[node name="TextureRect" type="TextureRect" parent="Composition" unique_id=1315945681]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_6f4ap")
+expand_mode = 1
+
+[node name="Control" type="Control" parent="Composition" unique_id=2007233283]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ОхранникСТелефоном3" type="Sprite2D" parent="Composition/Control" unique_id=2026580839]
+material = SubResource("Highlight_guard")
+position = Vector2(621, 557)
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("2_a67i2")
+script = ExtResource("office_npc")
+character_id = "guard"
+body_rect = Rect2(67, 37, 927, 1459)
+
+[node name="PlayerSpot" type="Marker2D" parent="Composition/Control/ОхранникСТелефоном3" unique_id=851177485]
+position = Vector2(758.62067, 728)
+
+[node name="Marker" parent="Composition/Control/ОхранникСТелефоном3" unique_id=1035464728 instance=ExtResource("event_marker")]
+visible = false
+position = Vector2(8.5, -786.1724)
+scale = Vector2(6.896552, 6.896552)
+
+[node name="player" type="Sprite2D" parent="Composition/Control" unique_id=1501469736]
+position = Vector2(340, 570)
+scale = Vector2(0.305, 0.305)
+texture = ExtResource("4_oqgsf")
+flip_h = true
+
+[node name="Control2" type="Control" parent="Composition" unique_id=536234208]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="УставшийКлеркСКружкойКофе4" type="Sprite2D" parent="Composition/Control2" unique_id=652699802]
+material = SubResource("Highlight_coffee_clerk")
+position = Vector2(518, 540)
+scale = Vector2(0.135, 0.135)
+texture = ExtResource("3_oqgsf")
+script = ExtResource("office_npc")
+character_id = "coffee_clerk"
+body_rect = Rect2(65, 21, 845, 1499)
+
+[node name="PlayerSpot" type="Marker2D" parent="Composition/Control2/УставшийКлеркСКружкойКофе4" unique_id=1261153431]
+position = Vector2(-814.8148, 752)
+
+[node name="Marker" parent="Composition/Control2/УставшийКлеркСКружкойКофе4" unique_id=1899456101 instance=ExtResource("event_marker")]
+visible = false
+position = Vector2(-31.5, -806.2593)
+scale = Vector2(7.4074073, 7.4074073)
+
+[node name="АрхивариусСПапкой«дело»5" type="Sprite2D" parent="Composition/Control2" unique_id=1198330403]
+material = SubResource("Highlight_archivist")
+position = Vector2(1191.0001, 558.00006)
+scale = Vector2(0.135, 0.135)
+texture = ExtResource("4_ea3n3")
+flip_h = true
+script = ExtResource("office_npc")
+character_id = "archivist"
+body_rect = Rect2(0, 9, 994, 1527)
+
+[node name="PlayerSpot" type="Marker2D" parent="Composition/Control2/АрхивариусСПапкой«дело»5" unique_id=518173330]
+position = Vector2(-814.8148, 768)
+
+[node name="Marker" parent="Composition/Control2/АрхивариусСПапкой«дело»5" unique_id=1550393620 instance=ExtResource("event_marker")]
+visible = false
+position = Vector2(105.5, -818.2593)
+scale = Vector2(7.4074073, 7.4074073)
+
+[node name="КабанКабанычВКреслеБосса2" type="Sprite2D" parent="Composition/Control2" unique_id=681999696]
+material = SubResource("Highlight_boss")
+position = Vector2(819, 258)
+scale = Vector2(0.135, 0.135)
+texture = ExtResource("5_1rveb")
+script = ExtResource("office_npc")
+character_id = "boss"
+body_rect = Rect2(0, 0, 1171, 1312)
+
+[node name="PlayerSpot" type="Marker2D" parent="Composition/Control2/КабанКабанычВКреслеБосса2" unique_id=228948578]
+position = Vector2(-814.8148, 444.44446)
+
+[node name="Marker" parent="Composition/Control2/КабанКабанычВКреслеБосса2" unique_id=1111755010 instance=ExtResource("event_marker")]
+visible = false
+position = Vector2(79.5, -715.2593)
+scale = Vector2(7.4074073, 7.4074073)
+
+[node name="СамоувереннаяHrБоссССигаретой1" type="Sprite2D" parent="Composition/Control2" unique_id=1363186331]
+material = SubResource("Highlight_hr")
+position = Vector2(124, 211)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("6_bjq40")
+flip_h = true
+script = ExtResource("office_npc")
+character_id = "hr"
+body_rect = Rect2(25, 0, 971, 1536)
+
+[node name="PlayerSpot" type="Marker2D" parent="Composition/Control2/СамоувереннаяHrБоссССигаретой1" unique_id=64035290]
+position = Vector2(785.7143, 768)
+
+[node name="Marker" parent="Composition/Control2/СамоувереннаяHrБоссССигаретой1" unique_id=23711454 instance=ExtResource("event_marker")]
+visible = false
+position = Vector2(34.5, -825.1429)
+scale = Vector2(7.142857, 7.142857)
+
+[node name="player" type="Sprite2D" parent="Composition/Control2" unique_id=473874569]
+position = Vector2(340, 570)
+scale = Vector2(0.305, 0.305)
+texture = ExtResource("4_oqgsf")
+flip_h = true
+
+[node name="Control3" type="Control" parent="Composition" unique_id=395378888]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="УспешныйМенеджерПроверяетЧасы6" type="Sprite2D" parent="Composition/Control3" unique_id=1057995674]
+material = SubResource("Highlight_manager")
+position = Vector2(419, 528)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("7_gtmmn")
+flip_h = true
+script = ExtResource("office_npc")
+character_id = "manager"
+body_rect = Rect2(71, 9, 933, 1511)
+
+[node name="PlayerSpot" type="Marker2D" parent="Composition/Control3/УспешныйМенеджерПроверяетЧасы6" unique_id=275743612]
+position = Vector2(-536.5854, 752)
+
+[node name="Marker" parent="Composition/Control3/УспешныйМенеджерПроверяетЧасы6" unique_id=290730397 instance=ExtResource("event_marker")]
+visible = false
+position = Vector2(40.5, -798.0244)
+scale = Vector2(4.878049, 4.878049)
+
+[node name="player" type="Sprite2D" parent="Composition/Control3" unique_id=993463217]
+position = Vector2(983, 572)
+scale = Vector2(0.305, 0.305)
+texture = ExtResource("4_oqgsf")
+flip_h = true
+
+[node name="TextureRect2" type="TextureRect" parent="Composition" unique_id=374647094]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_tghu0")
+expand_mode = 1
+
+[node name="CameraBlur" type="ColorRect" parent="Composition" unique_id=1588970863]
+visible = false
+material = SubResource("CameraBlurMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UI" parent="." unique_id=837360735 instance=ExtResource("office_ui")]
+
+[node name="Interactions" type="Node" parent="." unique_id=1518692357]
+process_mode = 3
+script = ExtResource("interactions")
+
+[node name="API" type="Node" parent="Interactions" unique_id=489492700]
+script = ExtResource("api")
+persist_cache = false
+
+[node name="Request" type="HTTPRequest" parent="Interactions/API" unique_id=371285213]
+timeout = 5.0
+
+[node name="NoticeTimer" type="Timer" parent="Interactions" unique_id=525875057]
+wait_time = 3.0
+one_shot = true
+
+[node name="MenuInput" type="Node" parent="." unique_id=992520739]
+process_mode = 3
+script = ExtResource("menu_input")

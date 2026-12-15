@@ -13,11 +13,17 @@ signal footstep
 
 func _ready() -> void:
 	$Seller.appearance = seller
+	if not Engine.is_editor_hint():
+		PlayerData.appearance_changed.connect(_apply_player)
+		_apply_player()
 	visibility_changed.connect(_sync_overlay)
 	_sync_overlay()
 	if not Engine.is_editor_hint():
 		$Customer.motion_finished.connect(_motion_finished)
 		$Customer.footstep.connect(func(): footstep.emit())
+
+func _apply_player() -> void:
+	$Seller.set_appearance(PlayerData.player_appearance())
 
 func _sync_overlay() -> void:
 	$DialogueLayer.visible = is_visible_in_tree()
@@ -39,6 +45,13 @@ func speak(text: String, appearance: CharacterAppearance) -> void:
 func stop_presentation() -> void:
 	$Customer.stop_motion()
 	$DialogueLayer/Dialogue.stop()
+	$DialogueLayer/Dialogue.hide()
+
+func restore_customer(customer: ShiftCustomer) -> void:
+	$Customer.stop_motion()
+	$Customer.set_appearance(customer.appearance)
+	$Customer.position=$Stop.position
+	$Customer.show()
 
 func _motion_finished(kind: StringName) -> void:
 	if kind == &"arrive":

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+[sub_resource type="StyleBoxFlat" id="Paper"]
+bg_color = Color(0.94,0.915,0.865,1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1,0.1,0.1,1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+[node name="Entry" type="PanelContainer"]
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("Paper")
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+[node name="Icon" type="Label" parent="Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(45,45)
+text = "★"
+theme_override_font_sizes/font_size = 32
+[node name="Texts" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+[node name="Title" type="Label" parent="Row/Texts"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Название"
+theme_override_font_sizes/font_size = 26
+[node name="Description" type="Label" parent="Row/Texts"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Описание"
+[node name="State" type="Label" parent="Row"]
+layout_mode = 2
+text = "□"
+theme_override_font_sizes/font_size = 26

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8nr4ofyel7yo"
-path="res://.godot/imported/glack.png-215cf4ffe09931a6b9dffb855e261db4.ctex"
+uid="uid://ccykvnisvmblu"
+path="res://.godot/imported/1.png-bd50afb765a5ab377598567cf48e1d4d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/shift/characters/glack.png"
-dest_files=["res://.godot/imported/glack.png-215cf4ffe09931a6b9dffb855e261db4.ctex"]
+source_file="res://assets/office/assets/backgrounds/1.png"
+dest_files=["res://.godot/imported/1.png-bd50afb765a5ab377598567cf48e1d4d.ctex"]
 
 [params]
 
@@ -39,5 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=1024
+process/size_limit=0
 detect_3d/compress_to=1

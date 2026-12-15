@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ea47ig7uchju"
-path="res://.godot/imported/nokros.png-170c9cca729c4e85be258eb6746b0dcc.ctex"
+uid="uid://bqbrsjklw62ky"
+path="res://.godot/imported/Кабан Кабаныч в кресле босса-2.png-433f15dd76606f58f23916c4dac3137e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/shift/characters/nokros.png"
-dest_files=["res://.godot/imported/nokros.png-170c9cca729c4e85be258eb6746b0dcc.ctex"]
+source_file="res://assets/office/assets/characters/Кабан Кабаныч в кресле босса-2.png"
+dest_files=["res://.godot/imported/Кабан Кабаныч в кресле босса-2.png-433f15dd76606f58f23916c4dac3137e.ctex"]
 
 [params]
 
@@ -39,5 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=1024
+process/size_limit=0
 detect_3d/compress_to=1

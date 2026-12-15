@@ -2,7 +2,7 @@ extends Control
 
 const RETRY_DELAY_SECONDS := 1.0
 
-@export_file("*.tscn") var game_scene_path := "res://scenes/shift/shift.tscn"
+@export_file("*.tscn") var game_scene_path := "res://scenes/office/main.tscn"
 @export_group("Клубника")
 @export_range(0.08, 0.3) var strawberry_screen_fraction := 0.18
 @export var strawberry_width_range := Vector2(56, 180)
@@ -57,6 +57,8 @@ func _create_player_auth() -> TyagaPlayerAuth:
 	return TyagaPlayerAuth.new()
 
 func _open_game_scene() -> void:
+	get_tree().set_meta("office_offline_fallback",false)
+	get_tree().set_meta("office_training", PlayerData.token.is_empty())
 	if OS.has_feature("android") or OS.has_feature("ios"):
 		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)
 	var error := get_tree().change_scene_to_file(game_scene_path)

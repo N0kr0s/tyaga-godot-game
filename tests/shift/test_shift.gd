@@ -64,6 +64,7 @@ func _run() -> void:
 	model.decide(false)
 	check(model.fines == 0 and is_equal_approx(model.shop_rate, before_refusal), "Correct refusal leaves reputation unchanged")
 	game = load("res://scenes/shift/shift.tscn").instantiate()
+	game.return_to_office = false
 	game.customer_catalog_path = "" # Exercise legacy authored fixtures independently of catalog content.
 	game.fine_chance = 1.0
 	game.progress_path = ""

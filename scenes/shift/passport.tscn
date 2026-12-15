@@ -203,8 +203,8 @@ mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 can_return_to_customer = true
-focus_position = Vector2(490, -365)
-focus_scale = Vector2(1.42, 1.42)
+focus_position = Vector2(490, -165)
+focus_scale = Vector2(1.08, 1.08)
 
 [node name="Open" type="Control" parent="." unique_id=1931780141]
 visible = false

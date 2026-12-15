@@ -47,7 +47,7 @@ func visual_rect() -> Rect2:
 	return open_rect if is_open else closed_rect
 
 func toggle_open() -> void:
-	if busy or zoomed:
+	if not input_enabled or busy or zoomed:
 		return
 	if not is_open and require_server_approval and not server_approved:
 		open_requested.emit()

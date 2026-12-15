@@ -1,0 +1,21 @@
+extends SceneTree
+func _initialize():
+	var catalog:=OfficeCatalog.new()
+	assert(catalog.read())
+	assert(catalog.choose("coffee_clerk",{"accepted":[],"completed":[],"events":[]}).id=="coffee_offer")
+	assert(OfficeCatalog.matches({"not":{"money_gte":350}},{"money":349}))
+	assert(not OfficeCatalog.matches({"all":[{"money_gte":350},{"shifts_gte":2}]},{"money":350,"completed_shifts":1}))
+	var cfg:=ConfigFile.new()
+	cfg.load("res://data/office/events.cfg")
+	var lines:=[]
+	for i in 1000:lines.append({"speaker":"guard","text":"Реплика %d" % i})
+	cfg.set_value("guard_intro","dialogue",lines)
+	cfg.save("user://office-catalog-test.cfg")
+	assert(catalog.read("res://data/office/characters.cfg","user://office-catalog-test.cfg"))
+	assert(catalog.choose("guard",{"events":[]}).dialogue.size()==1000)
+	cfg.set_value("guard_intro","available_if",{"unsupported":123})
+	cfg.save("user://office-catalog-test.cfg")
+	assert(not catalog.read("res://data/office/characters.cfg","user://office-catalog-test.cfg"))
+	assert(catalog.errors[0].contains("guard_intro"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://office-catalog-test.cfg"))
+	print("OFFICE CATALOG PASS");quit()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjccmutcp83c0"
-path="res://.godot/imported/yanibox.png-1a7cda7406aec35f979afa38e6fc35d1.ctex"
+uid="uid://2jlfimcbvj5q"
+path="res://.godot/imported/menu.svg-35b64b9fefab6ec7844f9dbf4e66a842.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/shift/characters/yanibox.png"
-dest_files=["res://.godot/imported/yanibox.png-1a7cda7406aec35f979afa38e6fc35d1.ctex"]
+source_file="res://assets/office/ui/menu.svg"
+dest_files=["res://.godot/imported/menu.svg-35b64b9fefab6ec7844f9dbf4e66a842.ctex"]
 
 [params]
 
@@ -39,5 +39,8 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=1024
+process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

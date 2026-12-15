@@ -8,6 +8,20 @@ var player_name: String = ""
 var photo_url: String = ""
 var points: int = 0
 var money: int = 0
+signal appearance_changed
+var selected_player := "yanibox"
+
+func apply_server_profile(profile: Dictionary) -> void:
+	var selected = profile.get("selected_skin")
+	var key := str(selected.get("name","Yanibox")).to_lower() if selected is Dictionary else "yanibox"
+	if key == "glak":key="glack"
+	if key not in ["yanibox","nokros","glack"]:key="yanibox"
+	if selected_player != key:
+		selected_player=key
+		appearance_changed.emit()
+
+func player_appearance() -> CharacterAppearance:
+	return load("res://assets/shift/appearances/"+selected_player+".tres")
 
 
 func save_data() -> void:
@@ -80,6 +94,7 @@ func load_data() -> bool:
 
 
 func reset_data() -> void:
+	selected_player="yanibox"
 	token = ""
 	player_id = 0
 	player_name = ""

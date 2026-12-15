@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://tiles-3.png" id="tiles"]
+
+[node name="Marker" type="Node2D"]
+
+[node name="Icon" type="Node2D" parent="."]
+position = Vector2(-9, -42)
+scale = Vector2(0.25, 0.25)
+
+[node name="Stem" type="Polygon2D" parent="Icon"]
+texture = ExtResource("tiles")
+polygon = PackedVector2Array(3, 10, 11, 3, 56, 0, 65, 5, 65, 17, 56, 91, 48, 98, 14, 99, 7, 91, 0, 22)
+uv = PackedVector2Array(1025, 56, 1033, 49, 1078, 46, 1087, 51, 1087, 63, 1078, 137, 1070, 144, 1036, 145, 1029, 137, 1022, 68)
+
+[node name="Dot" type="Polygon2D" parent="Icon"]
+texture = ExtResource("tiles")
+polygon = PackedVector2Array(12, 108, 25, 103, 39, 104, 51, 112, 55, 125, 51, 137, 40, 144, 25, 145, 13, 139, 5, 127, 6, 116)
+uv = PackedVector2Array(1034, 154, 1047, 149, 1061, 150, 1073, 158, 1077, 171, 1073, 183, 1062, 190, 1047, 191, 1035, 185, 1027, 173, 1028, 162)
+
+[node name="Price" type="Label" parent="."]
+visible = false
+offset_left = -65.0
+offset_top = -34.0
+offset_right = 65.0
+offset_bottom = -3.0
+mouse_filter = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 0.9, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 4

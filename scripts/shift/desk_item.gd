@@ -18,12 +18,19 @@ var pointer_start := Vector2.ZERO
 var pose_start := Vector2.ZERO
 var pose_tween: Tween
 var last_slide_time := 0
+var input_enabled := true
+
+func suspend_input() -> void:
+	input_enabled=false
+	dragging=false
+	if pose_tween != null:pose_tween.kill()
 
 func _ready() -> void:
 	home_position = position
 	home_scale = scale
 
 func reset_pose() -> void:
+	input_enabled=true
 	if pose_tween != null:
 		pose_tween.kill()
 	position = home_position
@@ -42,6 +49,7 @@ func contains_point(viewport_point: Vector2) -> bool:
 	return visual_rect().has_point(get_global_transform_with_canvas().affine_inverse() * viewport_point)
 
 func begin_drag(viewport_point: Vector2) -> void:
+	if not input_enabled:return
 	if pose_tween != null:
 		pose_tween.kill()
 	dragging = true
@@ -86,6 +94,7 @@ func _tap(_local_point: Vector2) -> void:
 	set_zoom(not zoomed)
 
 func set_zoom(value: bool) -> void:
+	if not input_enabled:return
 	if pose_tween != null:
 		pose_tween.kill()
 	zoomed = value

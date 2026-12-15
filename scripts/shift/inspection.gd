@@ -55,7 +55,11 @@ func cancel_interactions() -> void:
 		item.cancel_interaction()
 
 func returning() -> void:
+	if return_tween != null and return_tween.is_running():return
 	$DialogueLayer/Dialogue.stop()
+	$DialogueLayer/Return.disabled=true
+	$Presentation.stop()
+	for item in $DeskLayer/Items.get_children():item.suspend_input()
 	var passport: Control = $DeskLayer/Items/Passport
 	if passport.pose_tween != null:
 		passport.pose_tween.kill()
@@ -67,7 +71,7 @@ func item_at(point: Vector2) -> Control:
 	var items := $DeskLayer/Items.get_children()
 	items.reverse()
 	for item in items:
-		if item is Control and item.has_method("contains_point") and item.visible and item.contains_point(point):
+		if item is Control and item.has_method("contains_point") and item.input_enabled and item.visible and item.contains_point(point):
 			return item
 	return null
 

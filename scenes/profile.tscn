@@ -1,510 +1,456 @@
-[gd_scene format=3 uid="uid://b2fwyh0dy7hkl"]
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/profile.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/network/game_api.gd" id="api"]
+[ext_resource type="Texture2D" path="res://images/yanibox/yanibox_profile.png" id="yanibox"]
+[ext_resource type="Texture2D" path="res://images/nokros/nokros_profile.png" id="nokros"]
+[ext_resource type="Texture2D" path="res://images/glak/glak_profile.png" id="glak"]
+[ext_resource type="Texture2D" path="res://assets/office/profile/new_year_banner.png" id="banner"]
+[ext_resource type="Texture2D" path="res://tiles-3.png" id="tiles"]
+[ext_resource type="Script" path="res://scripts/shift/star_rating.gd" id="rating"]
+[sub_resource type="AtlasTexture" id="Star"]
+atlas = ExtResource("tiles")
+region = Rect2(40, 40, 152, 160)
+[sub_resource type="StyleBoxFlat" id="paper"]
+bg_color = Color(0.94,0.915,0.865,1)
+border_width_left = 2
+content_margin_left = 12.0
+border_width_top = 2
+content_margin_top = 12.0
+border_width_right = 2
+content_margin_right = 12.0
+border_width_bottom = 2
+content_margin_bottom = 12.0
+border_color = Color(0.07,0.08,0.09,1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+[sub_resource type="StyleBoxFlat" id="blue"]
+bg_color = Color(0.16,0.25,0.34,1)
+border_width_left = 2
+content_margin_left = 12.0
+border_width_top = 2
+content_margin_top = 12.0
+border_width_right = 2
+content_margin_right = 12.0
+border_width_bottom = 2
+content_margin_bottom = 12.0
+border_color = Color(0.07,0.08,0.09,1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+[sub_resource type="StyleBoxFlat" id="selected"]
+bg_color = Color(0.26,0.45,0.22,1)
+border_width_left = 2
+content_margin_left = 12.0
+border_width_top = 2
+content_margin_top = 12.0
+border_width_right = 2
+content_margin_right = 12.0
+border_width_bottom = 2
+content_margin_bottom = 12.0
+border_color = Color(0.07,0.08,0.09,1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+[sub_resource type="Theme" id="theme"]
+default_font_size = 23
+Label/colors/font_color = Color(0.08,0.09,0.1,1)
+Button/styles/normal = SubResource("blue")
+Button/styles/hover = SubResource("selected")
+Button/styles/pressed = SubResource("selected")
+TabContainer/styles/panel = SubResource("paper")
+TabContainer/styles/tab_selected = SubResource("paper")
+TabContainer/styles/tab_unselected = SubResource("blue")
+TabContainer/colors/font_selected_color = Color(0.06,0.07,0.08,1)
+TabContainer/colors/font_unselected_color = Color(0.96,0.94,0.9,1)
+TabContainer/font_sizes/font_size = 26
+TabContainer/constants/tab_separation = 12
 
-[ext_resource type="Texture2D" uid="uid://cpv44aebg2nmt" path="res://tiles-3.png" id="1_bfm3i"]
-[ext_resource type="PackedScene" uid="uid://xik502a80dsm" path="res://scenes/lower_menu.tscn" id="1_m7564"]
-[ext_resource type="Script" uid="uid://ctb14u7eqelvw" path="res://scripts/main.gd" id="1_vpega"]
-[ext_resource type="Texture2D" uid="uid://csejlxomvjxr" path="res://images/yanibox/yanibox_profile.png" id="3_b4vjc"]
-[ext_resource type="Texture2D" uid="uid://ccvpvwpd6hbla" path="res://images/nokros/nokros_profile.png" id="4_vpega"]
-[ext_resource type="Texture2D" uid="uid://d00wvnbnghbst" path="res://images/glak/glak_profile.png" id="5_7cwr7"]
+[sub_resource type="StyleBoxFlat" id="DialogBackground"]
+bg_color = Color(0.0,0.0,0.0,0.82)
+expand_margin_top = 30.0
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1,1,1,0.25)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 38.0
+content_margin_bottom = 16.0
+[sub_resource type="StyleBoxFlat" id="DialogContent"]
+bg_color = Color(0,0,0,0)
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 12.0
+content_margin_bottom = 16.0
+[sub_resource type="Theme" id="DialogTheme"]
+default_font_size = 23
+Label/colors/font_color = Color(1,1,1,1)
+Button/colors/font_color = Color(1,1,1,1)
+Button/styles/normal = SubResource("blue")
+Button/styles/hover = SubResource("selected")
+Button/styles/pressed = SubResource("selected")
+AcceptDialog/styles/panel = SubResource("DialogContent")
+Window/styles/embedded_border = SubResource("DialogBackground")
+Window/colors/title_color = Color(1,1,1,1)
+LineEdit/colors/font_color = Color(1,1,1,1)
+LineEdit/styles/normal = SubResource("DialogBackground")
 
-[sub_resource type="StyleBoxFlat" id="Background"]
-bg_color = Color(0.94902, 0.937255, 0.913725, 1)
-
-[sub_resource type="StyleBoxFlat" id="Header"]
-bg_color = Color(0.211765, 0.305882, 0.4, 1)
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-
-[sub_resource type="AtlasTexture" id="SettingsIcon"]
-atlas = ExtResource("1_bfm3i")
-region = Rect2(603, 47, 149, 151)
-
-[sub_resource type="StyleBoxFlat" id="WhiteCard"]
-bg_color = Color(1, 0.992157, 0.972549, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.843137, 0.815686, 0.756863, 1)
-corner_radius_top_left = 36
-corner_radius_top_right = 36
-corner_radius_bottom_right = 36
-corner_radius_bottom_left = 36
-
-[sub_resource type="StyleBoxFlat" id="AvatarFrame"]
-bg_color = Color(0.431373, 0.529412, 0.631373, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.145098, 0.184314, 0.219608, 1)
-corner_radius_top_left = 34
-corner_radius_top_right = 34
-corner_radius_bottom_right = 34
-corner_radius_bottom_left = 34
-
-[sub_resource type="AtlasTexture" id="EditIcon"]
-atlas = ExtResource("1_bfm3i")
-region = Rect2(804, 49, 120, 146)
-
-[sub_resource type="StyleBoxFlat" id="StatCard"]
-bg_color = Color(1, 0.992157, 0.972549, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.843137, 0.815686, 0.756863, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-
-[sub_resource type="AtlasTexture" id="LevelIcon"]
-atlas = ExtResource("1_bfm3i")
-region = Rect2(45, 46, 139, 145)
-
-[sub_resource type="AtlasTexture" id="ScoreIcon"]
-atlas = ExtResource("1_bfm3i")
-region = Rect2(240, 50, 124, 152)
-
-[sub_resource type="AtlasTexture" id="AchievementIcon"]
-atlas = ExtResource("1_bfm3i")
-region = Rect2(420, 49, 134, 137)
-
-[sub_resource type="StyleBoxFlat" id="SelectedCard"]
-bg_color = Color(1, 0.992157, 0.972549, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-border_color = Color(0.227451, 0.717647, 0, 1)
-corner_radius_top_left = 34
-corner_radius_top_right = 34
-corner_radius_bottom_right = 34
-corner_radius_bottom_left = 34
-
-[sub_resource type="StyleBoxFlat" id="SelectedName"]
-bg_color = Color(0.227451, 0.717647, 0, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-
-[sub_resource type="StyleBoxFlat" id="CharacterCard"]
-bg_color = Color(0.878431, 0.858824, 0.819608, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.384314, 0.407843, 0.427451, 1)
-corner_radius_top_left = 34
-corner_radius_top_right = 34
-corner_radius_bottom_right = 34
-corner_radius_bottom_left = 34
-
-[sub_resource type="StyleBoxFlat" id="CharacterName"]
-bg_color = Color(0.94902, 0.937255, 0.913725, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-
-[sub_resource type="StyleBoxFlat" id="Footer"]
-bg_color = Color(0.145098, 0.184314, 0.219608, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-
-[node name="Control" type="Control" unique_id=496219905 node_paths=PackedStringArray("name_label", "score_label")]
+[node name="Profile" type="Control"]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_vpega")
-name_label = NodePath("Page/Body/Content/ProfileCard/ProfileMargin/ProfileRow/Info/name_label")
-score_label = NodePath("Page/Body/Content/Stats/ScoreCard/StatMargin/StatRow/Texts/score_label")
+theme = SubResource("theme")
+script = ExtResource("script")
 
-[node name="Background" type="Panel" parent="." unique_id=1364302110]
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.12,0.2,0.28,1)
 mouse_filter = 2
-theme_override_styles/panel = SubResource("Background")
 
-[node name="Page" type="VBoxContainer" parent="." unique_id=247592680]
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
-[node name="Header" type="PanelContainer" parent="Page" unique_id=1917501431]
-custom_minimum_size = Vector2(0, 170)
+[node name="Page" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("Header")
+theme_override_constants/separation = 10
 
-[node name="HeaderMargin" type="MarginContainer" parent="Page/Header" unique_id=464501589]
-layout_mode = 2
-theme_override_constants/margin_left = 34
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 34
-theme_override_constants/margin_bottom = 20
-
-[node name="HeaderRow" type="HBoxContainer" parent="Page/Header/HeaderMargin" unique_id=460700006]
+[node name="Header" type="HBoxContainer" parent="Margin/Page"]
 layout_mode = 2
 
-[node name="HeaderSpacer" type="Control" parent="Page/Header/HeaderMargin/HeaderRow" unique_id=94338909]
-custom_minimum_size = Vector2(110, 0)
-layout_mode = 2
 
-[node name="Title" type="Label" parent="Page/Header/HeaderMargin/HeaderRow" unique_id=940506414]
+[node name="Title" type="Label" parent="Margin/Page/Header"]
 layout_mode = 2
+text = "ЛИЧНОЕ ДЕЛО"
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.992157, 0.972549, 1)
-theme_override_font_sizes/font_size = 64
-text = "ПРОФИЛЬ"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_colors/font_color = Color(0.97,0.95,0.9,1)
 
-[node name="SettingsButton" type="TextureButton" parent="Page/Header/HeaderMargin/HeaderRow" unique_id=1772630082]
-custom_minimum_size = Vector2(110, 110)
+[node name="Close" type="Button" parent="Margin/Page/Header"]
 layout_mode = 2
-texture_normal = SubResource("SettingsIcon")
-ignore_texture_size = true
-stretch_mode = 5
+text = "В офис ×"
+custom_minimum_size = Vector2(140,48)
 
-[node name="Body" type="CenterContainer" parent="Page" unique_id=1322049013]
+[node name="Tabs" type="TabContainer" parent="Margin/Page"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Content" type="VBoxContainer" parent="Page/Body" unique_id=1491881552]
-custom_minimum_size = Vector2(960, 0)
+[node name="Основное" type="ScrollContainer" parent="Margin/Page/Tabs"]
 layout_mode = 2
-theme_override_constants/separation = 38
+horizontal_scroll_mode = 0
 
-[node name="ProfileCard" type="PanelContainer" parent="Page/Body/Content" unique_id=154090168]
-custom_minimum_size = Vector2(0, 330)
+[node name="Main" type="GridContainer" parent="Margin/Page/Tabs/Основное"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("WhiteCard")
+columns = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 16
 
-[node name="ProfileMargin" type="MarginContainer" parent="Page/Body/Content/ProfileCard" unique_id=1399913319]
+[node name="Identity" type="VBoxContainer" parent="Margin/Page/Tabs/Основное/Main"]
 layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 28
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 28
+custom_minimum_size = Vector2(230,0)
 
-[node name="ProfileRow" type="HBoxContainer" parent="Page/Body/Content/ProfileCard/ProfileMargin" unique_id=887664662]
+[node name="Avatar" type="TextureRect" parent="Margin/Page/Tabs/Основное/Main/Identity"]
 layout_mode = 2
-theme_override_constants/separation = 34
-
-[node name="AvatarFrame" type="PanelContainer" parent="Page/Body/Content/ProfileCard/ProfileMargin/ProfileRow" unique_id=523526710]
-custom_minimum_size = Vector2(270, 270)
-layout_mode = 2
-theme_override_styles/panel = SubResource("AvatarFrame")
-
-[node name="AvatarMargin" type="MarginContainer" parent="Page/Body/Content/ProfileCard/ProfileMargin/ProfileRow/AvatarFrame" unique_id=1893749092]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="Avatar" type="TextureRect" parent="Page/Body/Content/ProfileCard/ProfileMargin/ProfileRow/AvatarFrame/AvatarMargin" unique_id=1869282847]
-layout_mode = 2
-texture = ExtResource("3_b4vjc")
+custom_minimum_size = Vector2(230,260)
+texture = ExtResource("yanibox")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Info" type="VBoxContainer" parent="Page/Body/Content/ProfileCard/ProfileMargin/ProfileRow" unique_id=1850878795]
+[node name="Nickname" type="Button" parent="Margin/Page/Tabs/Основное/Main/Identity"]
+layout_mode = 2
+text = "Yanibox ✎"
+
+[node name="Details" type="VBoxContainer" parent="Margin/Page/Tabs/Основное/Main"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Stats" type="Label" parent="Margin/Page/Tabs/Основное/Main/Details"]
+layout_mode = 2
+text = "Очки: —    ₽ —    Рейтинг: — / 5"
+autowrap_mode = 2
+
+[node name="Rating" type="HBoxContainer" parent="Margin/Page/Tabs/Основное/Main/Details"]
+layout_mode = 2
+script = ExtResource("rating")
+[node name="Star0" type="TextureProgressBar" parent="Margin/Page/Tabs/Основное/Main/Details/Rating"]
+layout_mode = 2
+custom_minimum_size = Vector2(34,36)
+max_value = 1.0
+step = 0.001
+texture_under = SubResource("Star")
+texture_progress = SubResource("Star")
+tint_under = Color(0.35,0.35,0.35,1)
+nine_patch_stretch = true
+[node name="Star1" type="TextureProgressBar" parent="Margin/Page/Tabs/Основное/Main/Details/Rating"]
+layout_mode = 2
+custom_minimum_size = Vector2(34,36)
+max_value = 1.0
+step = 0.001
+texture_under = SubResource("Star")
+texture_progress = SubResource("Star")
+tint_under = Color(0.35,0.35,0.35,1)
+nine_patch_stretch = true
+[node name="Star2" type="TextureProgressBar" parent="Margin/Page/Tabs/Основное/Main/Details/Rating"]
+layout_mode = 2
+custom_minimum_size = Vector2(34,36)
+max_value = 1.0
+step = 0.001
+texture_under = SubResource("Star")
+texture_progress = SubResource("Star")
+tint_under = Color(0.35,0.35,0.35,1)
+nine_patch_stretch = true
+[node name="Star3" type="TextureProgressBar" parent="Margin/Page/Tabs/Основное/Main/Details/Rating"]
+layout_mode = 2
+custom_minimum_size = Vector2(34,36)
+max_value = 1.0
+step = 0.001
+texture_under = SubResource("Star")
+texture_progress = SubResource("Star")
+tint_under = Color(0.35,0.35,0.35,1)
+nine_patch_stretch = true
+[node name="Star4" type="TextureProgressBar" parent="Margin/Page/Tabs/Основное/Main/Details/Rating"]
+layout_mode = 2
+custom_minimum_size = Vector2(34,36)
+max_value = 1.0
+step = 0.001
+texture_under = SubResource("Star")
+texture_progress = SubResource("Star")
+tint_under = Color(0.35,0.35,0.35,1)
+nine_patch_stretch = true
+
+[node name="SkinTitle" type="Label" parent="Margin/Page/Tabs/Основное/Main/Details"]
+layout_mode = 2
+text = "СКИНЫ"
+theme_override_font_sizes/font_size = 30
+
+[node name="Skins" type="GridContainer" parent="Margin/Page/Tabs/Основное/Main/Details"]
+layout_mode = 2
+columns = 3
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+
+[node name="Yanibox" type="VBoxContainer" parent="Margin/Page/Tabs/Основное/Main/Details/Skins"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Portrait" type="TextureRect" parent="Margin/Page/Tabs/Основное/Main/Details/Skins/Yanibox"]
+layout_mode = 2
+custom_minimum_size = Vector2(150,200)
+texture = ExtResource("yanibox")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Margin/Page/Tabs/Основное/Main/Details/Skins/Yanibox"]
+layout_mode = 2
+text = "Yanibox"
+horizontal_alignment = 1
+
+[node name="Action" type="Button" parent="Margin/Page/Tabs/Основное/Main/Details/Skins/Yanibox"]
+layout_mode = 2
+text = "Закрыт"
+custom_minimum_size = Vector2(0,48)
+
+[node name="Nokros" type="VBoxContainer" parent="Margin/Page/Tabs/Основное/Main/Details/Skins"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Portrait" type="TextureRect" parent="Margin/Page/Tabs/Основное/Main/Details/Skins/Nokros"]
+layout_mode = 2
+custom_minimum_size = Vector2(150,200)
+texture = ExtResource("nokros")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Margin/Page/Tabs/Основное/Main/Details/Skins/Nokros"]
+layout_mode = 2
+text = "Nokros"
+horizontal_alignment = 1
+
+[node name="Action" type="Button" parent="Margin/Page/Tabs/Основное/Main/Details/Skins/Nokros"]
+layout_mode = 2
+text = "Закрыт"
+custom_minimum_size = Vector2(0,48)
+
+[node name="GLaK" type="VBoxContainer" parent="Margin/Page/Tabs/Основное/Main/Details/Skins"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Portrait" type="TextureRect" parent="Margin/Page/Tabs/Основное/Main/Details/Skins/GLaK"]
+layout_mode = 2
+custom_minimum_size = Vector2(150,200)
+texture = ExtResource("glak")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Margin/Page/Tabs/Основное/Main/Details/Skins/GLaK"]
+layout_mode = 2
+text = "GLaK"
+horizontal_alignment = 1
+
+[node name="Action" type="Button" parent="Margin/Page/Tabs/Основное/Main/Details/Skins/GLaK"]
+layout_mode = 2
+text = "Закрыт"
+custom_minimum_size = Vector2(0,48)
+
+[node name="Достижения" type="VBoxContainer" parent="Margin/Page/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Summary" type="Label" parent="Margin/Page/Tabs/Достижения"]
+layout_mode = 2
+text = "Достижения аккаунта"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Page/Tabs/Достижения"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Page/Tabs/Достижения/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
-alignment = 1
 
-[node name="name_label" type="Label" parent="Page/Body/Content/ProfileCard/ProfileMargin/ProfileRow/Info" unique_id=1346840987]
+[node name="Reset" type="Button" parent="Margin/Page/Tabs/Достижения"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.105882, 0.133333, 0.156863, 1)
-theme_override_font_sizes/font_size = 70
-text = "Yanibox"
-text_overrun_behavior = 3
+text = "Обнулить мои достижения"
 
-[node name="PlayerId" type="Label" parent="Page/Body/Content/ProfileCard/ProfileMargin/ProfileRow/Info" unique_id=1539330206]
+[node name="Квесты" type="ScrollContainer" parent="Margin/Page/Tabs"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.345098, 0.380392, 0.411765, 1)
-theme_override_font_sizes/font_size = 38
-text = "ID: #1042"
+horizontal_scroll_mode = 0
 
-[node name="EditButton" type="TextureButton" parent="Page/Body/Content/ProfileCard/ProfileMargin/ProfileRow" unique_id=1883092341]
-custom_minimum_size = Vector2(96, 112)
-layout_mode = 2
-size_flags_vertical = 4
-texture_normal = SubResource("EditIcon")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Stats" type="HBoxContainer" parent="Page/Body/Content" unique_id=767149232]
-custom_minimum_size = Vector2(0, 210)
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="LevelCard" type="PanelContainer" parent="Page/Body/Content/Stats" unique_id=2003263592]
+[node name="Content" type="VBoxContainer" parent="Margin/Page/Tabs/Квесты"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StatCard")
-
-[node name="StatMargin" type="MarginContainer" parent="Page/Body/Content/Stats/LevelCard" unique_id=1949058224]
-layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 24
-
-[node name="StatRow" type="HBoxContainer" parent="Page/Body/Content/Stats/LevelCard/StatMargin" unique_id=686761879]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Icon" type="TextureRect" parent="Page/Body/Content/Stats/LevelCard/StatMargin/StatRow" unique_id=1215324506]
-custom_minimum_size = Vector2(92, 110)
-layout_mode = 2
-texture = SubResource("LevelIcon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Texts" type="VBoxContainer" parent="Page/Body/Content/Stats/LevelCard/StatMargin/StatRow" unique_id=123662299]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="Value" type="Label" parent="Page/Body/Content/Stats/LevelCard/StatMargin/StatRow/Texts" unique_id=536468617]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.105882, 0.133333, 0.156863, 1)
-theme_override_font_sizes/font_size = 48
-text = "12"
-
-[node name="Caption" type="Label" parent="Page/Body/Content/Stats/LevelCard/StatMargin/StatRow/Texts" unique_id=1735366752]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.345098, 0.380392, 0.411765, 1)
-theme_override_font_sizes/font_size = 26
-text = "Уровень"
-
-[node name="ScoreCard" type="PanelContainer" parent="Page/Body/Content/Stats" unique_id=1821134059]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StatCard")
-
-[node name="StatMargin" type="MarginContainer" parent="Page/Body/Content/Stats/ScoreCard" unique_id=2113411714]
-layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 24
-
-[node name="StatRow" type="HBoxContainer" parent="Page/Body/Content/Stats/ScoreCard/StatMargin" unique_id=496941532]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Icon" type="TextureRect" parent="Page/Body/Content/Stats/ScoreCard/StatMargin/StatRow" unique_id=756333474]
-custom_minimum_size = Vector2(92, 110)
-layout_mode = 2
-texture = SubResource("ScoreIcon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Texts" type="VBoxContainer" parent="Page/Body/Content/Stats/ScoreCard/StatMargin/StatRow" unique_id=1854208806]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="score_label" type="Label" parent="Page/Body/Content/Stats/ScoreCard/StatMargin/StatRow/Texts" unique_id=2110634146]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.105882, 0.133333, 0.156863, 1)
-theme_override_font_sizes/font_size = 48
-text = "7420"
-text_overrun_behavior = 3
-
-[node name="Caption" type="Label" parent="Page/Body/Content/Stats/ScoreCard/StatMargin/StatRow/Texts" unique_id=499923496]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.345098, 0.380392, 0.411765, 1)
-theme_override_font_sizes/font_size = 26
-text = "Очков"
-
-[node name="AchievementCard" type="PanelContainer" parent="Page/Body/Content/Stats" unique_id=2064974914]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StatCard")
-
-[node name="StatMargin" type="MarginContainer" parent="Page/Body/Content/Stats/AchievementCard" unique_id=1341076593]
-layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 24
-
-[node name="StatRow" type="HBoxContainer" parent="Page/Body/Content/Stats/AchievementCard/StatMargin" unique_id=2055283723]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Icon" type="TextureRect" parent="Page/Body/Content/Stats/AchievementCard/StatMargin/StatRow" unique_id=1051394785]
-custom_minimum_size = Vector2(92, 110)
-layout_mode = 2
-texture = SubResource("AchievementIcon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Texts" type="VBoxContainer" parent="Page/Body/Content/Stats/AchievementCard/StatMargin/StatRow" unique_id=18936474]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="Value" type="Label" parent="Page/Body/Content/Stats/AchievementCard/StatMargin/StatRow/Texts" unique_id=1285094750]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.105882, 0.133333, 0.156863, 1)
-theme_override_font_sizes/font_size = 48
-text = "3"
-
-[node name="Caption" type="Label" parent="Page/Body/Content/Stats/AchievementCard/StatMargin/StatRow/Texts" unique_id=1440889622]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.345098, 0.380392, 0.411765, 1)
-theme_override_font_sizes/font_size = 22
-text = "Достижения"
-
-[node name="CharactersTitle" type="Label" parent="Page/Body/Content" unique_id=2078716950]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.105882, 0.133333, 0.156863, 1)
-theme_override_font_sizes/font_size = 44
-text = "ПЕРСОНАЖИ"
-horizontal_alignment = 1
-
-[node name="Characters" type="HBoxContainer" parent="Page/Body/Content" unique_id=1741724229]
-custom_minimum_size = Vector2(0, 510)
-layout_mode = 2
-theme_override_constants/separation = 22
-
-[node name="YaniboxCard" type="PanelContainer" parent="Page/Body/Content/Characters" unique_id=1843589705]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("SelectedCard")
-
-[node name="CardMargin" type="MarginContainer" parent="Page/Body/Content/Characters/YaniboxCard" unique_id=739651373]
-layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 18
-
-[node name="CardContent" type="VBoxContainer" parent="Page/Body/Content/Characters/YaniboxCard/CardMargin" unique_id=1979494717]
-layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Portrait" type="TextureRect" parent="Page/Body/Content/Characters/YaniboxCard/CardMargin/CardContent" unique_id=1262738585]
+[node name="Event" type="PanelContainer" parent="Margin/Page/Tabs/Квесты/Content"]
 layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("3_b4vjc")
+custom_minimum_size = Vector2(0,220)
+theme_override_styles/panel = SubResource("blue")
+
+[node name="Art" type="TextureRect" parent="Margin/Page/Tabs/Квесты/Content/Event"]
+layout_mode = 2
+texture = ExtResource("banner")
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 6
+mouse_filter = 2
 
-[node name="NamePanel" type="PanelContainer" parent="Page/Body/Content/Characters/YaniboxCard/CardMargin/CardContent" unique_id=1108712426]
-custom_minimum_size = Vector2(0, 78)
+[node name="Overlay" type="MarginContainer" parent="Margin/Page/Tabs/Квесты/Content/Event"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("SelectedName")
+theme_override_constants/margin_left = 55
+theme_override_constants/margin_right = 55
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
 
-[node name="Name" type="Label" parent="Page/Body/Content/Characters/YaniboxCard/CardMargin/CardContent/NamePanel" unique_id=1145648730]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 34
-text = "Yanibox"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="NokrosCard" type="PanelContainer" parent="Page/Body/Content/Characters" unique_id=803645094]
-self_modulate = Color(0.72, 0.72, 0.72, 1)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("CharacterCard")
-
-[node name="CardMargin" type="MarginContainer" parent="Page/Body/Content/Characters/NokrosCard" unique_id=504784008]
-layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 18
-
-[node name="CardContent" type="VBoxContainer" parent="Page/Body/Content/Characters/NokrosCard/CardMargin" unique_id=1752221921]
-layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="Portrait" type="TextureRect" parent="Page/Body/Content/Characters/NokrosCard/CardMargin/CardContent" unique_id=41952477]
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("4_vpega")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="NamePanel" type="PanelContainer" parent="Page/Body/Content/Characters/NokrosCard/CardMargin/CardContent" unique_id=1625600318]
-custom_minimum_size = Vector2(0, 78)
-layout_mode = 2
-theme_override_styles/panel = SubResource("CharacterName")
-
-[node name="Name" type="Label" parent="Page/Body/Content/Characters/NokrosCard/CardMargin/CardContent/NamePanel" unique_id=1439730430]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.105882, 0.133333, 0.156863, 1)
-theme_override_font_sizes/font_size = 34
-text = "Nokros"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="GlakCard" type="PanelContainer" parent="Page/Body/Content/Characters" unique_id=212131491]
-self_modulate = Color(0.72, 0.72, 0.72, 1)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("CharacterCard")
-
-[node name="CardMargin" type="MarginContainer" parent="Page/Body/Content/Characters/GlakCard" unique_id=1586587388]
-layout_mode = 2
-theme_override_constants/margin_left = 18
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 18
-theme_override_constants/margin_bottom = 18
-
-[node name="CardContent" type="VBoxContainer" parent="Page/Body/Content/Characters/GlakCard/CardMargin" unique_id=964723780]
-layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="Portrait" type="TextureRect" parent="Page/Body/Content/Characters/GlakCard/CardMargin/CardContent" unique_id=796807177]
-layout_mode = 2
-size_flags_vertical = 3
-texture = ExtResource("5_7cwr7")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="NamePanel" type="PanelContainer" parent="Page/Body/Content/Characters/GlakCard/CardMargin/CardContent" unique_id=320583166]
-custom_minimum_size = Vector2(0, 78)
-layout_mode = 2
-theme_override_styles/panel = SubResource("CharacterName")
-
-[node name="Name" type="Label" parent="Page/Body/Content/Characters/GlakCard/CardMargin/CardContent/NamePanel" unique_id=1008366899]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.105882, 0.133333, 0.156863, 1)
-theme_override_font_sizes/font_size = 34
-text = "Glak"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Footer" type="PanelContainer" parent="Page" unique_id=1292550327]
-custom_minimum_size = Vector2(0, 190)
-layout_mode = 2
-theme_override_styles/panel = SubResource("Footer")
-
-[node name="FooterCenter" type="CenterContainer" parent="Page/Footer" unique_id=890860741]
+[node name="Text" type="VBoxContainer" parent="Margin/Page/Tabs/Квесты/Content/Event/Overlay"]
 layout_mode = 2
 
-[node name="lower_menu" parent="Page/Footer/FooterCenter" unique_id=393280599 instance=ExtResource("1_m7564")]
-custom_minimum_size = Vector2(960, 154)
+
+[node name="Title" type="Label" parent="Margin/Page/Tabs/Квесты/Content/Event/Overlay/Text"]
 layout_mode = 2
+text = "ГЛОБАЛЬНЫЙ КВЕСТ — НОВЫЙ ГОД!"
+autowrap_mode = 2
+theme_override_colors/font_color = Color(1,0.96,0.85,1)
+
+[node name="Status" type="Label" parent="Margin/Page/Tabs/Квесты/Content/Event/Overlay/Text"]
+layout_mode = 2
+text = "Загрузка…"
+autowrap_mode = 2
+theme_override_colors/font_color = Color(1,0.96,0.85,1)
+
+[node name="Bar" type="ProgressBar" parent="Margin/Page/Tabs/Квесты/Content/Event/Overlay/Text"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,30)
+
+[node name="QuestTitle" type="Label" parent="Margin/Page/Tabs/Квесты/Content"]
+layout_mode = 2
+text = "ЗАДАНИЯ"
+theme_override_font_sizes/font_size = 30
+
+[node name="Rows" type="VBoxContainer" parent="Margin/Page/Tabs/Квесты/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Status" type="Label" parent="Margin/Page"]
+layout_mode = 2
+autowrap_mode = 2
+theme_override_colors/font_color = Color(1,0.94,0.8,1)
+
+[node name="API" type="Node" parent="."]
+layout_mode = 2
+script = ExtResource("api")
+persist_cache = false
+
+[node name="Request" type="HTTPRequest" parent="API"]
+layout_mode = 2
+timeout = 12.0
+
+[node name="RefreshTimer" type="Timer" parent="."]
+layout_mode = 2
+wait_time = 15.0
+
+[node name="EditName" type="ConfirmationDialog" parent="."]
+transparent_bg = true
+theme = SubResource("DialogTheme")
+layout_mode = 2
+title = "Имя игрока"
+size = Vector2i(360,140)
+ok_button_text = "Сохранить"
+cancel_button_text = "Отмена"
+
+[node name="Input" type="LineEdit" parent="EditName"]
+layout_mode = 2
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 340.0
+offset_bottom = 85.0
+max_length = 32
+
+[node name="ConfirmSkin" type="ConfirmationDialog" parent="."]
+transparent_bg = true
+theme = SubResource("DialogTheme")
+layout_mode = 2
+title = "Скин"
+dialog_text = "Подтвердить покупку?"
+size = Vector2i(430,180)
+ok_button_text = "Подтвердить"
+cancel_button_text = "Отмена"
+
+[node name="ConfirmReset" type="ConfirmationDialog" parent="."]
+transparent_bg = true
+theme = SubResource("DialogTheme")
+layout_mode = 2
+title = "Сброс достижений"
+dialog_text = "Сбросить свои достижения? Деньги и квесты сохранятся."
+size = Vector2i(430,180)
+ok_button_text = "Подтвердить"
+cancel_button_text = "Отмена"
