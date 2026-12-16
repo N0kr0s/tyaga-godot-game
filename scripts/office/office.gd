@@ -25,6 +25,7 @@ func _input(event: InputEvent) -> void:
 var player_anchors: Dictionary = {}
 
 func _ready() -> void:
+	AudioManager.play_office()
 	for group in ["Control","Control2","Control3"]:
 		var player: Sprite2D=$Composition.get_node(group+"/player")
 		var dimensions := player.texture.get_size()
@@ -35,11 +36,20 @@ func _ready() -> void:
 	apply_player_appearance()
 	$UI/MenuButton.pressed.connect(func():set_menu(not $UI/Menu.visible))
 	$UI/Menu/Buttons/Exit.pressed.connect(func():GameExit.leave(get_tree()))
+	$UI/Menu/Buttons/Resume.pressed.connect(func():set_menu(false))
 	$UI/Left.pressed.connect(func(): move(-1))
 	$UI/Right.pressed.connect(func(): move(1))
 	$UI/Work.pressed.connect(work)
 	$Composition.part_changed.connect(_update_navigation)
+	$Composition.layout_changed.connect(_layout_changed)
+	get_viewport().size_changed.connect(_layout_changed)
 	_update_navigation(screen_index)
+
+func _layout_changed() -> void:
+	captured = false
+	candidate = null
+	if $UI/Dialogue.visible and not $Interactions.lines.is_empty():
+		$Interactions.show_line()
 
 func apply_player_appearance() -> void:
 	var appearance: CharacterAppearance=PlayerData.player_appearance()

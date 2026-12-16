@@ -53,9 +53,13 @@ func run():
 		await click(scene.get_node("UI/Achievements/Close"),touch)
 		assert(not scene.get_node("UI/Achievements").visible,"Modal close receives real input, not menu dim")
 		assert(scene.get_node("UI/Menu").visible and paused)
-	assert(scene.get_node("UI/Menu/Buttons").get_child_count()==1)
-	await click(scene.get_node("UI/MenuButton"))
+		assert(scene.get_node("UI/Menu/Buttons").get_child_count()==4)
+		assert(not scene.get_node("UI/Menu/Buttons/Fullscreen").visible,"Native menu hides browser-only fullscreen control")
+	await click(scene.get_node("UI/Menu/Buttons/Resume"))
 	assert(not paused,"Real resume click unpauses scene")
+	await click(scene.get_node("UI/MenuButton"),true)
+	await click(scene.get_node("UI/Menu/Buttons/Resume"),true)
+	assert(not paused,"Touch resume unpauses scene")
 	await create_timer(0.4).timeout
 	assert(not npc.click_active)
 	assert(scene.get_node("UI/Menu/Buttons/Exit").text=="Выйти из игры")
@@ -64,4 +68,6 @@ func run():
 	assert(shop.has_node("UI/Shell/Pause/Exit"))
 	assert(not shop.has_node("UI/Shell/Pause/Progress"))
 	shop.free()
+	root.get_node("AudioManager").stop_music()
+	await create_timer(0.3).timeout
 	print("OFFICE MENU POINTER PASS");quit()

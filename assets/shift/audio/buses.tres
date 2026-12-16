@@ -2,9 +2,13 @@
 [resource]
 bus/0/name = &"Master"
 bus/0/volume_db = 0.0
-bus/1/name = &"ShiftVoice"
+bus/1/name = &"Effects"
 bus/1/send = &"Master"
-bus/2/name = &"ShiftSFX"
+bus/2/name = &"Music"
 bus/2/send = &"Master"
-bus/3/name = &"ShiftAmbience"
-bus/3/send = &"Master"
+bus/3/name = &"ShiftVoice"
+bus/3/send = &"Effects"
+bus/4/name = &"ShiftSFX"
+bus/4/send = &"Effects"
+bus/5/name = &"ShiftAmbience"
+bus/5/send = &"Effects"

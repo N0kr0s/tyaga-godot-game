@@ -14,6 +14,9 @@ var pending_auth_url := ""
 var previous_aspect := Window.CONTENT_SCALE_ASPECT_KEEP
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		# Keep the HTML loader over Godot's own splash until the first real frame.
+		RenderingServer.frame_post_draw.connect(JavaScriptBridge.eval.bind("window.dispatchEvent(new Event('tyaga:first-frame'));"), CONNECT_ONE_SHOT)
 	if OS.has_feature("android") or OS.has_feature("ios"):
 		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR)
 	# Expand only this loading screen; restore the game's stretch policy on exit.
@@ -74,6 +77,13 @@ func _layout_strawberry() -> void:
 		screen_scale = viewport.get_screen_transform().get_scale().abs()
 	screen_scale = screen_scale.max(Vector2(0.001, 0.001))
 	var screen_size := viewport.get_visible_rect().size * screen_scale
+	if OS.has_feature("web"):
+		var metrics_json = JavaScriptBridge.eval("window.tyagaDisplay ? JSON.stringify(window.tyagaDisplay.metrics()) : 'null'", true)
+		var metrics = JSON.parse_string(metrics_json) if metrics_json is String else null
+		if metrics is Array and metrics.size() == 6:
+			# Touch targets are measured in CSS pixels, independent of the canvas DPR.
+			screen_size = Vector2(metrics[4], metrics[5])
+			screen_scale = (screen_size / viewport.get_visible_rect().size).max(Vector2(0.001, 0.001))
 	$Training.position = Vector2(16, screen_size.y - 60) / screen_scale
 	$Training.size = Vector2(170,44) / screen_scale
 	$Training.add_theme_font_size_override("font_size",clampi(roundi(18 / screen_scale.y),4,96))

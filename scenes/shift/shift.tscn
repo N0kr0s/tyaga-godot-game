@@ -32,6 +32,9 @@
 
 [ext_resource type="Script" path="res://scripts/shift/game_api.gd" id="game_api"]
 [ext_resource type="Texture2D" path="res://assets/office/ui/menu.svg" id="menu_icon"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="safe"]
+[ext_resource type="Script" path="res://scripts/ui/fullscreen_button.gd" id="fullscreen"]
+[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="audio_settings"]
 
 [sub_resource type="AtlasTexture" id="GearIcon"]
 atlas = ExtResource("tiles")
@@ -150,18 +153,22 @@ emotions = Array[Texture2D]([SubResource("Happy"), SubResource("Impatient"), Sub
 
 [node name="MoneyPaper" type="Panel" parent="UI/Shell" unique_id=101228324]
 layout_mode = 0
-offset_left = 1004.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
 offset_top = 20.0
-offset_right = 1184.0
+offset_right = -120.0
 offset_bottom = 71.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Paper")
 
 [node name="Money" type="Label" parent="UI/Shell" unique_id=1663295412]
 layout_mode = 0
-offset_left = 1020.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -258.0
 offset_top = 25.0
-offset_right = 1168.0
+offset_right = -130.0
 offset_bottom = 67.0
 theme_override_colors/font_color = Color(0.20, 0.24, 0.29, 1)
 theme_override_font_sizes/font_size = 28
@@ -170,10 +177,12 @@ horizontal_alignment = 2
 
 [node name="PauseButton" type="TextureButton" parent="UI/Shell" unique_id=929028714]
 layout_mode = 0
-offset_left = 1202.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -102.0
 offset_top = 20.0
-offset_right = 1259.0
-offset_bottom = 71.0
+offset_right = -20.0
+offset_bottom = 102.0
 texture_normal = ExtResource("menu_icon")
 ignore_texture_size = true
 stretch_mode = 5
@@ -181,9 +190,11 @@ tooltip_text = "Меню"
 
 [node name="Status" type="Label" parent="UI/Shell" unique_id=578493366]
 layout_mode = 0
-offset_left = 395.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -245.0
 offset_top = 24.0
-offset_right = 985.0
+offset_right = 345.0
 offset_bottom = 64.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 22
@@ -191,9 +202,11 @@ horizontal_alignment = 1
 
 [node name="Hint" type="Label" parent="UI/Shell" unique_id=1261879840]
 layout_mode = 0
-offset_left = 350.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -930.0
 offset_top = 660.0
-offset_right = 1250.0
+offset_right = -30.0
 offset_bottom = 698.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 20
@@ -203,9 +216,11 @@ horizontal_alignment = 2
 [node name="SwipeHint" type="Label" parent="UI/Shell" unique_id=1914196925]
 visible = false
 layout_mode = 0
-offset_left = 520.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
 offset_top = 535.0
-offset_right = 1020.0
+offset_right = 380.0
 offset_bottom = 605.0
 theme_override_colors/font_color = Color(1, 0.93, 0.7, 1)
 theme_override_font_sizes/font_size = 40
@@ -215,9 +230,11 @@ horizontal_alignment = 1
 [node name="Notice" type="Panel" parent="UI/Shell" unique_id=953882782]
 visible = false
 layout_mode = 0
-offset_left = 580.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -700.0
 offset_top = 481.0
-offset_right = 1230.0
+offset_right = -50.0
 offset_bottom = 641.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Paper")
@@ -263,9 +280,11 @@ color = Color(0.035, 0.025, 0.04, 0.65)
 
 [node name="Title" type="Label" parent="UI/Shell/Start" unique_id=2021232296]
 layout_mode = 0
-offset_left = 310.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
 offset_top = 230.0
-offset_right = 970.0
+offset_right = 330.0
 offset_bottom = 310.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 40
@@ -274,9 +293,11 @@ horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="UI/Shell/Start" unique_id=1283538691]
 layout_mode = 0
-offset_left = 310.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
 offset_top = 315.0
-offset_right = 970.0
+offset_right = 330.0
 offset_bottom = 365.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 25
@@ -317,36 +338,42 @@ color = Color(0.035, 0.025, 0.04, 0.9)
 
 [node name="Title" type="Label" parent="UI/Shell/Pause" unique_id=466189648]
 layout_mode = 0
-offset_left = 430.0
-offset_top = 155.0
-offset_right = 850.0
-offset_bottom = 225.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 50.0
+offset_right = 210.0
+offset_bottom = 100.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 38
 text = "ПАУЗА"
 horizontal_alignment = 1
 
 [node name="Resume" type="Button" parent="UI/Shell/Pause"]
-offset_left = 460.0
-offset_top = 240.0
-offset_right = 820.0
-offset_bottom = 292.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 120.0
+offset_right = 180.0
+offset_bottom = 172.0
 text = "Продолжить"
 theme_override_font_sizes/font_size = 23
 
-[node name="Mute" type="Button" parent="UI/Shell/Pause"]
-offset_left = 460.0
-offset_top = 306.0
-offset_right = 820.0
-offset_bottom = 358.0
-text = "Звук: включён"
-theme_override_font_sizes/font_size = 23
+[node name="AudioSettings" parent="UI/Shell/Pause" instance=ExtResource("audio_settings")]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 184.0
+offset_right = 180.0
+offset_bottom = 412.0
 
 [node name="Help" type="Label" parent="UI/Shell/Pause" unique_id=552169931]
-offset_left = 320.0
-offset_top = 516.0
-offset_right = 960.0
-offset_bottom = 580.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 630.0
+offset_right = 320.0
+offset_bottom = 690.0
 theme_override_colors/font_color = Color(0.85,0.86,0.88,1)
 theme_override_font_sizes/font_size = 16
 text = "A / D — решение    S — паспорт    P — пауза"
@@ -399,9 +426,11 @@ autowrap_mode = 2
 
 [node name="CashIcon" type="TextureRect" parent="UI/Shell"]
 layout_mode = 0
-offset_left = 1012.0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -292.0
 offset_top = 30.0
-offset_right = 1044.0
+offset_right = -260.0
 offset_bottom = 58.0
 mouse_filter = 2
 texture = SubResource("CashIcon")
@@ -485,20 +514,40 @@ wait_time = 15.0
 
 
 [node name="Office" type="Button" parent="UI/Shell/Pause"]
-offset_left = 460.0
-offset_top = 372.0
-offset_right = 820.0
-offset_bottom = 424.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 432.0
+offset_right = 180.0
+offset_bottom = 484.0
 text = "В офис"
 theme_override_font_sizes/font_size = 23
 
 [node name="Exit" type="Button" parent="UI/Shell/Pause"]
-offset_left = 460.0
-offset_top = 438.0
-offset_right = 820.0
-offset_bottom = 490.0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 560.0
+offset_right = 180.0
+offset_bottom = 612.0
 text = "Выйти из игры"
 theme_override_font_sizes/font_size = 23
+
+[node name="Fullscreen" type="Button" parent="UI/Shell/Pause"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 496.0
+offset_right = 180.0
+offset_bottom = 548.0
+text = "На весь экран"
+theme_override_font_sizes/font_size = 23
+script = ExtResource("fullscreen")
+
+[node name="SafeArea" type="Node" parent="UI/Shell"]
+process_mode = 3
+script = ExtResource("safe")
+controls = Array[NodePath]([NodePath("Mood"), NodePath("MoneyPaper"), NodePath("Money"), NodePath("CashIcon"), NodePath("PauseButton"), NodePath("Offline"), NodePath("Pause/Resume"), NodePath("Pause/AudioSettings"), NodePath("Pause/Office"), NodePath("Pause/Exit"), NodePath("Pause/Fullscreen")])
 
 [node name="Offline" type="HBoxContainer" parent="UI/Shell"]
 visible = false

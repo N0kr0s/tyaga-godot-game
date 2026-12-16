@@ -7,6 +7,7 @@ extends Resource
 @export var swipe: AudioStream
 @export_group("Касса")
 @export var sale: AudioStream
+@export var sale_beep: AudioStream
 @export var fine: AudioStream
 @export var closing: AudioStream
 @export_group("Документы")

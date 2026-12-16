@@ -17,6 +17,16 @@ func run() -> void:
 	assert(not interactions.npcs.archivist.get_node("Marker").visible)
 	await interactions.interact(interactions.npcs.archivist)
 	assert(profile.visible and paused)
+	profile.get_node("Margin/Page/Header/Audio").pressed.emit()
+	await process_frame
+	assert(profile.get_node("AudioPopup").visible,"Profile exposes shared audio settings")
+	var escape := InputEventKey.new()
+	escape.pressed=true
+	escape.keycode=KEY_ESCAPE
+	escape.physical_keycode=KEY_ESCAPE
+	root.push_input(escape,true)
+	await process_frame
+	assert(not profile.get_node("AudioPopup").visible and profile.visible and paused,"Escape closes sound popup without closing profile")
 	assert(interactions.blocked())
 	assert(profile.get_node(profile.QUESTS+"/Rows").get_child(0).get_node("Row/Texts/Title").text=="Нет активных квестов")
 	profile.progression.quests=[{"name":"Done","completed_at":"today","accepted":true}]
@@ -30,5 +40,8 @@ func run() -> void:
 	profile.close()
 	assert(not paused and not profile.visible)
 	assert(not interactions.blocked())
+	office.queue_free()
+	root.get_node("AudioManager").stop_music()
+	await create_timer(0.3).timeout
 	print("OFFICE PROFILE PASS")
 	quit()

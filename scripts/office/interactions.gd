@@ -221,8 +221,8 @@ func show_line() -> void:
 			appearance.voice.add_stream(0,voice)
 	var speaker: Sprite2D = npcs.get(line.speaker,current_npc)
 	if line.speaker == "player":speaker=current_npc.get_parent().get_node("player")
-	var viewport_size: Vector2 = office.get_viewport_rect().size
-	var width := minf(470, viewport_size.x - 24)
+	var safe := ResponsiveLayout.safe_rect(get_viewport()).grow(-12)
+	var width := minf(470, safe.size.x)
 	bubble.size.x = width
 	bubble.get_node("Text").offset_right = width - 20
 	bubble.get_node("Bubble").offset_right = width
@@ -245,14 +245,14 @@ func show_line() -> void:
 	label.offset_bottom=height-12
 	bubble.get_node("Bubble").offset_bottom=height
 	bubble.size.y=height
-	var box := Vector2(clampf(point.x-width*0.5,12,maxf(12,viewport_size.x-width-12)),point.y-height-30)
+	var box := Vector2(clampf(point.x-width*0.5,safe.position.x,maxf(safe.position.x,safe.end.x-width)),point.y-height-30)
 	var side := false
-	if box.y < 12:
+	if box.y < safe.position.y:
 		# Upper-floor speakers: place the cloud alongside the pair, not over their bodies.
 		side=true
 		var player: Sprite2D=current_npc.get_parent().get_node("player")
 		var right_edge := maxf(current_npc.global_position.x,player.global_position.x)+70
-		box=Vector2(clampf(right_edge,12,maxf(12,viewport_size.x-width-12)),clampf(point.y+12,12,maxf(12,viewport_size.y-height-12)))
+		box=Vector2(clampf(right_edge,safe.position.x,maxf(safe.position.x,safe.end.x-width)),clampf(point.y+12,safe.position.y,maxf(safe.position.y,safe.end.y-height)))
 	bubble.position=box
 	if side:
 		var tail_y := clampf(point.y-box.y+20,18,height-18)

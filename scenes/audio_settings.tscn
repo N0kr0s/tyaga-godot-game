@@ -1,0 +1,40 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/ui/audio_settings.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/shift/ui/theme.tres" id="theme"]
+
+[node name="AudioSettings" type="VBoxContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(360, 228)
+theme = ExtResource("theme")
+theme_override_constants/separation = 4
+script = ExtResource("script")
+
+[node name="MusicLabel" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.97,0.95,0.9,1)
+text = "Музыка"
+
+[node name="Music" type="HSlider" parent="."]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+value = 60.0
+focus_mode = 2
+
+[node name="EffectsLabel" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.97,0.95,0.9,1)
+text = "Звуки"
+
+[node name="Effects" type="HSlider" parent="."]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+max_value = 100.0
+step = 1.0
+value = 80.0
+focus_mode = 2

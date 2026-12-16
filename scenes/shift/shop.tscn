@@ -6,23 +6,53 @@
 [ext_resource type="PackedScene" path="res://scenes/shift/character_actor.tscn" id="actor"]
 [ext_resource type="Texture2D" uid="uid://ca2gp8v4u44kh" path="res://assets/shift/characters/tyaga_shop_gray.png" id="bg"]
 [ext_resource type="PackedScene" path="res://scenes/shift/dialogue_view.tscn" id="dialogue"]
+[ext_resource type="Script" uid="uid://sk36g28fewc2" path="res://scripts/shift/feedback.gd" id="feedback"]
+[ext_resource type="Script" uid="uid://br3u6ml7gnbqu" path="res://scripts/ui/responsive_layout.gd" id="layout"]
 [ext_resource type="Script" uid="uid://baqki1idcdqul" path="res://scripts/shift/shop.gd" id="script"]
-[ext_resource type="Resource" path="res://assets/shift/appearances/yanibox.tres" id="seller"]
+[ext_resource type="Resource" uid="uid://dchl1eldx5jrs" path="res://assets/shift/appearances/yanibox.tres" id="seller"]
 [ext_resource type="Theme" uid="uid://cenh6o8svxm3u" path="res://assets/shift/ui/theme.tres" id="theme"]
+[ext_resource type="Texture2D" uid="uid://cxjqdmqkao5ik" path="res://assets/shift/backgrounds/shop_sides_v1.png" id="wide"]
 
-[ext_resource type="Script" path="res://scripts/shift/feedback.gd" id="feedback"]
+[sub_resource type="AtlasTexture" id="SideLeft"]
+atlas = ExtResource("wide")
+region = Rect2(0, 0, 320, 720)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="SideRight"]
+atlas = ExtResource("wide")
+region = Rect2(320, 0, 320, 720)
+filter_clip = true
 
 [node name="Shop" type="Control" unique_id=1991491035]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 0
+offset_left = 122.333374
+offset_right = 1402.3334
+offset_bottom = 720.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.84166664, 0.84166664)
 mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 seller = ExtResource("seller")
+
+[node name="BackgroundLeft" type="TextureRect" parent="." unique_id=1650690645]
+layout_mode = 0
+offset_left = -320.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("SideLeft")
+expand_mode = 1
+
+[node name="BackgroundRight" type="TextureRect" parent="." unique_id=1366269366]
+layout_mode = 0
+offset_left = 1280.0
+offset_right = 1600.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("SideRight")
+expand_mode = 1
 
 [node name="Background" type="TextureRect" parent="." unique_id=12411588]
 layout_mode = 0
@@ -37,22 +67,20 @@ texture = ExtResource("bg")
 polygon = PackedVector2Array(0, 49.734, 134.051, 76.514, 134.051, 382.572, 0, 420.829)
 uv = PackedVector2Array(0, 39.832, 107.241, 61.281, 107.241, 306.403, 0, 337.044)
 
-[node name="Feedback" type="Node2D" parent="."]
+[node name="Feedback" type="Node2D" parent="." unique_id=1724986726]
 position = Vector2(1020, 185)
 script = ExtResource("feedback")
 
-[node name="Reputation" type="Label" parent="Feedback"]
+[node name="Reputation" type="Label" parent="Feedback" unique_id=945776028]
 offset_right = 200.0
 offset_bottom = 30.0
-mouse_filter = 2
 theme_override_font_sizes/font_size = 23
 text = "+ реп"
 
-[node name="Police" type="Label" parent="Feedback"]
+[node name="Police" type="Label" parent="Feedback" unique_id=1308020425]
 offset_top = 30.0
 offset_right = 230.0
 offset_bottom = 58.0
-mouse_filter = 2
 theme_override_font_sizes/font_size = 20
 text = "+ внимание полиции"
 
@@ -60,6 +88,11 @@ text = "+ внимание полиции"
 position = Vector2(955, 775)
 appearance = ExtResource("seller")
 body_height = 660.0
+
+[node name="Sprite" parent="Seller/Gesture/Walk/Idle/Impatience" index="0"]
+position = Vector2(-234.95341, -357.4225)
+scale = Vector2(0.6971831, 0.6971831)
+texture = ExtResource("6_cfbyw")
 
 [node name="Background2" type="TextureRect" parent="." unique_id=1314298705]
 layout_mode = 0
@@ -89,6 +122,9 @@ position = Vector2(-270, 840)
 
 [node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=336394541]
 layer = 10
+offset = Vector2(122.333374, 0)
+scale = Vector2(0.84166664, 0.84166664)
+transform = Transform2D(0.84166664, 0, 0, 0.84166664, 122.333374, 0)
 
 [node name="Dialogue" parent="DialogueLayer" unique_id=1420193163 instance=ExtResource("dialogue")]
 visible = false
@@ -98,6 +134,10 @@ offset_left = 295.0
 offset_top = 65.0
 offset_right = 765.0
 offset_bottom = 205.0
+
+[node name="Layout" type="Node" parent="." unique_id=1792172380]
+script = ExtResource("layout")
+canvas_layers = Array[NodePath]([NodePath("DialogueLayer")])
 
 [editable path="Seller"]
 [editable path="Customer"]

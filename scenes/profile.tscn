@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/office/profile/new_year_banner.png" id="banner"]
 [ext_resource type="Texture2D" path="res://tiles-3.png" id="tiles"]
 [ext_resource type="Script" path="res://scripts/shift/star_rating.gd" id="rating"]
+[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="audio_settings"]
 [sub_resource type="AtlasTexture" id="Star"]
 atlas = ExtResource("tiles")
 region = Rect2(40, 40, 152, 160)
@@ -152,6 +153,11 @@ layout_mode = 2
 text = "ЛИЧНОЕ ДЕЛО"
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.97,0.95,0.9,1)
+
+[node name="Audio" type="Button" parent="Margin/Page/Header"]
+layout_mode = 2
+text = "Звук"
+custom_minimum_size = Vector2(96,48)
 
 [node name="Close" type="Button" parent="Margin/Page/Header"]
 layout_mode = 2
@@ -454,3 +460,16 @@ dialog_text = "Сбросить свои достижения? Деньги и �
 size = Vector2i(430,180)
 ok_button_text = "Подтвердить"
 cancel_button_text = "Отмена"
+
+[node name="AudioPopup" type="PopupPanel" parent="."]
+size = Vector2i(420,280)
+title = "Звук"
+
+[node name="AudioSettings" parent="AudioPopup" instance=ExtResource("audio_settings")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0

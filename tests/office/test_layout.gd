@@ -8,11 +8,12 @@ func run() -> void:
 	root.add_child(scene)
 	await process_frame
 	var composition = scene.get_node("Composition")
-	for viewport_size in [Vector2(1280,720), Vector2(1920,1080), Vector2(720,1280)]:
+	for viewport_size in [Vector2(1280,720), Vector2(1920,1080), Vector2(1600,720), Vector2(1920,720), Vector2(720,1280)]:
 		scene.size = viewport_size
 		composition.fit_to_parent()
-		assert(composition.size == Vector2(1280,720))
+		assert(composition.size.y == 720)
 		assert(composition.scale.x == composition.scale.y)
+		assert(is_equal_approx(composition.size.x * composition.scale.x, viewport_size.x))
 		for part in 3:
 			composition.part = part
 			await create_timer(composition.disappearance_seconds + composition.slide_seconds + composition.appearance_seconds + 0.1).timeout
@@ -20,8 +21,12 @@ func run() -> void:
 				var group = composition.get_node(["Control","Control2","Control3"][i])
 				assert(group.visible == (i == part))
 				assert(group.has_node("player"))
-			assert(composition.get_node("TextureRect").texture.region.position.x == part * 1920)
-			assert(composition.get_node("TextureRect2").texture.region.position.x == part * 1920)
+			var crop: Rect2 = composition.get_node("TextureRect").texture.region
+			assert(crop.position.x >= 0 and crop.end.x <= 5760)
+			assert(crop == composition.get_node("TextureRect2").texture.region)
+			assert(is_equal_approx(crop.size.x, composition.size.x * 1.5))
+			var active = composition.get_node(["Control", "Control2", "Control3"][part])
+			assert(is_equal_approx(active.position.x * 1.5 + crop.position.x, part * 1920.0), "NPCs stay aligned with the panorama")
 			assert(scene.get_node("UI/Left").visible == (part > 0))
 			assert(scene.get_node("UI/Work").visible == (part == 2))
 	assert(composition.get_node("Control/player").position == Vector2(340,570))
@@ -46,6 +51,13 @@ func run() -> void:
 	assert(composition.get_node("Control2").modulate.a < 1.0, "Reveal follows slide")
 	await create_timer(composition.appearance_seconds + 0.1).timeout
 	assert(is_equal_approx(composition.get_node("Control2").modulate.a, 1.0))
+	composition.part = 2
+	await create_timer(composition.disappearance_seconds * 0.5).timeout
+	scene.size = Vector2(1600,720)
+	composition.fit_to_parent()
+	assert(not composition.transitioning,"Resize settles camera at the selected room")
+	assert(composition.get_node("Control3").visible)
+	assert(is_equal_approx(composition.get_node("TextureRect").texture.region.end.x,5760))
 
 	scene.queue_free()
 	await process_frame

@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Android signing credentials
+*.keystore
+*.jks
+.godot/
+export_credentials.cfg

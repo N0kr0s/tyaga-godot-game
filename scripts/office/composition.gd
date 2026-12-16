@@ -17,6 +17,8 @@ var appearance_tween: Tween
 var displayed_part := -1
 
 signal part_changed(index: int)
+signal layout_changed
+var camera_x := 0.0
 
 func _ready() -> void:
 	get_parent().resized.connect(fit_to_parent)
@@ -25,14 +27,29 @@ func _ready() -> void:
 
 func fit_to_parent() -> void:
 	var available: Vector2 = get_parent().size
-	size = Vector2(1280, 720)
-	var factor := minf(available.x / size.x, available.y / size.y)
+	var factor := minf(available.x / 1280.0, available.y / 720.0)
+	size = Vector2(maxf(1280, available.x / maxf(factor, 0.001)), 720)
 	scale = Vector2.ONE * factor
 	position = (available - size * factor) / 2.0
+	if transitioning:
+		appearance_tween.kill()
+		transitioning = false
+		_set_blur(0)
+		_show_part()
+	_set_panorama_x(part * 1920.0)
+	layout_changed.emit()
 
 func _set_panorama_x(value: float) -> void:
+	camera_x = value
+	var width := minf(size.x * 1.5, 5760)
+	var left := clampf(value - (width - 1920) * 0.5, 0, 5760 - width)
 	for layer in [$TextureRect, $TextureRect2]:
-		layer.texture.region = Rect2(value, 0, 1920, 1080)
+		layer.texture.region = Rect2(left, 0, width, 1080)
+	for i in 3:
+		var group: Control = get_node(["Control", "Control2", "Control3"][i])
+		group.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		group.size = Vector2(1280, 720)
+		group.position.x = (i * 1920.0 - left) / 1.5
 
 func _set_blur(amount: float) -> void:
 	$CameraBlur.visible = camera_blur_strength > 0.0 and amount > 0.001
@@ -86,7 +103,7 @@ func apply_part() -> void:
 		appearance_tween.tween_method(_departure_frame.bind(previous), 0.0, 1.0, disappearance_seconds)
 	appearance_tween.tween_callback(_hide_characters)
 	if not initial and slide_seconds > 0.0:
-		var current_x: float = $TextureRect.texture.region.position.x
+		var current_x: float = camera_x
 		appearance_tween.tween_method(_slide_frame.bind(current_x, part * 1920.0), 0.0, 1.0, slide_seconds)
 	else:
 		_set_panorama_x(part * 1920.0)

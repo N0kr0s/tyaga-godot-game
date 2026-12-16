@@ -229,6 +229,8 @@ func _apply_state() -> void:
 					var dialogue=$Inspection/DialogueLayer/Dialogue if $Inspection.visible else $Shop/DialogueLayer/Dialogue
 					dialogue.say(session.current.line(&"angry_reply"),session.current.appearance)
 				else:
+					$Audio.play_event(&"sale" if outcome.sold else &"swipe")
+					if outcome.fine > 0:$Audio.play_event(&"fine")
 					$Shop.speak(session.current.line(&"sale_reply" if outcome.sold else &"refusal_reply"),session.current.appearance)
 					$UI/Shell/Notice/Title.text="ШТРАФ" if outcome.fine>0 else ("ПРОДАЖА" if outcome.sold else "ОТКАЗ")
 					$UI/Shell/Notice/Text.text="−%d ₽" % int(outcome.fine) if outcome.fine>0 else ("+%d ₽" % int(outcome.amount) if outcome.sold else "Без продажи")

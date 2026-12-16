@@ -14,7 +14,7 @@ config/name="TYAGA"
 run/main_scene="res://scenes/auth.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.05882353, 0.06666667, 0.08235294, 1)
-boot_splash/image="uid://bux0dcpqgo3qi"
+boot_splash/image="res://web/assets/loader-landscape-v1.png"
 config/icon="uid://c1hfu7qm0ddu2"
 
 [audio]
@@ -24,6 +24,7 @@ buses/default_bus_layout="res://assets/shift/audio/buses.tres"
 [autoload]
 
 PlayerData="*res://scripts/PlayerData.gd"
+AudioManager="*res://scenes/audio_manager.tscn"
 
 [display]
 
@@ -32,6 +33,7 @@ window/size/viewport_height=720
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/handheld/orientation=4
 window/size/min_width=320
 window/size/min_height=320

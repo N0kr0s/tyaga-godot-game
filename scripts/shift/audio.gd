@@ -7,8 +7,27 @@ extends Node
 var muted := false
 var next_player := 0
 
+func _ready() -> void:
+	if bank != null and bank.footsteps != null:
+		var stream := bank.footsteps.duplicate() as AudioStreamOggVorbis
+		stream.loop = true
+		$Footsteps.stream = stream
+
+func set_walking(value: bool) -> void:
+	if value and not muted and $Footsteps.stream != null:
+		if not $Footsteps.playing:$Footsteps.play()
+	else:
+		$Footsteps.stop()
+
 func play_event(event: StringName) -> void:
 	if muted or bank == null:
+		return
+	if event == &"footsteps":return # Continuous recording belongs to the movement interval.
+	if event == &"sale":
+		$Cash.stream = bank.sale
+		$Beep.stream = bank.sale_beep
+		if $Cash.stream != null:$Cash.play()
+		if $Beep.stream != null:$Beep.play()
 		return
 	var stream: AudioStream = bank.get(event)
 	if stream == null:
@@ -41,7 +60,13 @@ func set_muted(value: bool) -> void:
 		start_ambience()
 
 func stop_all() -> void:
+	$Footsteps.stop()
+	$Cash.stop()
+	$Beep.stop()
 	$Shop.stop()
 	$Street.stop()
 	for player in $Effects.get_children():
 		player.stop()
+
+func _exit_tree() -> void:
+	stop_all()

@@ -10,6 +10,19 @@ bank = ExtResource("bank")
 
 [node name="Effects" type="Node" parent="."]
 
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+bus = &"ShiftSFX"
+volume_db = -18.0
+playback_type = 1
+
+[node name="Cash" type="AudioStreamPlayer" parent="."]
+bus = &"ShiftSFX"
+volume_db = -22.0
+
+[node name="Beep" type="AudioStreamPlayer" parent="."]
+bus = &"ShiftSFX"
+volume_db = -12.0
+
 [node name="Effect0" type="AudioStreamPlayer" parent="Effects"]
 bus = &"ShiftSFX"
 

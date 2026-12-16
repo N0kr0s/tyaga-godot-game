@@ -8,6 +8,18 @@
 [ext_resource type="PackedScene" path="res://scenes/shift/phone.tscn" id="phone"]
 [ext_resource type="Script" uid="uid://bfsgf5oaye1ur" path="res://scripts/shift/inspection.gd" id="script"]
 [ext_resource type="Theme" uid="uid://cenh6o8svxm3u" path="res://assets/shift/ui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/ui/responsive_layout.gd" id="layout"]
+[ext_resource type="Texture2D" path="res://assets/shift/backgrounds/desk_sides_v1.png" id="wide"]
+
+[sub_resource type="AtlasTexture" id="SideLeft"]
+atlas = ExtResource("wide")
+region = Rect2(0, 0, 320, 720)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="SideRight"]
+atlas = ExtResource("wide")
+region = Rect2(320, 0, 320, 720)
+filter_clip = true
 
 [sub_resource type="Animation" id="Present"]
 resource_name = "present"
@@ -40,6 +52,23 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
+
+[node name="BackgroundLeft" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -320.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("SideLeft")
+expand_mode = 1
+
+[node name="BackgroundRight" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1280.0
+offset_right = 1600.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = SubResource("SideRight")
+expand_mode = 1
 
 [node name="Background" type="TextureRect" parent="." unique_id=1492661645]
 layout_mode = 0
@@ -138,6 +167,10 @@ horizontal_alignment = 1
 
 [node name="Presentation" type="AnimationPlayer" parent="." unique_id=2085341020]
 libraries/ = SubResource("PresentLibrary")
+
+[node name="Layout" type="Node" parent="."]
+script = ExtResource("layout")
+canvas_layers = Array[NodePath]([NodePath("DeskLayer"), NodePath("DialogueLayer")])
 
 [editable path="DeskLayer/Items/Passport"]
 [editable path="DeskLayer/Items/Phone"]

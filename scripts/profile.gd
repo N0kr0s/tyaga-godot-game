@@ -17,6 +17,7 @@ var training_state: Dictionary = {}
 @onready var tabs: TabContainer = $Margin/Page/Tabs
 
 func _ready() -> void:
+	$Margin/Page/Header/Audio.pressed.connect(func():$AudioPopup.popup_centered(Vector2i(420,280)))
 	$Margin/Page/Header/Close.pressed.connect(close)
 	get_node(MAIN+"/Identity/Nickname").pressed.connect(edit_name)
 	$EditName.confirmed.connect(save_name)
@@ -34,6 +35,11 @@ func _ready() -> void:
 
 func fit() -> void:
 	if not is_node_ready():return
+	var safe := ResponsiveLayout.safe_rect(get_viewport())
+	$Margin.offset_left = safe.position.x
+	$Margin.offset_top = safe.position.y
+	$Margin.offset_right = safe.end.x - size.x
+	$Margin.offset_bottom = safe.end.y - size.y
 	get_node(MAIN).columns = 1 if size.x < 760 else 2
 	get_node(MAIN+"/Details/Skins").columns = 1 if size.x < 540 else 3
 	get_node(MAIN+"/Identity/Avatar").custom_minimum_size.y = 180 if size.x < 760 else 300
@@ -54,6 +60,7 @@ func open(demo: bool, data: Dictionary = {}, reset: Callable = Callable()) -> vo
 func close() -> void:
 	# Do not discard an in-flight purchase or name change.
 	if mutation_pending:return
+	$AudioPopup.hide()
 	$RefreshTimer.stop()
 	hide()
 	get_tree().paused=previous_pause
@@ -64,6 +71,10 @@ func close() -> void:
 func _input(event: InputEvent) -> void:
 	if not visible:return
 	if event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
+		if $AudioPopup.visible:
+			$AudioPopup.hide()
+			get_viewport().set_input_as_handled()
+			return
 		if $EditName.visible or $ConfirmSkin.visible or $ConfirmReset.visible:return
 		close()
 		get_viewport().set_input_as_handled()

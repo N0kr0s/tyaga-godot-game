@@ -14,6 +14,7 @@ func check(condition: bool, message: String) -> void:
 		push_error(message)
 
 func _run() -> void:
+	root.size = Vector2i(1280, 720)
 	var day := {"year": 2026, "month": 10, "day": 28}
 	check(ShiftCalendar.age_on(2008, 10, 28, day) == 18, "18th birthday is eligible")
 	check(ShiftCalendar.age_on(2008, 10, 29, day) == 17, "Tomorrow's birthday is underage")
@@ -245,6 +246,8 @@ func _run() -> void:
 		await capture("results")
 	game.queue_free()
 	await process_frame
+	root.get_node("AudioManager").stop_music()
+	await create_timer(0.3).timeout
 	print("SHIFT CHECKS: %d passed, %d failed" % [checks - failures.size(), failures.size()])
 	quit(0 if failures.is_empty() else 1)
 

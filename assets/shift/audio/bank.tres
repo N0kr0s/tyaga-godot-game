@@ -1,4 +1,14 @@
 [gd_resource type="Resource" script_class="ShiftAudioBank" format=3]
 [ext_resource type="Script" path="res://scripts/shift/audio_bank.gd" id="script"]
+[ext_resource type="AudioStream" path="res://sounds/cash-register-purchase.mp3" id="cash"]
+[ext_resource type="AudioStream" path="res://sounds/perfect_beep.ogg" id="beep"]
+[ext_resource type="AudioStream" path="res://sounds/bamboo-swing.wav" id="refusal"]
+[ext_resource type="AudioStream" path="res://sounds/pasport_open.ogg" id="passport"]
+[ext_resource type="AudioStream" path="res://sounds/fast_steps.ogg" id="steps"]
 [resource]
 script = ExtResource("script")
+sale = ExtResource("cash")
+sale_beep = ExtResource("beep")
+swipe = ExtResource("refusal")
+paper_open = ExtResource("passport")
+footsteps = ExtResource("steps")

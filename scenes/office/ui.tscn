@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" path="res://assets/office/ui/menu.svg" id="menu_icon"]
 [ext_resource type="Texture2D" path="res://assets/office/ui/briefcase.svg" id="work_icon"]
 [ext_resource type="Texture2D" path="res://tiles-3.png" id="tiles"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="safe"]
+[ext_resource type="Script" path="res://scripts/ui/fullscreen_button.gd" id="fullscreen"]
+[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="audio_settings"]
 [sub_resource type="AtlasTexture" id="CashIcon"]
 atlas = ExtResource("tiles")
 region = Rect2(208,546,160,140)
@@ -145,26 +148,46 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -200.0
-offset_top = -30.0
+offset_top = -260.0
 offset_right = 200.0
-offset_bottom = 30.0
+offset_bottom = 260.0
 theme = ExtResource("office_theme")
-theme_override_constants/separation = 20
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Resume" type="Button" parent="Menu/Buttons"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Продолжить"
+
+[node name="AudioSettings" parent="Menu/Buttons" instance=ExtResource("audio_settings")]
+layout_mode = 2
+
+[node name="Fullscreen" type="Button" parent="Menu/Buttons"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "На весь экран"
+script = ExtResource("fullscreen")
 
 [node name="Exit" type="Button" parent="Menu/Buttons" unique_id=1380717197]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Выйти из игры"
 
+[node name="SafeArea" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("safe")
+controls = Array[NodePath]([NodePath("Left"), NodePath("Right"), NodePath("Work"), NodePath("MoneyPaper"), NodePath("Status"), NodePath("Retry"), NodePath("MenuButton"), NodePath("Menu/Buttons")])
+
 
 [node name="MenuButton" type="TextureButton" parent="."]
 process_mode = 3
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -78.0
+offset_left = -102.0
 offset_right = -20.0
 offset_top = 15.0
-offset_bottom = 73.0
+offset_bottom = 97.0
 texture_normal = ExtResource("menu_icon")
 ignore_texture_size = true
 stretch_mode = 5

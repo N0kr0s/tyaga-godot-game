@@ -98,7 +98,10 @@ func travel(from: Vector2, to: Vector2, seconds: float, kind: StringName, facing
 func _apply_departure_shadow() -> void:
 	if motion_kind != &"leave":
 		return
-	var edge_distance := position.x if route_end.x < route_start.x else get_viewport_rect().size.x - position.x
+	var bounds: Rect2 = get_viewport_rect()
+	if get_parent() is CanvasItem:
+		bounds = get_parent().get_global_transform_with_canvas().affine_inverse() * bounds
+	var edge_distance: float = position.x - bounds.position.x if route_end.x < route_start.x else bounds.end.x - position.x
 	var amount := 1.0 - smoothstep(-shadow_outside_distance, shadow_start_distance, edge_distance)
 	$Gesture/Walk/Idle/Impatience/Sprite.self_modulate = Color.WHITE.lerp(departure_shadow_color, amount)
 

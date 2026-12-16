@@ -44,7 +44,6 @@ var progress_store := ShiftProgress.new()
 var catalog := CustomerCatalog.new()
 var session := CounterShiftSession.new()
 var last_phase := -1
-var muted := false
 var paused_by_minigame := false
 var abandonment_started := false
 var angry_line_done := false
@@ -54,12 +53,16 @@ var angry_feedback_delta := 0.0
 var angry_dialogue: Control
 
 func _ready() -> void:
+	AudioManager.play_shop()
+	$Shop/Layout.changed.connect(_fit_layout)
+	$Inspection/Layout.changed.connect(_fit_layout)
+	_fit_layout()
 	$Inspection/DeskLayer/Items/Passport.opened_changed.connect(func(opened: bool):
 		if opened and session.mode in [CounterShiftSession.Mode.DESK, CounterShiftSession.Mode.TO_DESK]:
 			session.inspected_current = true)
 	$Shop.arrived.connect(_arrival_done)
 	$Shop.departed.connect(_departure_done)
-	$Shop.footstep.connect(func(): $Audio.play_event(&"footsteps"))
+	$Shop.walking_changed.connect($Audio.set_walking)
 	$Inspection.document_returned.connect(_on_return)
 	$Inspection.examined_photo.connect(_photo_examined)
 	$Inspection.sound_requested.connect(func(event: StringName): $Audio.play_event(event))
@@ -81,7 +84,6 @@ func _ready() -> void:
 	$UI/Shell/PauseButton.pressed.connect(func(): set_paused(true))
 	$UI/Shell/Pause/Exit.pressed.connect(_exit_game)
 	$UI/Shell/Pause/Resume.pressed.connect(func(): set_paused(false))
-	$UI/Shell/Pause/Mute.pressed.connect(_toggle_mute)
 	$UI/Shell/Results/Receipt/Restart.pressed.connect(_restart)
 	session.clock.minute_changed.connect(_minute_changed)
 	session.clock.closing_started.connect(func(): $Audio.play_event(&"closing"))
@@ -316,7 +318,8 @@ func _on_decision(sell: bool) -> void:
 	$UI/Shell/Notice/Title.text = "ШТРАФ" if result.fine > 0 else ("ПРОДАЖА" if sell else "ОТКАЗ")
 	$UI/Shell/Notice/Text.text = result.reply if result.fine > 0 else ("+%d ₽" % int(result.amount) if sell else "Без продажи")
 	$UI/Shell/Notice.show()
-	$Audio.play_event(&"fine" if result.fine > 0 else (&"sale" if sell else &"swipe"))
+	$Audio.play_event(&"sale" if sell else &"swipe")
+	if result.fine > 0:$Audio.play_event(&"fine")
 	_update_customer_mood()
 	$ReactionTimer.start(fine_seconds if result.fine > 0 else reaction_seconds)
 	_update_hud()
@@ -383,15 +386,6 @@ func set_paused(value: bool) -> void:
 	$UI/Shell/Pause.visible = value
 	get_tree().paused = value
 
-func _toggle_mute() -> void:
-	muted = not muted
-	$Audio.set_muted(muted)
-	for dialogue in [$Shop/DialogueLayer/Dialogue, $Inspection/DialogueLayer/Dialogue]:
-		dialogue.muted = muted
-		if muted:
-			dialogue.get_node("Voice").stop()
-	$UI/Shell/Pause/Mute.text = "Звук: выключен" if muted else "Звук: включён"
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and pause_when_unfocused:
 		set_paused(true)
@@ -401,6 +395,16 @@ func _check_orientation() -> void:
 	$UI/Shell/Portrait.visible = dimensions.y > dimensions.x
 	if dimensions.y > dimensions.x:
 		set_paused(true)
+
+func _fit_layout() -> void:
+	$Gestures.cancel()
+	$Environment.transform = $Shop.get_transform()
+	# The stage keeps its authored coordinates; gestures use viewport coordinates.
+	var rect := Rect2(Vector2(0, 70), Vector2(1280, 650))
+	$Gestures.counter_rect = $Shop.get_global_transform() * rect
+	$Gestures.counter_rect.position.x = 0
+	$Gestures.counter_rect.size.x = get_viewport_rect().size.x
+	$Shop.fit_routes()
 
 func _exit_tree() -> void:
 	if paused_by_minigame:
