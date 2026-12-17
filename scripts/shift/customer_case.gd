@@ -19,7 +19,7 @@ extends Resource
 @export var return_reply: String = "Всё посмотрели?"
 @export var starts_closed: bool = false
 @export var angry_reply := "Всё, хватит. Я в другое место пойду."
-@export_range(0.1, 120, 0.1, "or_greater") var patience_seconds := 12.0
+@export_range(0.1, 120, 0.1, "or_greater") var patience_seconds := 20.0
 @export_range(0, 1) var refusal_shop_rate_cost := 0.03
 # Kept for old .tres resources. Negative means no legacy override.
 @export_storage var refusal_rating_cost := -1.0

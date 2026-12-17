@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ShiftCustomer" format=3]
+[gd_resource type="Resource" script_class="ShiftCustomer" format=3 uid="uid://b3svtx1fyy6q7"]
 
-[ext_resource type="Script" path="res://scripts/shift/customer_case.gd" id="script"]
-[ext_resource type="Resource" path="res://assets/shift/appearances/03.tres" id="appearance"]
+[ext_resource type="Resource" uid="uid://cvtr0dxywtgsn" path="res://assets/shift/appearances/03.tres" id="appearance"]
+[ext_resource type="Script" uid="uid://d3m0emevdb413" path="res://scripts/shift/customer_case.gd" id="script"]
 
 [resource]
 script = ExtResource("script")
@@ -12,11 +12,10 @@ patronymic = "Олеговна"
 birth_year = 1998
 birth_month = 3
 birth_day = 8
+appearance = ExtResource("appearance")
 greeting = "Можно привычную? А, вы меня не помните."
 document_reply = "Да, конечно. Сейчас достану."
 waiting_reply = "Я на фото не очень. Не выспался человек."
 photo_reply = "Да, это я. Просто другая причёска."
-refusal_reply = "Понятно. Тогда ничего не надо."
 sale_reply = "Спасибо. Хорошего вечера!"
-starts_closed = false
-appearance = ExtResource("appearance")
+refusal_reply = "Понятно. Тогда ничего не надо."

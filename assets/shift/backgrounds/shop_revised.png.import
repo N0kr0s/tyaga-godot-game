@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxjqdmqkao5ik"
-path="res://.godot/imported/shop_sides_v1.png-f1c7540b5cf8a0a58fdd42db2f9f1e7a.ctex"
+uid="uid://2ijcsaiudwq7"
+path="res://.godot/imported/shop_revised.png-a7faa944574d869d3e5e0d76dce71355.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/shift/backgrounds/shop_sides_v1.png"
-dest_files=["res://.godot/imported/shop_sides_v1.png-f1c7540b5cf8a0a58fdd42db2f9f1e7a.ctex"]
+source_file="res://assets/shift/backgrounds/shop_revised.png"
+dest_files=["res://.godot/imported/shop_revised.png-a7faa944574d869d3e5e0d76dce71355.ctex"]
 
 [params]
 

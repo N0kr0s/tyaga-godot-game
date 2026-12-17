@@ -1,71 +1,36 @@
 [gd_scene format=3 uid="uid://b72sdlrun73ai"]
 
 [ext_resource type="Texture2D" uid="uid://cjccmutcp83c0" path="res://assets/shift/characters/players/yanibox.png" id="6_cfbyw"]
-[ext_resource type="Texture2D" uid="uid://dt5xxdi44eo42" path="res://assets/shift/characters/tyaga_shop_gray(1).png" id="7_hqkrr"]
 [ext_resource type="Texture2D" uid="uid://cm66ukaj0mduv" path="res://assets/shift/characters/01.png" id="8_s7voi"]
 [ext_resource type="PackedScene" path="res://scenes/shift/character_actor.tscn" id="actor"]
-[ext_resource type="Texture2D" uid="uid://ca2gp8v4u44kh" path="res://assets/shift/characters/tyaga_shop_gray.png" id="bg"]
+[ext_resource type="Script" uid="uid://jgercm7wiad5" path="res://scripts/ui/shop_artwork.gd" id="artwork"]
+[ext_resource type="Texture2D" uid="uid://2ijcsaiudwq7" path="res://assets/shift/backgrounds/shop_revised.png" id="bg"]
 [ext_resource type="PackedScene" path="res://scenes/shift/dialogue_view.tscn" id="dialogue"]
 [ext_resource type="Script" uid="uid://sk36g28fewc2" path="res://scripts/shift/feedback.gd" id="feedback"]
 [ext_resource type="Script" uid="uid://br3u6ml7gnbqu" path="res://scripts/ui/responsive_layout.gd" id="layout"]
 [ext_resource type="Script" uid="uid://baqki1idcdqul" path="res://scripts/shift/shop.gd" id="script"]
 [ext_resource type="Resource" uid="uid://dchl1eldx5jrs" path="res://assets/shift/appearances/yanibox.tres" id="seller"]
 [ext_resource type="Theme" uid="uid://cenh6o8svxm3u" path="res://assets/shift/ui/theme.tres" id="theme"]
-[ext_resource type="Texture2D" uid="uid://cxjqdmqkao5ik" path="res://assets/shift/backgrounds/shop_sides_v1.png" id="wide"]
-
-[sub_resource type="AtlasTexture" id="SideLeft"]
-atlas = ExtResource("wide")
-region = Rect2(0, 0, 320, 720)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="SideRight"]
-atlas = ExtResource("wide")
-region = Rect2(320, 0, 320, 720)
-filter_clip = true
 
 [node name="Shop" type="Control" unique_id=1991491035]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 122.333374
-offset_right = 1402.3334
-offset_bottom = 720.0
+offset_top = 64.03125
+offset_right = 1280.0
+offset_bottom = 784.03125
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.84166664, 0.84166664)
+scale = Vector2(1.0054687, 1.0054687)
 mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 seller = ExtResource("seller")
 
-[node name="BackgroundLeft" type="TextureRect" parent="." unique_id=1650690645]
-layout_mode = 0
-offset_left = -320.0
-offset_bottom = 720.0
-mouse_filter = 2
-texture = SubResource("SideLeft")
-expand_mode = 1
-
-[node name="BackgroundRight" type="TextureRect" parent="." unique_id=1366269366]
-layout_mode = 0
-offset_left = 1280.0
-offset_right = 1600.0
-offset_bottom = 720.0
-mouse_filter = 2
-texture = SubResource("SideRight")
-expand_mode = 1
-
-[node name="Background" type="TextureRect" parent="." unique_id=12411588]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-mouse_filter = 2
+[node name="Background" type="Sprite2D" parent="." unique_id=12411588]
+position = Vector2(-172.26343, 0)
+scale = Vector2(0.8622754, 0.8622754)
 texture = ExtResource("bg")
-expand_mode = 1
-
-[node name="WindowStreet" type="Polygon2D" parent="." unique_id=2063458639]
-texture = ExtResource("bg")
-polygon = PackedVector2Array(0, 49.734, 134.051, 76.514, 134.051, 382.572, 0, 420.829)
-uv = PackedVector2Array(0, 39.832, 107.241, 61.281, 107.241, 306.403, 0, 337.044)
+centered = false
 
 [node name="Feedback" type="Node2D" parent="." unique_id=1724986726]
 position = Vector2(1020, 185)
@@ -85,7 +50,7 @@ theme_override_font_sizes/font_size = 20
 text = "+ внимание полиции"
 
 [node name="Seller" parent="." unique_id=1650744460 instance=ExtResource("actor")]
-position = Vector2(955, 775)
+position = Vector2(940, 775)
 appearance = ExtResource("seller")
 body_height = 660.0
 
@@ -94,13 +59,13 @@ position = Vector2(-234.95341, -357.4225)
 scale = Vector2(0.6971831, 0.6971831)
 texture = ExtResource("6_cfbyw")
 
-[node name="Background2" type="TextureRect" parent="." unique_id=1314298705]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-mouse_filter = 2
-texture = ExtResource("7_hqkrr")
-expand_mode = 1
+[node name="Background2" type="Polygon2D" parent="." unique_id=1314298705]
+position = Vector2(-172.26343, 0)
+scale = Vector2(0.8622754, 0.8622754)
+antialiased = true
+texture = ExtResource("bg")
+polygon = PackedVector2Array(478, 558, 479, 552, 482, 548, 490, 545, 526, 538, 570, 531, 606, 525, 657, 527, 707, 529, 755, 530, 805, 532, 854, 533, 902, 534, 903, 513, 905, 500, 900, 497, 895, 492, 893, 486, 894, 479, 898, 473, 905, 466, 912, 461, 921, 459, 934, 460, 944, 463, 953, 467, 959, 473, 962, 480, 962, 487, 959, 493, 954, 497, 947, 499, 940, 498, 934, 494, 931, 499, 929, 512, 929, 534, 953, 535, 953, 525, 957, 519, 963, 513, 969, 503, 976, 500, 981, 500, 978, 482, 974, 458, 970, 433, 966, 410, 964, 402, 966, 397, 971, 392, 997, 391, 1036, 390, 1076, 390, 1107, 390, 1112, 392, 1115, 399, 1120, 427, 1125, 455, 1130, 483, 1135, 507, 1135, 512, 1132, 516, 1127, 518, 1076, 518, 1076, 536, 1130, 537, 1190, 538, 1250, 540, 1300, 541, 1344, 542, 1344, 510, 1345, 507, 1348, 506, 1357, 506, 1353, 485, 1352, 480, 1353, 477, 1355, 475, 1353, 468, 1353, 464, 1354, 462, 1357, 461, 1368, 458, 1372, 459, 1374, 461, 1375, 466, 1377, 474, 1379, 476, 1381, 478, 1382, 482, 1384, 497, 1386, 481, 1387, 477, 1390, 474, 1389, 470, 1389, 464, 1390, 462, 1392, 460, 1397, 460, 1405, 461, 1408, 462, 1410, 465, 1409, 472, 1408, 476, 1411, 478, 1413, 481, 1414, 484, 1413, 498, 1417, 484, 1420, 480, 1421, 477, 1422, 475, 1422, 469, 1423, 465, 1425, 462, 1428, 462, 1437, 464, 1441, 465, 1443, 467, 1443, 471, 1440, 479, 1444, 481, 1447, 483, 1448, 485, 1448, 489, 1444, 507, 1449, 507, 1451, 508, 1451, 511, 1450, 539, 1450, 542, 1460, 542, 1460, 535, 1479, 527, 1509, 527, 1514, 530, 1515, 564, 1519, 576, 1517, 586, 1509, 594, 1509, 608, 1505, 617, 1505, 790, 1502, 810, 1496, 825, 1486, 835, 1390, 835, 1260, 835, 1110, 835, 950, 835, 800, 835, 650, 835, 494, 835, 493, 735, 493, 589, 481, 586, 477, 582, 477, 565)
+uv = PackedVector2Array(478, 558, 479, 552, 482, 548, 490, 545, 526, 538, 570, 531, 606, 525, 657, 527, 707, 529, 755, 530, 805, 532, 854, 533, 902, 534, 903, 513, 905, 500, 900, 497, 895, 492, 893, 486, 894, 479, 898, 473, 905, 466, 912, 461, 921, 459, 934, 460, 944, 463, 953, 467, 959, 473, 962, 480, 962, 487, 959, 493, 954, 497, 947, 499, 940, 498, 934, 494, 931, 499, 929, 512, 929, 534, 953, 535, 953, 525, 957, 519, 963, 513, 969, 503, 976, 500, 981, 500, 978, 482, 974, 458, 970, 433, 966, 410, 964, 402, 966, 397, 971, 392, 997, 391, 1036, 390, 1076, 390, 1107, 390, 1112, 392, 1115, 399, 1120, 427, 1125, 455, 1130, 483, 1135, 507, 1135, 512, 1132, 516, 1127, 518, 1076, 518, 1076, 536, 1130, 537, 1190, 538, 1250, 540, 1300, 541, 1344, 542, 1344, 510, 1345, 507, 1348, 506, 1357, 506, 1353, 485, 1352, 480, 1353, 477, 1355, 475, 1353, 468, 1353, 464, 1354, 462, 1357, 461, 1368, 458, 1372, 459, 1374, 461, 1375, 466, 1377, 474, 1379, 476, 1381, 478, 1382, 482, 1384, 497, 1386, 481, 1387, 477, 1390, 474, 1389, 470, 1389, 464, 1390, 462, 1392, 460, 1397, 460, 1405, 461, 1408, 462, 1410, 465, 1409, 472, 1408, 476, 1411, 478, 1413, 481, 1414, 484, 1413, 498, 1417, 484, 1420, 480, 1421, 477, 1422, 475, 1422, 469, 1423, 465, 1425, 462, 1428, 462, 1437, 464, 1441, 465, 1443, 467, 1443, 471, 1440, 479, 1444, 481, 1447, 483, 1448, 485, 1448, 489, 1444, 507, 1449, 507, 1451, 508, 1451, 511, 1450, 539, 1450, 542, 1460, 542, 1460, 535, 1479, 527, 1509, 527, 1514, 530, 1515, 564, 1519, 576, 1517, 586, 1509, 594, 1509, 608, 1505, 617, 1505, 790, 1502, 810, 1496, 825, 1486, 835, 1390, 835, 1260, 835, 1110, 835, 950, 835, 800, 835, 650, 835, 494, 835, 493, 735, 493, 589, 481, 586, 477, 582, 477, 565)
 
 [node name="Customer" parent="." unique_id=504882729 instance=ExtResource("actor")]
 position = Vector2(210, 840)
@@ -122,9 +87,9 @@ position = Vector2(-270, 840)
 
 [node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=336394541]
 layer = 10
-offset = Vector2(122.333374, 0)
-scale = Vector2(0.84166664, 0.84166664)
-transform = Transform2D(0.84166664, 0, 0, 0.84166664, 122.333374, 0)
+offset = Vector2(0, 64.03125)
+scale = Vector2(1.0054687, 1.0054687)
+transform = Transform2D(1.0054687, 0, 0, 1.0054687, 0, 64.03125)
 
 [node name="Dialogue" parent="DialogueLayer" unique_id=1420193163 instance=ExtResource("dialogue")]
 visible = false
@@ -138,6 +103,9 @@ offset_bottom = 205.0
 [node name="Layout" type="Node" parent="." unique_id=1792172380]
 script = ExtResource("layout")
 canvas_layers = Array[NodePath]([NodePath("DialogueLayer")])
+
+[node name="ArtworkLayout" type="Node" parent="." unique_id=1536705530]
+script = ExtResource("artwork")
 
 [editable path="Seller"]
 [editable path="Customer"]

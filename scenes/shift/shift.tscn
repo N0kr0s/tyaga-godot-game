@@ -1,50 +1,35 @@
 [gd_scene format=3 uid="uid://p4lkhcxegqw"]
 
 [ext_resource type="PackedScene" path="res://scenes/shift/audio.tscn" id="audio"]
-[ext_resource type="Resource" path="res://data/shift/case_01.tres" id="case0"]
-[ext_resource type="Resource" path="res://data/shift/case_02.tres" id="case1"]
-[ext_resource type="Resource" path="res://data/shift/case_03.tres" id="case2"]
-[ext_resource type="Resource" path="res://data/shift/case_04.tres" id="case3"]
-[ext_resource type="Resource" path="res://data/shift/case_05.tres" id="case4"]
-[ext_resource type="Resource" path="res://data/shift/case_06.tres" id="case5"]
-[ext_resource type="Resource" path="res://data/shift/case_07.tres" id="case6"]
-[ext_resource type="Resource" path="res://data/shift/case_08.tres" id="case7"]
-[ext_resource type="Resource" path="res://data/shift/case_09.tres" id="case8"]
-[ext_resource type="Resource" path="res://data/shift/case_10.tres" id="case9"]
-[ext_resource type="Resource" path="res://data/shift/case_11.tres" id="case10"]
-[ext_resource type="Resource" path="res://data/shift/case_12.tres" id="case11"]
+[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="audio_settings"]
+[ext_resource type="Resource" uid="uid://c8f24jxw6ww37" path="res://data/shift/case_01.tres" id="case0"]
+[ext_resource type="Resource" uid="uid://sqbyjpqrxqlm" path="res://data/shift/case_02.tres" id="case1"]
+[ext_resource type="Resource" uid="uid://b7pq72jb3o0qu" path="res://data/shift/case_03.tres" id="case2"]
+[ext_resource type="Resource" uid="uid://b3svtx1fyy6q7" path="res://data/shift/case_04.tres" id="case3"]
+[ext_resource type="Resource" uid="uid://dl1xkmuyjqhec" path="res://data/shift/case_05.tres" id="case4"]
+[ext_resource type="Resource" uid="uid://gvym6l368f5v" path="res://data/shift/case_06.tres" id="case5"]
+[ext_resource type="Resource" uid="uid://d21fgh786r21p" path="res://data/shift/case_07.tres" id="case6"]
+[ext_resource type="Resource" uid="uid://dt7m2x3ndsexx" path="res://data/shift/case_08.tres" id="case7"]
+[ext_resource type="Resource" uid="uid://cpj7glbwwdj5e" path="res://data/shift/case_09.tres" id="case8"]
+[ext_resource type="Resource" uid="uid://cdsu3bv6mcdqw" path="res://data/shift/case_10.tres" id="case9"]
+[ext_resource type="Resource" uid="uid://dvrlhgnx65k6q" path="res://data/shift/case_11.tres" id="case10"]
+[ext_resource type="Resource" uid="uid://b1knjghnqg75u" path="res://data/shift/case_12.tres" id="case11"]
 [ext_resource type="Script" uid="uid://d3m0emevdb413" path="res://scripts/shift/customer_case.gd" id="case_script"]
 [ext_resource type="PackedScene" path="res://scenes/shift/environment.tscn" id="environment"]
+[ext_resource type="Script" uid="uid://ckdfg5vtf08rr" path="res://scripts/ui/fullscreen_button.gd" id="fullscreen"]
+[ext_resource type="Script" uid="uid://f641a07t45hm" path="res://scripts/shift/game_api.gd" id="game_api"]
 [ext_resource type="Script" uid="uid://cyxw4m4334me5" path="res://scripts/shift/gesture_controller.gd" id="gesture"]
 [ext_resource type="PackedScene" uid="uid://okq7buxgk7bq" path="res://scenes/shift/inspection.tscn" id="inspection"]
+[ext_resource type="Texture2D" uid="uid://2jlfimcbvj5q" path="res://assets/office/ui/menu.svg" id="menu_icon"]
+[ext_resource type="Script" uid="uid://bu1kqtfqliybk" path="res://scripts/shift/mood.gd" id="mood_script"]
+[ext_resource type="Texture2D" uid="uid://b7xo4cu7fh0xg" path="res://assets/shift/ui/mood_sheet.svg" id="mood_sheet"]
 [ext_resource type="Script" uid="uid://7lox42he8sdx" path="res://scripts/shift/pause_input.gd" id="pause_script"]
 [ext_resource type="PackedScene" path="res://scenes/shift/shift_report.tscn" id="report"]
-[ext_resource type="Script" path="res://scripts/shift/online_shift.gd" id="script"]
+[ext_resource type="Script" uid="uid://cle6dxpihr8pj" path="res://scripts/ui/safe_area.gd" id="safe"]
+[ext_resource type="Script" uid="uid://c0mbgg302eexa" path="res://scripts/shift/online_shift.gd" id="script"]
 [ext_resource type="PackedScene" uid="uid://b72sdlrun73ai" path="res://scenes/shift/shop.tscn" id="shop"]
 [ext_resource type="Theme" uid="uid://cenh6o8svxm3u" path="res://assets/shift/ui/theme.tres" id="theme"]
-
-[ext_resource type="Texture2D" path="res://assets/shift/ui/mood_sheet.svg" id="mood_sheet"]
-[ext_resource type="Script" path="res://scripts/shift/mood.gd" id="mood_script"]
-
-
-[ext_resource type="Texture2D" path="res://tiles-3.png" id="tiles"]
-
-
-[ext_resource type="Script" path="res://scripts/shift/game_api.gd" id="game_api"]
-[ext_resource type="Texture2D" path="res://assets/office/ui/menu.svg" id="menu_icon"]
-[ext_resource type="Script" path="res://scripts/ui/safe_area.gd" id="safe"]
-[ext_resource type="Script" path="res://scripts/ui/fullscreen_button.gd" id="fullscreen"]
-[ext_resource type="PackedScene" path="res://scenes/audio_settings.tscn" id="audio_settings"]
-
-[sub_resource type="AtlasTexture" id="GearIcon"]
-atlas = ExtResource("tiles")
-region = Rect2(596, 43, 157, 157)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="CashIcon"]
-atlas = ExtResource("tiles")
-region = Rect2(208, 546, 160, 140)
-filter_clip = true
+[ext_resource type="Texture2D" uid="uid://cpv44aebg2nmt" path="res://tiles-3.png" id="tiles"]
 
 [sub_resource type="AtlasTexture" id="Happy"]
 atlas = ExtResource("mood_sheet")
@@ -61,21 +46,26 @@ atlas = ExtResource("mood_sheet")
 region = Rect2(512, 0, 256, 256)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="OfflineIcon"]
-atlas = ExtResource("tiles")
-region = Rect2(575,704,166,140)
-
 [sub_resource type="StyleBoxFlat" id="Paper"]
 bg_color = Color(0.985, 0.975, 0.94, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_left = 5
-corner_radius_bottom_right = 5
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.80, 0.83, 0.87, 1)
+border_color = Color(0.8, 0.83, 0.87, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="AtlasTexture" id="CashIcon"]
+atlas = ExtResource("tiles")
+region = Rect2(208, 546, 160, 140)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="OfflineIcon"]
+atlas = ExtResource("tiles")
+region = Rect2(575, 704, 166, 140)
 
 [node name="Shift" type="Control" unique_id=1047638855]
 layout_mode = 3
@@ -91,10 +81,32 @@ customers = Array[ExtResource("case_script")]([ExtResource("case0"), ExtResource
 
 [node name="Shop" parent="." unique_id=1581940552 instance=ExtResource("shop")]
 layout_mode = 1
+offset_top = 0.0
+offset_bottom = 720.0
+scale = Vector2(1, 1)
+
+[node name="Background2" parent="Shop" index="3" unique_id=1314298705]
+polygon = PackedVector2Array(478, 558, 479, 552, 482, 548, 490, 545, 526, 538, 570, 531, 606, 525, 657, 527, 707, 529, 755, 530, 805, 532, 854, 533, 902, 534, 903, 513, 905, 500, 900, 497, 895, 492, 893, 486, 894, 479, 898, 473, 905, 466, 912, 461, 921, 459, 934, 460, 944, 463, 953, 467, 959, 473, 962, 480, 962, 487, 959, 493, 954, 497, 947, 499, 940, 498, 934, 494, 931, 499, 929, 512, 929, 534, 953, 535, 953, 525, 957, 519, 963, 513, 969, 503, 976, 500, 981, 500, 978, 482, 974, 458, 970, 433, 966, 410, 964, 402, 966, 397, 971, 392, 997, 391, 1036, 390, 1076, 390, 1107, 390, 1112, 392, 1115, 399, 1120, 427, 1125, 455, 1130, 483, 1135, 507, 1135, 512, 1132, 516, 1127, 518, 1076, 518, 1076, 536, 1130, 537, 1190, 538, 1250, 540, 1300, 541, 1341, 542, 1341, 509, 1342, 505, 1346, 503, 1357, 503, 1353, 485, 1352, 480, 1353, 477, 1355, 475, 1353, 468, 1353, 464, 1354, 462, 1357, 461, 1368, 458, 1372, 459, 1374, 461, 1375, 466, 1377, 474, 1379, 476, 1381, 478, 1382, 482, 1384, 497, 1386, 481, 1387, 477, 1390, 474, 1389, 470, 1389, 464, 1390, 462, 1392, 460, 1397, 460, 1405, 461, 1408, 462, 1410, 465, 1409, 472, 1408, 476, 1411, 478, 1413, 481, 1414, 484, 1413, 498, 1417, 484, 1420, 480, 1421, 477, 1422, 475, 1422, 469, 1423, 465, 1425, 462, 1428, 462, 1437, 464, 1441, 465, 1443, 467, 1443, 471, 1440, 479, 1444, 481, 1447, 483, 1448, 485, 1448, 489, 1444, 503, 1450, 503, 1453, 505, 1454, 509, 1453, 539, 1453, 542, 1460, 542, 1460, 535, 1479, 527, 1509, 527, 1514, 530, 1515, 564, 1519, 576, 1517, 586, 1509, 594, 1509, 608, 1505, 617, 1505, 790, 1502, 810, 1496, 825, 1486, 835, 1390, 835, 1260, 835, 1110, 835, 950, 835, 800, 835, 650, 835, 494, 835, 493, 735, 493, 589, 481, 586, 477, 582, 477, 565)
+uv = PackedVector2Array(478, 558, 479, 552, 482, 548, 490, 545, 526, 538, 570, 531, 606, 525, 657, 527, 707, 529, 755, 530, 805, 532, 854, 533, 902, 534, 903, 513, 905, 500, 900, 497, 895, 492, 893, 486, 894, 479, 898, 473, 905, 466, 912, 461, 921, 459, 934, 460, 944, 463, 953, 467, 959, 473, 962, 480, 962, 487, 959, 493, 954, 497, 947, 499, 940, 498, 934, 494, 931, 499, 929, 512, 929, 534, 953, 535, 953, 525, 957, 519, 963, 513, 969, 503, 976, 500, 981, 500, 978, 482, 974, 458, 970, 433, 966, 410, 964, 402, 966, 397, 971, 392, 997, 391, 1036, 390, 1076, 390, 1107, 390, 1112, 392, 1115, 399, 1120, 427, 1125, 455, 1130, 483, 1135, 507, 1135, 512, 1132, 516, 1127, 518, 1076, 518, 1076, 536, 1130, 537, 1190, 538, 1250, 540, 1300, 541, 1341, 542, 1341, 509, 1342, 505, 1346, 503, 1357, 503, 1353, 485, 1352, 480, 1353, 477, 1355, 475, 1353, 468, 1353, 464, 1354, 462, 1357, 461, 1368, 458, 1372, 459, 1374, 461, 1375, 466, 1377, 474, 1379, 476, 1381, 478, 1382, 482, 1384, 497, 1386, 481, 1387, 477, 1390, 474, 1389, 470, 1389, 464, 1390, 462, 1392, 460, 1397, 460, 1405, 461, 1408, 462, 1410, 465, 1409, 472, 1408, 476, 1411, 478, 1413, 481, 1414, 484, 1413, 498, 1417, 484, 1420, 480, 1421, 477, 1422, 475, 1422, 469, 1423, 465, 1425, 462, 1428, 462, 1437, 464, 1441, 465, 1443, 467, 1443, 471, 1440, 479, 1444, 481, 1447, 483, 1448, 485, 1448, 489, 1444, 503, 1450, 503, 1453, 505, 1454, 509, 1453, 539, 1453, 542, 1460, 542, 1460, 535, 1479, 527, 1509, 527, 1514, 530, 1515, 564, 1519, 576, 1517, 586, 1509, 594, 1509, 608, 1505, 617, 1505, 790, 1502, 810, 1496, 825, 1486, 835, 1390, 835, 1260, 835, 1110, 835, 950, 835, 800, 835, 650, 835, 494, 835, 493, 735, 493, 589, 481, 586, 477, 582, 477, 565)
+
+[node name="DialogueLayer" parent="Shop" index="8" unique_id=336394541]
+offset = Vector2(0, 0)
+scale = Vector2(1, 1)
+transform = Transform2D(1, 0, 0, 1, 0, 0)
 
 [node name="Inspection" parent="." unique_id=1701228828 instance=ExtResource("inspection")]
 visible = false
 layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="UpperPage" parent="Inspection/DeskLayer/Items/Passport/Open" parent_id_path=PackedInt32Array(1701228828, 1778594837, 1931780141) index="1"]
+anchors_preset = 0
 
 [node name="Environment" parent="." unique_id=946872266 instance=ExtResource("environment")]
 
@@ -112,7 +124,7 @@ one_shot = true
 [node name="TransferTimer" type="Timer" parent="." unique_id=1981982603]
 one_shot = true
 
-[node name="AngryHoldTimer" type="Timer" parent="."]
+[node name="AngryHoldTimer" type="Timer" parent="." unique_id=1904675243]
 one_shot = true
 
 [node name="HintTimer" type="Timer" parent="." unique_id=1769092831]
@@ -134,10 +146,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
 theme = ExtResource("theme")
 
-[node name="Mood" type="TextureRect" parent="UI/Shell"]
+[node name="Mood" type="TextureRect" parent="UI/Shell" unique_id=1379388371]
 visible = false
 layout_mode = 0
 offset_left = 20.0
@@ -170,7 +181,7 @@ offset_left = -258.0
 offset_top = 25.0
 offset_right = -130.0
 offset_bottom = 67.0
-theme_override_colors/font_color = Color(0.20, 0.24, 0.29, 1)
+theme_override_colors/font_color = Color(0.2, 0.24, 0.29, 1)
 theme_override_font_sizes/font_size = 28
 text = "0 ₽"
 horizontal_alignment = 2
@@ -183,10 +194,10 @@ offset_left = -102.0
 offset_top = 20.0
 offset_right = -20.0
 offset_bottom = 102.0
+tooltip_text = "Меню"
 texture_normal = ExtResource("menu_icon")
 ignore_texture_size = true
 stretch_mode = 5
-tooltip_text = "Меню"
 
 [node name="Status" type="Label" parent="UI/Shell" unique_id=578493366]
 layout_mode = 0
@@ -245,7 +256,7 @@ offset_left = 20.0
 offset_top = 10.0
 offset_right = 630.0
 offset_bottom = 38.0
-theme_override_colors/font_color = Color(0.20, 0.24, 0.29, 1)
+theme_override_colors/font_color = Color(0.2, 0.24, 0.29, 1)
 theme_override_font_sizes/font_size = 18
 text = "ПРОДАЖА"
 
@@ -255,7 +266,7 @@ offset_left = 20.0
 offset_top = 43.0
 offset_right = 630.0
 offset_bottom = 148.0
-theme_override_colors/font_color = Color(0.20, 0.24, 0.29, 1)
+theme_override_colors/font_color = Color(0.2, 0.24, 0.29, 1)
 theme_override_font_sizes/font_size = 24
 text = "+150 ₽"
 autowrap_mode = 2
@@ -304,17 +315,15 @@ theme_override_font_sizes/font_size = 25
 text = "Подключение…"
 horizontal_alignment = 1
 
-
-[node name="CatalogError" type="Label" parent="UI/Shell/Start"]
+[node name="CatalogError" type="Label" parent="UI/Shell/Start" unique_id=894572452]
 visible = false
 layout_mode = 0
 offset_left = 100.0
 offset_top = 500.0
 offset_right = 1180.0
 offset_bottom = 690.0
-mouse_filter = 2
-theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(1, 0.7, 0.62, 1)
+theme_override_font_sizes/font_size = 20
 autowrap_mode = 3
 
 [node name="Pause" type="Control" parent="UI/Shell" unique_id=1556786958]
@@ -349,17 +358,19 @@ theme_override_font_sizes/font_size = 38
 text = "ПАУЗА"
 horizontal_alignment = 1
 
-[node name="Resume" type="Button" parent="UI/Shell/Pause"]
+[node name="Resume" type="Button" parent="UI/Shell/Pause" unique_id=1592844277]
+layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -180.0
 offset_top = 120.0
 offset_right = 180.0
 offset_bottom = 172.0
-text = "Продолжить"
 theme_override_font_sizes/font_size = 23
+text = "Продолжить"
 
-[node name="AudioSettings" parent="UI/Shell/Pause" instance=ExtResource("audio_settings")]
+[node name="AudioSettings" parent="UI/Shell/Pause" unique_id=1140354510 instance=ExtResource("audio_settings")]
+layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -180.0
@@ -368,20 +379,58 @@ offset_right = 180.0
 offset_bottom = 412.0
 
 [node name="Help" type="Label" parent="UI/Shell/Pause" unique_id=552169931]
+layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -320.0
 offset_top = 630.0
 offset_right = 320.0
 offset_bottom = 690.0
-theme_override_colors/font_color = Color(0.85,0.86,0.88,1)
+theme_override_colors/font_color = Color(0.85, 0.86, 0.88, 1)
 theme_override_font_sizes/font_size = 16
 text = "A / D — решение    S — паспорт    P — пауза"
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="Office" type="Button" parent="UI/Shell/Pause" unique_id=2049059902]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 432.0
+offset_right = 180.0
+offset_bottom = 484.0
+theme_override_font_sizes/font_size = 23
+text = "В офис"
+
+[node name="Exit" type="Button" parent="UI/Shell/Pause" unique_id=234512496]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 560.0
+offset_right = 180.0
+offset_bottom = 612.0
+theme_override_font_sizes/font_size = 23
+text = "Выйти из игры"
+
+[node name="Fullscreen" type="Button" parent="UI/Shell/Pause" unique_id=1520132928]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 496.0
+offset_right = 180.0
+offset_bottom = 548.0
+theme_override_font_sizes/font_size = 23
+text = "На весь экран"
+script = ExtResource("fullscreen")
+
 [node name="Results" parent="UI/Shell" unique_id=1517042212 instance=ExtResource("report")]
 visible = false
+
+[node name="RatingStars" parent="UI/Shell/Results/Receipt" index="9"]
+anchors_preset = 0
 
 [node name="Portrait" type="Control" parent="UI/Shell" unique_id=2086845729]
 visible = false
@@ -414,17 +463,7 @@ text = "Поверни устройство горизонтально"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[editable path="Shop"]
-[editable path="Shop/Seller"]
-[editable path="Shop/Customer"]
-[editable path="Shop/DialogueLayer/Dialogue"]
-[editable path="Inspection"]
-[editable path="Inspection/DeskLayer/Items/Passport"]
-[editable path="Inspection/DeskLayer/Items/Phone"]
-[editable path="UI/Shell/Results"]
-
-
-[node name="CashIcon" type="TextureRect" parent="UI/Shell"]
+[node name="CashIcon" type="TextureRect" parent="UI/Shell" unique_id=335666920]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -437,63 +476,62 @@ texture = SubResource("CashIcon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="GameAPI" type="Node" parent="."]
-process_mode = 3
-script = ExtResource("game_api")
-
-[node name="Request" type="HTTPRequest" parent="GameAPI"]
-timeout = 3.0
-
-[node name="OnlinePoll" type="Timer" parent="."]
-process_mode = 3
-wait_time = 0.5
-
-
-[node name="Progress" type="Panel" parent="UI/Shell"]
+[node name="Progress" type="Panel" parent="UI/Shell" unique_id=689964144]
 visible = false
+layout_mode = 0
 offset_left = 180.0
 offset_top = 40.0
 offset_right = 1100.0
 offset_bottom = 680.0
 theme_override_styles/panel = SubResource("Paper")
 
-[node name="Title" type="Label" parent="UI/Shell/Progress"]
+[node name="Title" type="Label" parent="UI/Shell/Progress" unique_id=35950693]
+layout_mode = 0
 offset_left = 24.0
 offset_top = 16.0
 offset_right = 880.0
 offset_bottom = 55.0
-theme_override_colors/font_color = Color(0.2,0.24,0.29,1)
+theme_override_colors/font_color = Color(0.2, 0.24, 0.29, 1)
 text = "Квесты и достижения"
 
-[node name="Tabs" type="TabContainer" parent="UI/Shell/Progress"]
+[node name="Tabs" type="TabContainer" parent="UI/Shell/Progress" unique_id=842068030]
+layout_mode = 0
 offset_left = 24.0
 offset_top = 65.0
 offset_right = 896.0
 offset_bottom = 545.0
+current_tab = 0
 
-[node name="Quests" type="RichTextLabel" parent="UI/Shell/Progress/Tabs"]
+[node name="Quests" type="RichTextLabel" parent="UI/Shell/Progress/Tabs" unique_id=2106982811]
 layout_mode = 2
-theme_override_colors/default_color = Color(0.2,0.24,0.29,1)
+theme_override_colors/default_color = Color(0.2, 0.24, 0.29, 1)
 text = "Загрузка квестов…"
+metadata/_tab_index = 0
 
-[node name="Achievements" type="RichTextLabel" parent="UI/Shell/Progress/Tabs"]
+[node name="Achievements" type="RichTextLabel" parent="UI/Shell/Progress/Tabs" unique_id=1840053958]
+visible = false
 layout_mode = 2
-theme_override_colors/default_color = Color(0.2,0.24,0.29,1)
+theme_override_colors/default_color = Color(0.2, 0.24, 0.29, 1)
 text = "Загрузка достижений…"
+metadata/_tab_index = 1
 
-[node name="Global" type="Control" parent="UI/Shell/Progress/Tabs"]
+[node name="Global" type="Control" parent="UI/Shell/Progress/Tabs" unique_id=935788839]
+visible = false
 layout_mode = 2
+metadata/_tab_index = 2
 
-[node name="Event" type="Label" parent="UI/Shell/Progress/Tabs/Global"]
+[node name="Event" type="Label" parent="UI/Shell/Progress/Tabs/Global" unique_id=2029356498]
+layout_mode = 0
 offset_left = 20.0
 offset_top = 30.0
 offset_right = 820.0
 offset_bottom = 150.0
-theme_override_colors/font_color = Color(0.2,0.24,0.29,1)
+theme_override_colors/font_color = Color(0.2, 0.24, 0.29, 1)
 text = "Новый год! · Нет связи с сервером"
 autowrap_mode = 2
 
-[node name="EventBar" type="ProgressBar" parent="UI/Shell/Progress/Tabs/Global"]
+[node name="EventBar" type="ProgressBar" parent="UI/Shell/Progress/Tabs/Global" unique_id=110878547]
+layout_mode = 0
 offset_left = 20.0
 offset_top = 170.0
 offset_right = 820.0
@@ -501,73 +539,65 @@ offset_bottom = 205.0
 max_value = 1.0
 step = 0.0
 
-[node name="Close" type="Button" parent="UI/Shell/Progress"]
+[node name="Close" type="Button" parent="UI/Shell/Progress" unique_id=292774965]
+layout_mode = 0
 offset_left = 24.0
 offset_top = 565.0
 offset_right = 896.0
 offset_bottom = 615.0
 text = "Назад"
 
-[node name="ProgressPoll" type="Timer" parent="."]
-process_mode = 3
-wait_time = 15.0
-
-
-[node name="Office" type="Button" parent="UI/Shell/Pause"]
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -180.0
-offset_top = 432.0
-offset_right = 180.0
-offset_bottom = 484.0
-text = "В офис"
-theme_override_font_sizes/font_size = 23
-
-[node name="Exit" type="Button" parent="UI/Shell/Pause"]
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -180.0
-offset_top = 560.0
-offset_right = 180.0
-offset_bottom = 612.0
-text = "Выйти из игры"
-theme_override_font_sizes/font_size = 23
-
-[node name="Fullscreen" type="Button" parent="UI/Shell/Pause"]
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -180.0
-offset_top = 496.0
-offset_right = 180.0
-offset_bottom = 548.0
-text = "На весь экран"
-theme_override_font_sizes/font_size = 23
-script = ExtResource("fullscreen")
-
-[node name="SafeArea" type="Node" parent="UI/Shell"]
+[node name="SafeArea" type="Node" parent="UI/Shell" unique_id=1612245673]
 process_mode = 3
 script = ExtResource("safe")
 controls = Array[NodePath]([NodePath("Mood"), NodePath("MoneyPaper"), NodePath("Money"), NodePath("CashIcon"), NodePath("PauseButton"), NodePath("Offline"), NodePath("Pause/Resume"), NodePath("Pause/AudioSettings"), NodePath("Pause/Office"), NodePath("Pause/Exit"), NodePath("Pause/Fullscreen")])
 
-[node name="Offline" type="HBoxContainer" parent="UI/Shell"]
+[node name="Offline" type="HBoxContainer" parent="UI/Shell" unique_id=1763360139]
 visible = false
+modulate = Color(1, 1, 1, 0.72)
+layout_mode = 0
 offset_left = 20.0
 offset_top = 84.0
 offset_right = 244.0
 offset_bottom = 118.0
 mouse_filter = 2
-modulate = Color(1,1,1,0.72)
 theme_override_constants/separation = 8
-[node name="Icon" type="TextureRect" parent="UI/Shell/Offline"]
+
+[node name="Icon" type="TextureRect" parent="UI/Shell/Offline" unique_id=590794668]
+custom_minimum_size = Vector2(30, 28)
 layout_mode = 2
-custom_minimum_size = Vector2(30,28)
+mouse_filter = 2
 texture = SubResource("OfflineIcon")
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
-[node name="Text" type="Label" parent="UI/Shell/Offline"]
+
+[node name="Text" type="Label" parent="UI/Shell/Offline" unique_id=1501847015]
 layout_mode = 2
-text = "Офлайн · без наград"
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 1)
 theme_override_font_sizes/font_size = 16
-theme_override_colors/font_color = Color(1,0.98,0.92,1)
-mouse_filter = 2
+text = "Офлайн · без наград"
+
+[node name="GameAPI" type="Node" parent="." unique_id=1156698014]
+process_mode = 3
+script = ExtResource("game_api")
+
+[node name="Request" type="HTTPRequest" parent="GameAPI" unique_id=937429243]
+timeout = 3.0
+
+[node name="OnlinePoll" type="Timer" parent="." unique_id=656465544]
+process_mode = 3
+wait_time = 0.5
+
+[node name="ProgressPoll" type="Timer" parent="." unique_id=1230894313]
+process_mode = 3
+wait_time = 15.0
+
+[editable path="Shop"]
+[editable path="Shop/Seller"]
+[editable path="Shop/Customer"]
+[editable path="Shop/DialogueLayer/Dialogue"]
+[editable path="Inspection"]
+[editable path="Inspection/DeskLayer/Items/Passport"]
+[editable path="Inspection/DeskLayer/Items/Phone"]
+[editable path="Inspection/DialogueLayer/Dialogue"]
+[editable path="UI/Shell/Results"]

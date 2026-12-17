@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ShiftCustomer" format=3]
+[gd_resource type="Resource" script_class="ShiftCustomer" format=3 uid="uid://cpj7glbwwdj5e"]
 
-[ext_resource type="Script" path="res://scripts/shift/customer_case.gd" id="script"]
-[ext_resource type="Resource" path="res://assets/shift/appearances/02.tres" id="appearance"]
+[ext_resource type="Resource" uid="uid://drlaqfr3ye01n" path="res://assets/shift/appearances/02.tres" id="appearance"]
+[ext_resource type="Script" uid="uid://d3m0emevdb413" path="res://scripts/shift/customer_case.gd" id="script"]
 
 [resource]
 script = ExtResource("script")
@@ -10,13 +10,11 @@ first_name = "Нина"
 last_name = "Белова"
 patronymic = "Андреевна"
 birth_year = 1958
-birth_month = 10
-birth_day = 28
+appearance = ExtResource("appearance")
 greeting = "Добрый вечер. Что-нибудь без сладкого."
 document_reply = "Да я тут часто покупаю… Ладно, держите."
 waiting_reply = "Ну что там? Дата вроде читается."
 photo_reply = "Каждый раз это фото напоминает про очередь."
-refusal_reply = "А, ясно. До свидания."
 sale_reply = "Отлично, до встречи."
+refusal_reply = "А, ясно. До свидания."
 starts_closed = true
-appearance = ExtResource("appearance")

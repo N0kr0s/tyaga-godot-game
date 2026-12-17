@@ -38,6 +38,10 @@ window/handheld/orientation=4
 window/size/min_width=320
 window/size/min_height=320
 
+[gui]
+
+theme/custom_font="uid://dimfwljxcxn63"
+
 [input]
 
 shift_sell={
