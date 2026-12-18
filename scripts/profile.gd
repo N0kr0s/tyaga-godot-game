@@ -12,6 +12,10 @@ var progression: Dictionary = {}
 var training := false
 var loading := false
 var fitting := false
+var avatar_url := ""
+var avatar_player := -1
+var avatar_texture: Texture2D
+var avatar_loading := false
 var mutation_pending := false
 var previous_pause := false
 var chosen_skin: Dictionary = {}
@@ -23,6 +27,7 @@ var training_state: Dictionary = {}
 @onready var tabs: TabContainer = $Margin/Page/Tabs
 
 func _ready() -> void:
+	$AvatarRequest.request_completed.connect(_avatar_completed)
 	# Distance-field glyphs remain sharp when the profile cancels the game canvas scale.
 	var font: FontFile=load("res://assets/shift/ui/LiberationSans-Regular.ttf").duplicate()
 	font.multichannel_signed_distance_field=true
@@ -157,6 +162,7 @@ func render() -> void:
 		card.get_node("Action").text="ВЫБРАН" if selected else ("Выбрать" if owned else ("Закрыт" if skin.is_empty() or skin.get("requires_identity",false) or skin.get("requires_achievement",false) else "%s ₽" % Numbers.short(skin.get("price",0))))
 		card.get_node("Action").disabled=training or selected or skin.is_empty()
 		if selected:get_node(MAIN+"/Identity/Avatar").texture=card.get_node("Portrait").texture
+	_update_avatar()
 	var rows=get_node(ACH+"/Scroll/Rows")
 	clear_rows(rows)
 	var obtained := 0
@@ -291,3 +297,32 @@ func set_stat(key: String, caption: String, value: Variant, accent: Color) -> vo
 	card.get_node("Content/Caption").text=caption
 	card.get_node("Content/Value").text=Numbers.short(value)
 	card.get_node("Content/Value").add_theme_color_override("font_color",accent)
+
+func _update_avatar() -> void:
+	var url := "" if training or profile.get("avatar_url")==null else str(profile.get("avatar_url",""))
+	if url!=avatar_url or avatar_player!=PlayerData.player_id:
+		$AvatarRequest.cancel_request()
+		avatar_loading=false
+		avatar_texture=null
+		avatar_url=url
+		avatar_player=PlayerData.player_id
+	if avatar_texture!=null:
+		get_node(MAIN+"/Identity/Avatar").texture=avatar_texture
+		return
+	if avatar_loading or not (url.begins_with("https://") or url.begins_with("http://")):return
+	avatar_loading=true
+	if $AvatarRequest.request(url)!=OK:avatar_loading=false
+
+func _avatar_completed(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	avatar_loading=false
+	if training or avatar_player!=PlayerData.player_id or avatar_url!=str(profile.get("avatar_url","")):return
+	if result!=HTTPRequest.RESULT_SUCCESS or code<200 or code>=300:return
+	var image := Image.new()
+	var decoded := ERR_FILE_UNRECOGNIZED
+	if body.size()>=8 and body.slice(0,8).hex_encode()=="89504e470d0a1a0a":decoded=image.load_png_from_buffer(body)
+	elif body.size()>=2 and body[0]==255 and body[1]==216:decoded=image.load_jpg_from_buffer(body)
+	elif body.size()>=12 and body.slice(8,12).get_string_from_ascii()=="WEBP":decoded=image.load_webp_from_buffer(body)
+	if decoded!=OK or image.is_empty():return
+	if image.get_width()>4096 or image.get_height()>4096:return
+	avatar_texture=ImageTexture.create_from_image(image)
+	get_node(MAIN+"/Identity/Avatar").texture=avatar_texture

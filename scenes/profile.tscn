@@ -489,3 +489,8 @@ offset_left = 24.0
 offset_top = 24.0
 offset_right = -24.0
 offset_bottom = -24.0
+
+[node name="AvatarRequest" type="HTTPRequest" parent="."]
+process_mode = 3
+timeout = 6.0
+body_size_limit = 8388608
