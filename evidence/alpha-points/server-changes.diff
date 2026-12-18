@@ -1,0 +1,944 @@
+--- a/INTEGRITY_RU.md
++++ b/INTEGRITY_RU.md
+@@ -1,3 +1,23 @@
++## Обновление от 18.12.2026: альфа и правила очков v2
++
++Новые старты сохраняют `state.points_rules_version=alpha_points_v2`: база net/10,
+++5 за проверенный отказ несовершеннолетнему, +25 за чистую смену с продажами.
++Старые активные смены без версии и старые квитанции сохраняют прежние правила.
++Миграция 015 добавляет диагностику и неизменяемые пакеты разовой ручной доплаты,
++не изменяя старые деньги, выплаты или цель кампании. Денежные/очковые значения
++в API и экспортируемом снимке передаются точными целыми строками; сокращения
++K/M/B/T находятся исключительно в клиенте.
++
++Текущая проверенная серверная копия находится в
++`/home/nokros/Documents/Godot/tyaga-dop-files/server`, исходная Git-ревизия
++`e69a802c55bf657f07866f9d605757666a23ba23`. Рабочая БД не подключалась.
++Ручной порядок: [ops/ALPHA_POINTS_MANUAL_RU.md](ops/ALPHA_POINTS_MANUAL_RU.md).
++Новые результаты и отдельный сквозной прогон v2 записаны в клиентском
++`ALPHA_POINTS_REPORT_RU.md` и `evidence/alpha-points/`. Исторические результаты
++ниже, в том числе старой формулы, не переписаны.
++
++---
++
+ # P0 и P1: реализация и проверка
+ 
+ Актуальная политика после миграции **014**: незавершённая смена предыдущего
+--- a/src/office-catalog.json
++++ b/src/office-catalog.json
+@@ -245,7 +245,11 @@
+       "requirements": []
+     },
+     {
+-      "available_if": {},
++      "available_if": {
++        "not": {
++          "shifts_gte": 1
++        }
++      },
+       "dialogue": [
+         {
+           "speaker": "hr",
+@@ -262,6 +266,73 @@
+       "marker": "!",
+       "npc_id": "hr",
+       "priority": 0,
++      "repeatable": false,
++      "requirements": []
++    },
++    {
++      "available_if": {
++        "shifts_gte": 1
++      },
++      "dialogue": [
++        {
++          "speaker": "player",
++          "text": "Слушай, а на Новый год по сколько скидываемся?"
++        },
++        {
++          "speaker": "hr",
++          "text": "Да кто вам сказал, что мы деньги собираем?"
++        },
++        {
++          "speaker": "player",
++          "text": "Ну там у вас написано «общая цель». У нас на прошлой работе так на холодильник собирали."
++        },
++        {
++          "speaker": "hr",
++          "text": "Господи… Это очки. Вот смотри, допустим, у тебя за смену после штрафов вышло две тысячи."
++        },
++        {
++          "speaker": "player",
++          "text": "Допустим."
++        },
++        {
++          "speaker": "hr",
++          "text": "Две тысячи тебе на руки. И двести очков в общий зачёт. По одному за каждые десять рублей."
++        },
++        {
++          "speaker": "player",
++          "text": "А если я завтра всё потрачу?"
++        },
++        {
++          "speaker": "hr",
++          "text": "Да хоть сейчас. Очки уже засчитали."
++        },
++        {
++          "speaker": "player",
++          "text": "А где я увижу, сколько там моих? У меня эта полоска как стояла, так и стоит."
++        },
++        {
++          "speaker": "hr",
++          "text": "Так она одна на всех. У архивариуса открой личное дело, в «Квестах» под «Новым годом» твой вклад отдельно."
++        },
++        {
++          "speaker": "hr",
++          "text": "А за смену смотри в чеке. Там и за отказы по паспорту, и за работу без штрафов всё расписано."
++        },
++        {
++          "speaker": "coffee_clerk",
++          "text": "Раз уж скидываться не надо, я бы от рафа не отказался."
++        },
++        {
++          "speaker": "player",
++          "text": "Вот с холодильником тоже так началось."
++        }
++      ],
++      "effects": [],
++      "failure_replies": {},
++      "id": "hr_new_year_points_v1",
++      "marker": "!",
++      "npc_id": "hr",
++      "priority": 30,
+       "repeatable": false,
+       "requirements": []
+     },
+--- a/src/routes/office.js
++++ b/src/routes/office.js
+@@ -44,7 +44,7 @@
+   const p=(await c.query('SELECT * FROM shop_progress WHERE player_id=$1',[id])).rows[0];
+   const o=(await c.query('SELECT * FROM office_state WHERE player_id=$1',[id])).rows[0];
+   const owned=(await c.query('SELECT a.code,a.name FROM achievements a JOIN player_achievements pa ON pa.achievement_id=a.id WHERE pa.player_id=$1',[id])).rows;
+-  return {...p,...o,completed:(await c.query('SELECT quest_code FROM player_quests WHERE player_id=$1',[id])).rows.map(r=>r.quest_code),achievements:owned.map(r=>r.code),achievement_names:Object.fromEntries(owned.filter(r=>r.code).map(r=>[r.code,r.name]))};
++  return {...p,...o,points:(await c.query('SELECT points FROM players WHERE id=$1',[id])).rows[0].points,completed:(await c.query('SELECT quest_code FROM player_quests WHERE player_id=$1',[id])).rows.map(r=>r.quest_code),achievements:owned.map(r=>r.code),achievement_names:Object.fromEntries(owned.filter(r=>r.code).map(r=>[r.code,r.name]))};
+  }
+  async function effects(c,id,event) {
+   const money=event.effects.filter(e=>e.type==='money').reduce((n,e)=>n+e.amount,0);
+--- a/src/routes/shop.js
++++ b/src/routes/shop.js
+@@ -1,6 +1,7 @@
+ const { randomUUID } = require("node:crypto");
+ const pool = require("../db");
+ const engine = require("../services/shop-engine");
++const {calculate}=require("../services/shift-points");
+ const catalog = require("../shop-customers.json");
+ const { applyOperation } = require("../services/economy");
+ const { checkAndGrantAchievements } = require("../services/achievements");
+@@ -87,7 +88,14 @@
+         achievements: a.rows,
+         quests: q.rows,
+         global_quests: (
+-          await c.query("SELECT *, CASE WHEN clock_timestamp()<starts_at THEN 'scheduled' WHEN clock_timestamp()>=ends_at THEN 'ended' ELSE 'active' END AS status FROM global_quests ORDER BY ends_at")
++          await c.query(`SELECT g.*, CASE WHEN clock_timestamp()<starts_at THEN 'scheduled' WHEN clock_timestamp()>=ends_at THEN 'ended' ELSE 'active' END AS status,
++          COALESCE((SELECT sum(c.amount) FROM global_contributions c WHERE c.event_code=g.code AND c.player_id=$1),0)::text AS player_contribution,
++          latest.id AS last_shift_id,
++          COALESCE((SELECT sum(c.amount) FROM global_contributions c LEFT JOIN economic_operations e ON e.operation_id=c.operation_id
++           WHERE c.event_code=g.code AND c.player_id=$1 AND ((e.type='shift' AND e.player_id=$1 AND e.basis=latest.id::text)
++            OR (c.operation_id IS NULL AND c.source='shift:'||latest.id::text))),0)::text AS last_shift_contribution
++          FROM global_quests g LEFT JOIN LATERAL (SELECT id FROM shop_shifts WHERE player_id=$1 AND status='completed' ORDER BY updated_at DESC,id DESC LIMIT 1) latest ON true
++          ORDER BY g.ends_at,g.code`,[r.playerId])
+         ).rows,
+       };
+     }),
+@@ -226,13 +234,10 @@
+       engine.advance(s, Date.now());
+       if (s.elapsed < 180 || s.phase !== "gap")
+         engine.fail("shift_not_finished");
+-      const net = s.gross - s.fines,
+-        points =
+-          Math.floor(Math.max(net, 0) / 100) +
+-          Math.floor(
+-            Math.max(Math.round((s.rate - s.initial_rate) * 1e6), 0) / 1000,
+-          );
+-      await applyOperation(c,r.playerId,'shift',row.id,net,points,'session_reward');
++      const reward=calculate(s);
++      const {net,points}=reward;
++      const {operation}=await applyOperation(c,r.playerId,'shift',row.id,net,points,'session_reward');
++      const contributions=(await c.query('SELECT event_code,amount FROM global_contributions WHERE operation_id=$1 ORDER BY event_code',[operation.operation_id])).rows;
+       await c.query('UPDATE shop_progress SET shop_rate=$2,completed_shifts=completed_shifts+1,revision=revision+1 WHERE player_id=$1',[r.playerId,s.rate]);
+       const a = await c.query(
+         "INSERT INTO player_achievements(player_id,achievement_id) SELECT $1,id FROM achievements WHERE code='first_shift' ON CONFLICT DO NOTHING RETURNING achievement_id",
+@@ -242,8 +247,9 @@
+       const result = {
+         success: true,
+         shift_id: row.id,
+-        net,
+-        points,
++        ...reward,
++        contributions,
++        gross: String(s.gross), fines: String(s.fines), served:s.served,sales:s.sales,lost:s.lost,
+         shop_rate: s.rate,
+         first_shift: a.rowCount > 0,
+       };
+--- a/src/services/achievements.js
++++ b/src/services/achievements.js
+@@ -37,7 +37,7 @@
+ 
+         achievements.get(row.id).conditions.push({
+             type: row.type,
+-            value: Number(row.value)
++            value: row.value
+         });
+     }
+ 
+@@ -102,16 +102,7 @@
+         [playerId]
+     );
+ 
+-    const stats = {
+-        session_count: Number(statsResult.rows[0].session_count),
+-        playtime_seconds: Number(statsResult.rows[0].playtime_seconds),
+-        points_earned: Number(statsResult.rows[0].points_earned),
+-        skins_owned: Number(statsResult.rows[0].skins_owned),
+-        points_balance: Number(statsResult.rows[0].points_balance),
+-        money_balance: Number(statsResult.rows[0].money_balance),
+-        money_earned: Number(statsResult.rows[0].money_earned),
+-        shop_rating: Number(statsResult.rows[0].shop_rating)
+-    };
++    const stats = statsResult.rows[0];
+ 
+     const grantedAchievements = [];
+ 
+@@ -131,7 +122,9 @@
+                     return false;
+                 }
+ 
+-                return currentValue >= condition.value;
++                return ['shop_rating','playtime_seconds'].includes(condition.type)
++                    ? Number(currentValue) >= Number(condition.value)
++                    : BigInt(currentValue) >= BigInt(condition.value);
+             }
+         );
+ 
+--- a/src/services/economy.js
++++ b/src/services/economy.js
+@@ -38,4 +38,4 @@
+  }
+  return {operation:op,created:true};
+ }
+-module.exports={applyOperation,fail};
++module.exports={applyOperation,fail,integer};
+--- /dev/null
++++ b/src/services/shift-points.js
+@@ -0,0 +1,17 @@
++const {integer}=require('./economy');
++const VERSION='alpha_points_v2';
++function calculate(s) {
++ const net=BigInt(integer(s.gross))-BigInt(integer(s.fines));
++ if(!s.points_rules_version) {
++  const points=(net>0n?net:0n)/100n+BigInt(Math.floor(Math.max(Math.round((s.rate-s.initial_rate)*1e6),0)/1000));
++  return {net:net.toString(),points:points.toString(),points_rules_version:'legacy_v1'};
++ }
++ if(s.points_rules_version!==VERSION)throw new Error('unknown_points_rules_version');
++ const earning=(net>0n?net:0n)/10n;
++ const passport=BigInt(integer(s.checked_minor_refusals||0))*5n;
++ const clean=Number(s.sales)>0 && BigInt(integer(s.fines))===0n && s.illegal_sales===0 ? 25n:0n;
++ return {net:net.toString(),points:(earning+passport+clean).toString(),points_rules_version:VERSION,
++  points_breakdown:{earning:earning.toString(),passport:passport.toString(),clean:clean.toString()},
++  gross:integer(s.gross),fines:integer(s.fines)};
++}
++module.exports={VERSION,calculate};
+--- a/src/services/shop-engine.js
++++ b/src/services/shop-engine.js
+@@ -8,6 +8,9 @@
+ function start(rate, now, day_offset = 0, catalog_snapshot = null) {
+   return {
+     version: 1,
++    points_rules_version: require("./shift-points").VERSION,
++    checked_minor_refusals: 0,
++    illegal_sales: 0,
+     day_offset,
+     catalog: catalog_snapshot,
+     rate: Number(rate),
+@@ -163,6 +166,7 @@
+     s.gross += amount;
+     s.sales++;
+     if (violation) {
++      s.illegal_sales = (s.illegal_sales || 0) + 1;
+       s.rate = clamp(s.rate - 0.08);
+       if (randomInt(100) < 45) {
+         fine = 3000;
+@@ -171,6 +175,8 @@
+     } else s.rate = clamp(s.rate + 0.003);
+   } else if (!c.inspected || age >= 18)
+     s.rate = clamp(s.rate - (c.refusal_shop_rate_cost ?? 0.03));
++  if (action === "refuse" && c.inspected && age < 18)
++    s.checked_minor_refusals = (s.checked_minor_refusals || 0) + 1;
+   s.served++;
+   s.phase = "reaction";
+   s.ready_at = s.elapsed + (fine ? 3.8 : 1.15);
+--- /dev/null
++++ b/migrations/015_alpha_points.sql
+@@ -0,0 +1,183 @@
++BEGIN;
++CREATE INDEX contribution_player_event ON global_contributions(player_id,event_code);
++CREATE INDEX latest_completed_shift ON shop_shifts(player_id,updated_at DESC,id DESC) WHERE status='completed';
++CREATE TABLE alpha_points_batches (
++ batch_id uuid PRIMARY KEY,
++ event_code text NOT NULL REFERENCES global_quests(code),
++ snapshot jsonb NOT NULL,
++ captured_at timestamptz NOT NULL DEFAULT clock_timestamp()
++);
++CREATE TABLE alpha_points_applications (
++ batch_id uuid PRIMARY KEY REFERENCES alpha_points_batches(batch_id),
++ response jsonb NOT NULL,
++ applied_at timestamptz NOT NULL DEFAULT clock_timestamp()
++);
++CREATE TRIGGER immutable_alpha_batches BEFORE UPDATE OR DELETE ON alpha_points_batches
++ FOR EACH ROW EXECUTE FUNCTION immutable_economic_history();
++CREATE TRIGGER immutable_alpha_applications BEFORE UPDATE OR DELETE ON alpha_points_applications
++ FOR EACH ROW EXECUTE FUNCTION immutable_economic_history();
++
++-- Monetary values and bigint identifiers stay strings even inside JSON exported by pgAdmin/Node.
++CREATE FUNCTION alpha_points_exact(j jsonb,fields text[]) RETURNS jsonb LANGUAGE sql IMMUTABLE STRICT AS $$
++ SELECT j||COALESCE((SELECT jsonb_object_agg(k,to_jsonb(j->>k)) FROM unnest(fields) k WHERE j ? k),'{}'::jsonb)
++$$;
++
++-- Numeric arithmetic deliberately precedes bigint casts; malformed/missing receipts are not zeroes.
++CREATE FUNCTION alpha_points_plan(event text) RETURNS TABLE(
++ player_id bigint, money text, shift_points text, other_points text, current_points text,
++ current_contribution text, minimum_points text, supplement text, expected_points text,
++ expected_contribution text, eligible boolean, issues text[], diagnosis text[], evidence jsonb
++) LANGUAGE sql STABLE AS $sql$
++ WITH totals AS (
++  SELECT p.id,p.points,COALESCE(s.money,0) money,s.completed_shifts,
++   (SELECT count(*) FROM shop_shifts h WHERE h.player_id=p.id AND h.status='completed') shift_count,
++   (SELECT count(*) FROM shop_shifts h WHERE h.player_id=p.id AND h.status='completed'
++     AND (h.result IS NULL OR NOT COALESCE(h.result->>'points' ~ '^[0-9]+$',false)
++       OR NOT COALESCE(h.result->>'net' ~ '^-?[0-9]+$',false)
++       OR h.result->>'shift_id' IS DISTINCT FROM h.id::text)) bad_receipts,
++   COALESCE((SELECT sum(CASE WHEN h.result->>'points' ~ '^[0-9]+$' THEN (h.result->>'points')::numeric END)
++     FROM shop_shifts h WHERE h.player_id=p.id AND h.status='completed'),0) shift_points,
++   COALESCE((SELECT sum(amount) FROM points_transactions WHERE player_id=p.id AND type='session_reward'),0) postings_shift,
++   COALESCE((SELECT sum(amount) FROM points_transactions WHERE player_id=p.id),0) all_postings,
++   COALESCE((SELECT sum(amount) FROM global_contributions WHERE player_id=p.id AND event_code=event),0) contribution,
++   EXISTS(SELECT 1 FROM account_merge_audit WHERE source_player_id=p.id OR target_player_id=p.id) merged,
++   EXISTS(SELECT 1 FROM game_sessions WHERE player_id=p.id AND ended_at IS NOT NULL) old_sessions,
++   EXISTS(SELECT 1 FROM economic_operations WHERE player_id=p.id AND type='alpha_compensation') compensated,
++   o.player_id opening_id,o.money opening_money,o.points opening_points,
++   COALESCE((SELECT sum(money_delta) FROM economic_operations WHERE player_id=p.id),0) money_delta,
++   COALESCE((SELECT sum(points_delta) FROM economic_operations WHERE player_id=p.id),0) points_delta
++  FROM players p LEFT JOIN shop_progress s ON s.player_id=p.id LEFT JOIN economic_opening_balances o ON o.player_id=p.id
++ ), examined AS (
++  SELECT t.*,GREATEST(0,floor(GREATEST(money,0)::numeric/10)-shift_points) delta,
++   ARRAY_REMOVE(ARRAY[
++    CASE WHEN NOT EXISTS(SELECT 1 FROM global_quests WHERE code=event) THEN 'target_event_missing' END,
++    CASE WHEN merged THEN 'account_merge_history' END,
++    CASE WHEN old_sessions THEN 'unmapped_legacy_game_sessions' END,
++    CASE WHEN compensated THEN 'already_compensated_do_not_pay_again' END,
++    CASE WHEN bad_receipts>0 THEN 'incomplete_shift_receipts' END,
++    CASE WHEN COALESCE(completed_shifts,0)<>shift_count THEN 'completed_shift_count_mismatch' END,
++    CASE WHEN postings_shift<>shift_points THEN 'shift_postings_receipts_mismatch' END,
++    CASE WHEN all_postings<>points THEN 'points_history_incomplete' END,
++    CASE WHEN opening_id IS NULL AND (money<>0 OR points<>0 OR money_delta<>0 OR points_delta<>0) THEN 'missing_opening_for_nonzero_balance' END,
++    CASE WHEN opening_id IS NOT NULL AND (opening_money+money_delta<>money OR opening_points+points_delta<>points) THEN 'opening_reconciliation_mismatch' END,
++    CASE WHEN EXISTS(SELECT 1 FROM global_quests g WHERE g.code=event AND g.progress<>(SELECT COALESCE(sum(c.amount),0) FROM global_contributions c WHERE c.event_code=event)) THEN 'global_total_mismatch' END,
++    CASE WHEN EXISTS(SELECT 1 FROM economic_operations e LEFT JOIN points_transactions pt USING(operation_id)
++     WHERE e.player_id=t.id AND ((e.points_delta<>0 AND (pt.player_id IS DISTINCT FROM e.player_id OR pt.amount IS DISTINCT FROM e.points_delta))
++      OR (e.points_delta=0 AND pt.operation_id IS NOT NULL))) THEN 'operation_posting_mismatch' END,
++    CASE WHEN EXISTS(SELECT 1 FROM points_transactions pt CROSS JOIN economic_history_boundary b WHERE pt.player_id=t.id AND pt.operation_id IS NULL
++     AND (pt.created_at>b.captured_at OR pt.id>b.last_points_transaction_id)) THEN 'new_posting_without_operation' END,
++    CASE WHEN EXISTS(SELECT 1 FROM global_contributions c CROSS JOIN economic_history_boundary b WHERE c.player_id=t.id AND c.operation_id IS NULL AND c.created_at>b.captured_at) THEN 'new_contribution_without_operation' END,
++    CASE WHEN EXISTS(SELECT 1 FROM global_contributions c JOIN economic_operations e USING(operation_id) WHERE c.player_id=t.id
++     AND (c.player_id<>e.player_id OR c.amount<>e.points_delta)) THEN 'contribution_operation_mismatch' END,
++    CASE WHEN EXISTS(SELECT 1 FROM economic_operations e JOIN global_quests g ON g.code=event
++     LEFT JOIN global_contributions c ON c.event_code=g.code AND c.operation_id=e.operation_id
++     WHERE e.player_id=t.id AND e.points_delta>0 AND e.created_at>=g.starts_at AND e.created_at<g.ends_at
++       AND (c.operation_id IS NULL OR c.player_id<>e.player_id OR c.amount<>e.points_delta)) THEN 'missing_expected_operation_contribution' END,
++    CASE WHEN EXISTS(SELECT 1 FROM shop_shifts h CROSS JOIN economic_history_boundary b JOIN global_quests g ON g.code=event
++     LEFT JOIN global_contributions c ON c.event_code=g.code AND c.source='shift:'||h.id::text AND c.operation_id IS NULL
++     WHERE h.player_id=t.id AND h.status='completed' AND h.updated_at<=b.captured_at
++      AND h.updated_at>=g.starts_at AND h.updated_at<g.ends_at AND h.result->>'points' ~ '^[0-9]+$'
++      AND (h.result->>'points')::numeric>0 AND (c.source IS NULL OR c.player_id<>h.player_id OR c.amount<>(h.result->>'points')::numeric)) THEN 'missing_expected_legacy_shift_contribution' END,
++    CASE WHEN EXISTS(SELECT 1 FROM shop_shifts h CROSS JOIN economic_history_boundary b
++     LEFT JOIN economic_operations e ON e.type='shift' AND e.player_id=h.player_id AND e.basis=h.id::text
++     WHERE h.player_id=t.id AND h.status='completed' AND h.updated_at>b.captured_at
++      AND (e.operation_id IS NULL OR e.points_delta::text IS DISTINCT FROM h.result->>'points' OR e.money_delta::text IS DISTINCT FROM h.result->>'net')) THEN 'shift_operation_receipt_mismatch' END
++   ],NULL) issues
++  FROM totals t
++ )
++ SELECT id,money::text,shift_points::text,(points-shift_points)::text,points::text,contribution::text,
++  floor(GREATEST(money,0)::numeric/10)::text,delta::text,(points+delta)::text,(contribution+delta)::text,
++  cardinality(issues)=0 AND points+delta<=9223372036854775807 AND contribution+delta<=9223372036854775807,
++  issues || CASE WHEN points+delta>9223372036854775807 OR contribution+delta>9223372036854775807 THEN ARRAY['bigint_overflow'] ELSE ARRAY[]::text[] END,
++  ARRAY_REMOVE(ARRAY[CASE WHEN shift_count=0 THEN 'no_completed_shifts' END,
++    CASE WHEN contribution=0 THEN 'zero_recorded_contribution_check_period_and_sources' END,
++    CASE WHEN EXISTS(SELECT 1 FROM shop_shifts h JOIN global_quests g ON g.code=event WHERE h.player_id=x.id AND h.status='completed' AND (h.updated_at<g.starts_at OR h.updated_at>=g.ends_at)) THEN 'shifts_outside_event_period' END,
++    CASE WHEN EXISTS(SELECT 1 FROM shop_shifts h WHERE h.player_id=x.id AND h.status='completed' AND NOT(h.state ? 'points_rules_version')) THEN 'legacy_points_formula' END],NULL),
++  jsonb_build_object('player',(SELECT alpha_points_exact(to_jsonb(p),ARRAY['id','points']) FROM players p WHERE p.id=x.id),
++   'progress',(SELECT alpha_points_exact(to_jsonb(s),ARRAY['player_id','money','money_earned','completed_shifts','revision']) FROM shop_progress s WHERE s.player_id=x.id),
++   'opening',(SELECT alpha_points_exact(to_jsonb(o),ARRAY['player_id','money','points']) FROM economic_opening_balances o WHERE o.player_id=x.id),
++   'shifts',(SELECT COALESCE(jsonb_agg(alpha_points_exact(to_jsonb(h),ARRAY['player_id'])||jsonb_build_object('result',alpha_points_exact(h.result,ARRAY['net','points','gross','fines'])) ORDER BY h.id),'[]') FROM shop_shifts h WHERE h.player_id=x.id),
++   'operations',(SELECT COALESCE(jsonb_agg(alpha_points_exact(to_jsonb(e),ARRAY['player_id','money_delta','points_delta']) ORDER BY e.operation_id),'[]') FROM economic_operations e WHERE e.player_id=x.id),
++   'postings',(SELECT COALESCE(jsonb_agg(alpha_points_exact(to_jsonb(pt),ARRAY['id','player_id','amount']) ORDER BY pt.id),'[]') FROM points_transactions pt WHERE pt.player_id=x.id),
++   'contributions',(SELECT COALESCE(jsonb_agg(alpha_points_exact(to_jsonb(c),ARRAY['player_id','amount']) ORDER BY c.event_code,c.source),'[]') FROM global_contributions c WHERE c.player_id=x.id),
++   'merges',(SELECT COALESCE(jsonb_agg(alpha_points_exact(to_jsonb(a),ARRAY['id','source_player_id','target_player_id']) ORDER BY a.id),'[]') FROM account_merge_audit a WHERE a.source_player_id=x.id OR a.target_player_id=x.id))
++ FROM examined x ORDER BY id
++$sql$;
++
++CREATE FUNCTION alpha_points_snapshot(event text) RETURNS jsonb LANGUAGE sql STABLE AS $$
++ SELECT jsonb_build_object('event',(SELECT alpha_points_exact(to_jsonb(g),ARRAY['target','progress']) FROM global_quests g WHERE code=event),
++  'players',(SELECT COALESCE(jsonb_agg(alpha_points_exact(to_jsonb(p),ARRAY['player_id']) ORDER BY player_id),'[]') FROM alpha_points_plan(event) p))
++$$;
++CREATE FUNCTION alpha_points_freeze(batch uuid,event text,approved_digest text) RETURNS jsonb LANGUAGE plpgsql AS $$
++DECLARE snap jsonb; prior alpha_points_batches;
++BEGIN
++ SELECT * INTO prior FROM alpha_points_batches WHERE batch_id=batch;
++ IF FOUND THEN
++  IF prior.event_code<>event OR md5(prior.snapshot::text)<>approved_digest THEN RAISE EXCEPTION 'batch_conflict'; END IF;
++  RETURN prior.snapshot;
++ END IF;
++ -- Same lock order as the service: players, progress, then campaigns ordered by code.
++ PERFORM id FROM players ORDER BY id FOR UPDATE;
++ PERFORM player_id FROM shop_progress ORDER BY player_id FOR UPDATE;
++ PERFORM code FROM global_quests ORDER BY code FOR UPDATE;
++ snap:=alpha_points_snapshot(event);
++ IF snap->'event'='null'::jsonb OR md5(snap::text)<>approved_digest THEN RAISE EXCEPTION 'approved_snapshot_changed'; END IF;
++ INSERT INTO alpha_points_batches(batch_id,event_code,snapshot) VALUES(batch,event,snap);
++ RETURN snap;
++END $$;
++
++-- Equivalent achievement statistics/conditions to the application, using exact numeric comparisons.
++CREATE FUNCTION alpha_points_refresh_achievements(pid bigint) RETURNS void LANGUAGE sql AS $$
++ WITH stats AS (SELECT jsonb_build_object(
++ 'session_count',(SELECT count(*) FROM game_sessions WHERE player_id=pid AND ended_at IS NOT NULL)+COALESCE((SELECT completed_shifts FROM shop_progress WHERE player_id=pid),0),
++ 'playtime_seconds',(SELECT COALESCE(sum(extract(epoch FROM ended_at-started_at)),0) FROM game_sessions WHERE player_id=pid AND ended_at IS NOT NULL),
++ 'points_earned',(SELECT COALESCE(sum(amount) FILTER(WHERE amount>0),0) FROM points_transactions WHERE player_id=pid),
++ 'skins_owned',(SELECT count(*) FROM player_skins WHERE player_id=pid),
++ 'points_balance',(SELECT points FROM players WHERE id=pid),
++ 'money_balance',COALESCE((SELECT money FROM shop_progress WHERE player_id=pid),0),
++ 'money_earned',COALESCE((SELECT money_earned FROM shop_progress WHERE player_id=pid),0),
++ 'shop_rating',COALESCE((SELECT shop_rate*5 FROM shop_progress WHERE player_id=pid),0)) values)
++ INSERT INTO player_achievements(player_id,achievement_id)
++ SELECT pid,a.id FROM achievements a JOIN achievement_conditions c ON c.achievement_id=a.id CROSS JOIN stats
++ WHERE a.is_active GROUP BY a.id HAVING bool_and(COALESCE((stats.values->>c.type)::numeric>=c.value,false))
++ ON CONFLICT DO NOTHING
++$$;
++
++CREATE FUNCTION alpha_points_apply(batch uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
++DECLARE b alpha_points_batches; prior jsonb; entry jsonb; op uuid; pid bigint; amount bigint;
++ total numeric:=0; affected integer:=0; added integer; response jsonb;
++BEGIN
++ SELECT * INTO b FROM alpha_points_batches WHERE batch_id=batch FOR UPDATE;
++ IF NOT FOUND THEN RAISE EXCEPTION 'batch_not_frozen'; END IF;
++ SELECT a.response INTO prior FROM alpha_points_applications a WHERE batch_id=batch;
++ IF FOUND THEN RETURN prior; END IF;
++ PERFORM id FROM players ORDER BY id FOR UPDATE;
++ PERFORM player_id FROM shop_progress ORDER BY player_id FOR UPDATE;
++ PERFORM code FROM global_quests ORDER BY code FOR UPDATE;
++ IF b.snapshot IS DISTINCT FROM alpha_points_snapshot(b.event_code) THEN RAISE EXCEPTION 'frozen_snapshot_changed'; END IF;
++ IF NOT EXISTS(SELECT 1 FROM global_quests WHERE code=b.event_code AND starts_at<=clock_timestamp() AND ends_at>clock_timestamp()) THEN RAISE EXCEPTION 'target_event_inactive'; END IF;
++ FOR entry IN SELECT value FROM jsonb_array_elements(b.snapshot->'players') LOOP
++  IF NOT (entry->>'eligible')::boolean OR (entry->>'supplement')::numeric<=0 THEN CONTINUE; END IF;
++  pid:=(entry->>'player_id')::bigint; amount:=(entry->>'supplement')::bigint;
++  INSERT INTO economic_opening_balances(player_id,money,points)
++   SELECT p.id,COALESCE(s.money,0),p.points FROM players p LEFT JOIN shop_progress s ON s.player_id=p.id WHERE p.id=pid ON CONFLICT DO NOTHING;
++  op:=gen_random_uuid();
++  INSERT INTO economic_operations(operation_id,player_id,type,basis,money_delta,points_delta)
++   VALUES(op,pid,'alpha_compensation',batch::text,0,amount) ON CONFLICT(player_id,type,basis) DO NOTHING;
++  GET DIAGNOSTICS added=ROW_COUNT;
++  IF added<>1 THEN RAISE EXCEPTION 'compensation_basis_conflict'; END IF;
++  INSERT INTO points_transactions(player_id,amount,type,operation_id) VALUES(pid,amount,'other',op);
++  UPDATE players SET points=points+amount WHERE id=pid;
++  INSERT INTO global_contributions(event_code,source,player_id,amount,operation_id) VALUES(b.event_code,op::text,pid,amount,op);
++  GET DIAGNOSTICS added=ROW_COUNT;
++  IF added<>1 THEN RAISE EXCEPTION 'compensation_contribution_conflict'; END IF;
++  UPDATE global_quests SET progress=progress+amount WHERE code=b.event_code;
++  PERFORM alpha_points_refresh_achievements(pid);
++  affected:=affected+1;total:=total+amount;
++ END LOOP;
++ IF NOT EXISTS(SELECT 1 FROM global_quests WHERE code=b.event_code AND starts_at<=clock_timestamp() AND ends_at>clock_timestamp()) THEN RAISE EXCEPTION 'target_event_expired_during_apply'; END IF;
++ response:=jsonb_build_object('batch_id',batch,'event_code',b.event_code,'affected',affected,'total',total::text);
++ INSERT INTO alpha_points_applications(batch_id,response) VALUES(batch,response);
++ RETURN response;
++END $$;
++COMMIT;
+--- /dev/null
++++ b/ops/ALPHA_POINTS_MANUAL_RU.md
+@@ -0,0 +1,90 @@
++# Очки альфы: ручной переход и разовая доплата
++
++Эти действия на рабочей БД не выполнялись. Серверная копия для проверки:
++`/home/nokros/Documents/Godot/tyaga-dop-files/server`, исходная ревизия кода `e69a802c55bf657f07866f9d605757666a23ba23`, миграции 001–014.
++Новая миграция — `015_alpha_points.sql`, новые правила — `alpha_points_v2`.
++В копии нет `.git`; действующий Git-репозиторий найден в `~/Servers/theseus/home/nokros/tyaga-server`. Его файлы не изменялись. Ни push, ни деплой не выполнялись.
++
++## Что означает доплата
++
++Это компенсация по остатку на согласованном срезе, а не восстановление исторического заработка. По каждому игроку:
++
++```
++минимум = floor(max(money, 0) / 10)
++очки смен = sum(result.points) по уникальным id завершённых смен среза
++доплата = max(0, минимум − очки смен)
++```
++
++Бонусы квестов и скинов не вычитаются. Пример: 14 881 ₽, 148 очков смен и 500 прочих очков → +1340; личный итог 1988, рубли остаются 14 881. Вклад доплаты добавляется только в согласованную `new_year_2027`. Цель события не меняется.
++Нулевые игроки входят в снимок. Отсутствующий shop_progress допустим как исходный нулевой профиль, если нет противоречащей истории; пропущенные квитанции, счётчик смен или проводки не заменяются нулём. Профили с расхождениями исключаются из автоматической выплаты.
++
++## Порядок перехода
++
++1. Запланировать остановку всех писателей: API, фоновых задач, админских выдач, второго экземпляра API. Остановить запись до среза и до включения новых правил. Сделать независимую резервную копию и проверить её восстановимость на отдельном стенде. Сохранить версии приложения и схему. Не применять 001–014 повторно.
++2. На копии рабочей БД проверить миграцию 015 и диагностические запросы. До миграции проверить наличие `economic_operations`, `economic_history_boundary`, `game_devices` и корректность остатков через старый `ops/reconcile.sql`. Миграция 015 добавляет индексы и инструменты пакета; рубли, старые выплаты, квитанции, баланс открытия и цель не меняет. Новые правила начинают действовать только после запуска нового серверного кода.
++3. При остановленной записи применить **только** `migrations/015_alpha_points.sql` к рабочей БД. Проверить наличие `alpha_points_batches`, функций и индексов. Не использовать тестовые реквизиты подключения из стенда.
++4. Выполнить `ops/alpha-points-preview.sql`. Он содержит `REPEATABLE READ READ ONLY`. Проверить фактические код, цель и период `new_year_2027`. Если событие отсутствует, неактивно или выбрано неверно, остановиться: сценарий не создаёт/не продлевает его автоматически. Сохранить полный результат, `approved_snapshot` и `approved_digest` в закрытом операторском журнале.
++5. Сначала разобрать строки с `eligible=false`, а не увеличивать им очки вслепую. Затем снова получить и согласовать **новый** preview. Проверить число всех игроков, число положительных выплат, сумму, прогноз полоски и `target_will_be_reached`.
++6. Создать UUID пакета один раз (`SELECT gen_random_uuid();`). В копиях `alpha-points-freeze.sql` и `alpha-points-apply.sql` заменить UUID-заглушку одним и тем же значением; в freeze заменить `REPLACE_WITH_APPROVED_DIGEST` на согласованный digest. Не менять файлы с уже применённым UUID для другого состава игроков.
++7. Выполнить freeze в интерактивной сессии, изучить возвращённый снимок, затем отдельно выполнить `COMMIT;`. При сомнении `ROLLBACK;`. Снимок сохраняется неизменяемым и включает всех игроков, в том числе нулевых, а также основания расчёта.
++8. В той же или новой интерактивной сессии выполнить apply. **Файл намеренно не содержит COMMIT.** Выполнить `ops/reconcile-in-transaction.sql` в этой же транзакции. Проверить отсутствие новых `error_*`, неизменность рублей и opening, проводку на каждую доплату, ровно один вклад целевой кампании на операцию. Сравнить ответ пакета с согласованным числом игроков и суммой. Только после этого вручную выполнить `COMMIT;`. При любой ошибке выполнить `ROLLBACK;`.
++9. После COMMIT отдельно выполнить `ops/reconcile.sql` и `ops/reconcile-alpha.sql`, сохранить их результаты. Сверить остатки, число операций, проводок, вклады и достижения. Повторный apply с тем же UUID возвращает прежнюю квитанцию и ничего не начисляет, в том числе новым игрокам.
++10. Вручную обновить согласованные серверные исходники и экспортированный office-catalog.json, затем клиент. Запустить писателей. Проверить новый старт с `points_rules_version=alpha_points_v2`. Старые активные смены без версии завершатся по legacy_v1, старые результаты не пересчитываются. После возобновления записи старый снимок нельзя использовать для нового пакета.
++
++### pgAdmin
++
++Подключиться операторской ролью к явно выбранной рабочей БД. В Query Tool открыть нужный SQL-файл и выполнить его. Preview — только чтение; freeze/apply — явные транзакции, которые требуют отдельного `COMMIT` либо `ROLLBACK` в том же окне и соединении. Не запускать одновременно другие команды в этом Query Tool. При ошибке транзакция должна быть откачена целиком. Не запускать обычный reconcile.sql внутри незавершённого apply: в нём есть COMMIT. Для этого предусмотрен **reconcile-in-transaction.sql без управления транзакцией**.
++
++### psql
++
++Подключение `tyaga_operator` ниже — пример имени сервиса из вашего pg_service.conf, не реквизиты стенда:
++
++```sh
++psql 'service=tyaga_operator' -X -v ON_ERROR_STOP=1 -f ops/alpha-points-preview.sql
++psql 'service=tyaga_operator' -X -v ON_ERROR_STOP=1
++```
++
++В интерактивном psql, после замены заглушек в локальных операторских копиях:
++
++```
++\i ops/alpha-points-freeze.sql
++-- проверить снимок
++COMMIT;
++\i ops/alpha-points-apply.sql
++\i ops/reconcile-in-transaction.sql
++-- проверить результаты, либо ROLLBACK;
++COMMIT;
++```
++
++Нельзя просто выполнить `psql -f alpha-points-apply.sql` и ожидать фиксацию: файл оставляет транзакцию открытой, выход из psql её откатит. Учётные данные хранить в штатном сервисе/.pgpass, не в сценариях и журнале аудита.
++
++## Диагностика нулевого вклада
++
++`alpha_points_plan()` выводит `issues`, `diagnosis` и исходные строки. Сверяются:
++
++- сохранённые результаты смен и число `completed_shifts`;
++- их сумма и проводки `session_reward`, общий журнал и личный баланс;
++- остатки открытия и дельты операций;
++- владелец, сумма и наличие вклада каждой положительной операции, попавшей в период события;
++- старые `source='shift:' || shift_id` до 013, отдельно от новых operation_id;
++- общая сумма вкладов и progress; объединения аккаунтов; уже выполненная компенсация.
++
++`legacy_points_formula` объясняет малую награду: ранее база была net/100, а при максимальном рейтинге бонус прироста исчезал. `shifts_outside_event_period` объясняет законный ноль вклада при личном начислении. `no_completed_shifts` не подтверждает наличие зачётной смены. `missing_expected_*`, неполная квитанция, несовпадение проводок или история слияния требуют ручного разбора; это не законный ноль.
++
++Рабочие данные не читались: фактическая причина нулевого вклада конкретных альфа-аккаунтов до выполнения этих запросов не установлена. Нельзя выдавать диагноз на синтетических данных за результат проверки рабочей БД. Если исторические даты периода редактировались, текущие starts_at/ends_at не доказывают прежнюю доступность: спорные строки остаются на ручной проверке.
++
++При подтверждённой потере только вклада восстановление должно ссылаться на **исходную** операцию (до 013 — подтверждённую смену и её source), с уникальным ключом кампании. Не вызывать повторную выдачу личных очков. Сначала исправить первичное расхождение под отдельным согласованным сценарием, затем заново снять preview: уже выданные очки смен всё равно будут вычтены из доплаты. Нельзя и восстановить первичную личную выплату, и оплатить её второй раз как компенсацию. Уже компенсированные профили исключаются из новых пакетов автоматически.
++
++## Отмена и ошибка после фиксации
++
++До COMMIT: `ROLLBACK;` полностью отменяет применение; если freeze уже был зафиксирован, его неизменяемый снимок остаётся, и тот же UUID можно применить повторно после устранения причины. При дрейфе снимка не редактировать старый пакет: сначала установить причину, при необходимости согласовать новый пакет.
++
++После COMMIT: остановить запись, сохранить текущее состояние и квитанцию пакета. Повтор apply — проверка идемпотентности, **не отмена**. Не удалять операции, проводки, вклады, пакет или opening и не восстанавливать всю старую БД поверх последующей игры.
++
++Составить отдельную ведомость корректирующих дельт по каждому игроку с ссылкой `correction_of` на исходную economic_operation и отдельным постоянным ID исправления. Для недоплаты — дополнительная положительная операция и проводка, с явно согласованным участием в целевой кампании. Проверить её на копии, включая повтор и reconcile, затем применить в одной остановленной транзакции. Новый общий пакет с уже оплаченной историей для этого не подходит.
++
++Для переплаты требуется отрицательная корректирующая операция; текущая схема global_contributions допускает только положительные вклады. Поэтому автоматического «обратного пакета» здесь намеренно нет. До списания отдельно согласовать и испытать добавление подписанных корректирующих вкладов либо отдельного журнала корректировок и адаптировать суммирование/reconcile. Проверить неотрицательный личный остаток и политику уже выданных достижений. Лишь затем применять связанную коррекцию. Это ограничение текущей модели, а не разрешение прямого UPDATE или удаления истории.
++
++## Пределы
++
++Скрипт не восстанавливает неизвестную историю, не чинит слияния и не оценивает игровой доход по money_earned. Снимок включает подробную историю всех игроков и может потребовать заметного времени и места на большой БД. Масштаб и время блокировок рабочей БД не измерялись. Замеры сделаны на изолированном PostgreSQL 17.12. Автоматический откат уже зафиксированного пакета и восстановление после потери диска не заявляются.
+--- /dev/null
++++ b/ops/alpha-points-apply.sql
+@@ -0,0 +1,8 @@
++-- MANUAL WRITE STEP. Backup and stopped writers are still required.
++-- Replace UUID with the SAME frozen package UUID. A retry returns the saved application receipt.
++BEGIN;
++SELECT alpha_points_apply('00000000-0000-4000-8000-000000000000'::uuid);
++SELECT * FROM alpha_points_applications WHERE batch_id='00000000-0000-4000-8000-000000000000'::uuid;
++-- In this SAME session run ops/reconcile-in-transaction.sql. It contains SELECT only.
++-- Check affected players, operations, postings, campaign and unchanged rubles/openings.
++-- Only then execute COMMIT; otherwise ROLLBACK;
+--- /dev/null
++++ b/ops/alpha-points-freeze.sql
+@@ -0,0 +1,6 @@
++-- MANUAL WRITE STEP. Backup, stop ALL writers, review preview. Replace BOTH placeholders.
++-- Use a new UUID once for this package and keep it for all subsequent retries.
++BEGIN;
++SELECT alpha_points_freeze('00000000-0000-4000-8000-000000000000'::uuid,'new_year_2027','REPLACE_WITH_APPROVED_DIGEST');
++-- Inspect result and manually execute COMMIT; otherwise ROLLBACK;
++-- Do not leave this session with an open transaction.
+--- /dev/null
++++ b/ops/alpha-points-preview.sql
+@@ -0,0 +1,22 @@
++-- READ ONLY. Run after migration 015, before enabling new rules, with writers stopped for approval.
++BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
++SELECT current_database(),version();
++SELECT code,name,progress,target,starts_at,ends_at,
++ CASE WHEN now()<starts_at THEN 'scheduled' WHEN now()>=ends_at THEN 'ended' ELSE 'active' END status
++FROM global_quests WHERE code='new_year_2027';
++SELECT player_id,money,shift_points,other_points,current_points,current_contribution,
++ minimum_points,supplement,expected_points,expected_contribution,eligible,issues,diagnosis
++FROM alpha_points_plan('new_year_2027');
++SELECT count(*) all_players,count(*) FILTER(WHERE NOT eligible) manual_review,
++ count(*) FILTER(WHERE eligible AND supplement::numeric>0) affected_players,
++ COALESCE(sum(supplement::numeric) FILTER(WHERE eligible),0) total_supplement
++FROM alpha_points_plan('new_year_2027');
++WITH d AS (SELECT COALESCE(sum(supplement::numeric) FILTER(WHERE eligible),0) delta FROM alpha_points_plan('new_year_2027'))
++SELECT g.code,g.progress,g.target,g.progress+d.delta projected_progress,
++ round(100*LEAST(1,(g.progress+d.delta)/g.target),2) projected_percent,
++ g.progress+d.delta>=g.target AS target_will_be_reached
++FROM global_quests g CROSS JOIN d WHERE g.code='new_year_2027';
++-- Keep this digest AND the full snapshot in the restricted operator record. No usernames or tokens.
++SELECT md5(alpha_points_snapshot('new_year_2027')::text) approved_digest,
++ alpha_points_snapshot('new_year_2027') approved_snapshot;
++COMMIT;
+--- a/ops/network-recovery-e2e.js
++++ b/ops/network-recovery-e2e.js
+@@ -19,7 +19,7 @@
+  try {
+   const root=path.join(__dirname,'..');
+   const clientRoot=process.env.TYAGA_CLIENT_ROOT||path.resolve(root,'../../tyaga');
+-  const sourceFiles=['src/server.js','src/routes/shop.js','src/services/shop-engine.js','src/services/economy.js','migrations/013_economic_operations.sql','migrations/014_launch_owned_shifts.sql','ops/network-recovery-e2e.js'];
++  const sourceFiles=['src/server.js','src/routes/shop.js','src/services/shop-engine.js','src/services/economy.js','migrations/013_economic_operations.sql','migrations/014_launch_owned_shifts.sql','migrations/015_alpha_points.sql','src/services/shift-points.js','ops/network-recovery-e2e.js'];
+   fs.writeFileSync(path.join(evidence,'source-sha256.json'),JSON.stringify({...Object.fromEntries(sourceFiles.map(file=>['server/'+file,createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex')])),...Object.fromEntries(['scripts/network/game_api.gd','scripts/network/game_launch.gd','tests/shift/live_network_recovery.gd'].map(file=>['client/'+file,createHash('sha256').update(fs.readFileSync(path.join(clientRoot,file))).digest('hex')]))},null,2));
+   await pool.query(fs.readFileSync(path.join(root,'schema.sql'),'utf8'));
+   for(const file of fs.readdirSync(path.join(root,'migrations')).sort())await pool.query(fs.readFileSync(path.join(root,'migrations',file),'utf8'));
+@@ -67,7 +67,7 @@
+   const completed=final.shop_shifts.filter(s=>s.status==='completed');assert.equal(completed.length,1);
+   const receipt=completed[0].result;assert(receipt.net>0 && receipt.points>0);assert.equal(final.shop_progress[0].completed_shifts,'1');
+   assert.equal(final.economic_operations.length,3);assert.equal(final.economic_operations.find(o=>o.type==='shift').money_delta,String(receipt.net));
+-  assert.equal(final.shop_progress[0].money,String(2000+receipt.net-1850));assert.equal(final.players[0].points,String(receipt.points+600));
++  assert.equal(final.shop_progress[0].money,String(2000n+BigInt(receipt.net)-1850n));assert.equal(final.players[0].points,String(BigInt(receipt.points)+600n));
+   assert.equal(final.points_transactions.length,3);assert.equal(final.global_contributions.length,3);
+   assert.equal(final.shop_shifts.filter(s=>s.status==='abandoned').length,2);
+   const completeTrace=trace.filter(r=>r.url.endsWith('/complete'));assert.equal(completeTrace.length,1);
+@@ -79,7 +79,7 @@
+   assert.equal(trace.filter(r=>r.url===sale.url&&r.request?.action==='sell'&&r.status===200).length,2);
+   const reject=trace.find(r=>r.response?.error==='shift_paused');assert(reject);
+   const next=trace.find(r=>r.order>reject.order&&r.url.endsWith('/actions'));assert.equal(next.request.action,'resume');assert.notEqual(next.request.request_id,reject.request.request_id);
+-  const summary={postgres:(await pool.query('SHOW server_version')).rows[0].server_version,migration:'014',completed_shift:completed[0].id,receipt,operations:final.economic_operations.length,points_transactions:final.points_transactions.length,contributions:final.global_contributions.length,http_requests:trace.length,process_restarts:3,ready_state_fixture:false,result:'PASS'};
++  const summary={postgres:(await pool.query('SHOW server_version')).rows[0].server_version,migration:'015',points_rules_version:receipt.points_rules_version,completed_shift:completed[0].id,receipt,operations:final.economic_operations.length,points_transactions:final.points_transactions.length,contributions:final.global_contributions.length,http_requests:trace.length,process_restarts:3,ready_state_fixture:false,result:'PASS'};
+   fs.writeFileSync(path.join(evidence,'summary.json'),JSON.stringify(summary,null,2));console.log('LIVE HTTP POSTGRESQL RECOVERY PASS',JSON.stringify(summary));
+  }finally{
+   fs.writeFileSync(path.join(evidence,'http-trace.json'),JSON.stringify(trace,null,2));
+--- /dev/null
++++ b/ops/reconcile-alpha.sql
+@@ -0,0 +1,14 @@
++BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
++SELECT 'error_alpha_compensation_basis' issue,e.operation_id,e.player_id,e.basis,e.points_delta
++FROM economic_operations e
++WHERE e.type='alpha_compensation' AND NOT EXISTS(
++ SELECT 1 FROM alpha_points_batches b, LATERAL jsonb_array_elements(b.snapshot->'players') member
++ WHERE b.batch_id::text=e.basis AND (member->>'player_id')::bigint=e.player_id
++ AND (member->>'eligible')::boolean AND (member->>'supplement')::numeric=e.points_delta
++ AND e.money_delta=0 AND e.points_delta>0
++ AND EXISTS(SELECT 1 FROM alpha_points_applications a WHERE a.batch_id=b.batch_id));
++SELECT 'error_alpha_target_contribution' issue,e.operation_id,e.player_id,b.event_code
++FROM economic_operations e JOIN alpha_points_batches b ON b.batch_id::text=e.basis
++WHERE e.type='alpha_compensation' AND (SELECT count(*) FROM global_contributions c
++ WHERE c.operation_id=e.operation_id AND c.event_code=b.event_code AND c.player_id=e.player_id AND c.amount=e.points_delta)<>1;
++COMMIT;
+--- /dev/null
++++ b/ops/reconcile-in-transaction.sql
+@@ -0,0 +1,66 @@
++-- SELECT diagnostics only: intentionally no BEGIN, COMMIT or ROLLBACK. Requires migration 015.
++-- Each result set is diagnostic only. No repair is performed.
++WITH deltas AS (
++ SELECT player_id,sum(money_delta) money,sum(points_delta) points
++ FROM economic_operations GROUP BY player_id
++)
++SELECT CASE WHEN o.player_id IS NULL THEN 'error_missing_opening_balance' ELSE 'error_balance_mismatch' END AS issue,
++ p.id player_id,COALESCE(s.money,0) actual_money,p.points actual_points,
++ o.money+COALESCE(d.money,0) expected_money,o.points+COALESCE(d.points,0) expected_points
++FROM players p LEFT JOIN economic_opening_balances o ON o.player_id=p.id
++LEFT JOIN shop_progress s ON s.player_id=p.id LEFT JOIN deltas d ON d.player_id=p.id
++WHERE (o.player_id IS NULL AND (COALESCE(s.money,0)<>0 OR p.points<>0 OR d.player_id IS NOT NULL))
++ OR (o.player_id IS NOT NULL AND (COALESCE(s.money,0)<>o.money+COALESCE(d.money,0) OR p.points<>o.points+COALESCE(d.points,0)));
++SELECT 'error_global_total_mismatch' AS issue,g.code,g.progress,COALESCE(sum(c.amount),0) recorded_contributions
++FROM global_quests g LEFT JOIN global_contributions c ON c.event_code=g.code
++GROUP BY g.code,g.progress HAVING g.progress<>COALESCE(sum(c.amount),0);
++SELECT CASE WHEN pt.operation_id IS NULL THEN 'error_missing_points_posting'
++ WHEN pt.player_id IS DISTINCT FROM e.player_id THEN 'error_points_owner_mismatch'
++ ELSE 'error_points_amount_mismatch' END AS issue,
++ e.operation_id,e.player_id operation_player,pt.player_id posting_player,e.points_delta,pt.amount
++FROM economic_operations e LEFT JOIN points_transactions pt USING(operation_id)
++WHERE (e.points_delta<>0 AND (pt.amount IS DISTINCT FROM e.points_delta OR pt.player_id IS DISTINCT FROM e.player_id))
++ OR (e.points_delta=0 AND pt.operation_id IS NOT NULL);
++SELECT CASE WHEN x.kind='points' THEN 'error_points_operation_not_found'
++ ELSE 'error_contribution_operation_not_found' END AS issue,x.kind,x.reference,x.operation_id
++FROM (
++ SELECT 'points' kind,id::text reference,operation_id FROM points_transactions WHERE operation_id IS NOT NULL
++ UNION ALL
++ SELECT 'contribution',event_code||':'||source,operation_id FROM global_contributions WHERE operation_id IS NOT NULL
++) x LEFT JOIN economic_operations e USING(operation_id)
++WHERE e.operation_id IS NULL;
++SELECT CASE WHEN c.player_id IS DISTINCT FROM e.player_id THEN 'error_contribution_owner_mismatch'
++ ELSE 'error_contribution_amount_mismatch' END AS issue,
++ c.event_code,c.source,c.operation_id,c.player_id contribution_player,e.player_id operation_player,c.amount,e.points_delta
++FROM global_contributions c JOIN economic_operations e USING(operation_id)
++WHERE c.player_id IS DISTINCT FROM e.player_id OR c.amount IS DISTINCT FROM e.points_delta;
++SELECT CASE WHEN pt.id<=b.last_points_transaction_id AND pt.created_at<=b.captured_at
++ THEN 'legacy_points_without_operation' ELSE 'error_new_points_without_operation' END AS issue,
++ pt.id,pt.player_id,pt.amount,pt.created_at
++FROM points_transactions pt CROSS JOIN economic_history_boundary b WHERE pt.operation_id IS NULL;
++SELECT CASE WHEN c.created_at<=b.captured_at THEN 'legacy_contribution_without_operation'
++ ELSE 'error_new_contribution_without_operation' END AS issue,
++ c.event_code,c.source,c.player_id,c.amount,c.created_at
++FROM global_contributions c CROSS JOIN economic_history_boundary b WHERE c.operation_id IS NULL;
++-- Verify the gameplay basis for operation types with a defined permanent source.
++SELECT 'error_operation_basis_missing' AS issue,e.operation_id,e.player_id,e.type,e.basis
++FROM economic_operations e
++WHERE btrim(e.basis)='' OR (e.type='shift' AND NOT EXISTS(SELECT 1 FROM shop_shifts s WHERE s.id::text=e.basis AND s.player_id=e.player_id AND s.status='completed'))
++ OR (e.type='quest' AND NOT EXISTS(SELECT 1 FROM player_quests q WHERE q.player_id=e.player_id AND q.quest_code=e.basis))
++ OR (e.type='skin' AND NOT EXISTS(SELECT 1 FROM player_skins s WHERE s.player_id=e.player_id AND s.skin_id::text=e.basis))
++ OR (e.type='office' AND NOT EXISTS(SELECT 1 FROM office_state s WHERE s.player_id=e.player_id AND s.events ? e.basis));
++SELECT 'error_history_boundary_missing' AS issue WHERE NOT EXISTS(SELECT 1 FROM economic_history_boundary);
++-- Compensation operations must belong to an immutable approved package member.
++-- This query is installed separately for pre-015 copies; see reconcile-alpha.sql.
++SELECT 'error_alpha_compensation_basis' issue,e.operation_id,e.player_id,e.basis,e.points_delta
++FROM economic_operations e
++WHERE e.type='alpha_compensation' AND NOT EXISTS(
++ SELECT 1 FROM alpha_points_batches b, LATERAL jsonb_array_elements(b.snapshot->'players') member
++ WHERE b.batch_id::text=e.basis AND (member->>'player_id')::bigint=e.player_id
++ AND (member->>'eligible')::boolean AND (member->>'supplement')::numeric=e.points_delta
++ AND e.money_delta=0 AND e.points_delta>0
++ AND EXISTS(SELECT 1 FROM alpha_points_applications a WHERE a.batch_id=b.batch_id));
++SELECT 'error_alpha_target_contribution' issue,e.operation_id,e.player_id,b.event_code
++FROM economic_operations e JOIN alpha_points_batches b ON b.batch_id::text=e.basis
++WHERE e.type='alpha_compensation' AND (SELECT count(*) FROM global_contributions c
++ WHERE c.operation_id=e.operation_id AND c.event_code=b.event_code AND c.player_id=e.player_id AND c.amount=e.points_delta)<>1;
+--- a/ops/reconcile.sql
++++ b/ops/reconcile.sql
+@@ -50,4 +50,6 @@
+  OR (e.type='skin' AND NOT EXISTS(SELECT 1 FROM player_skins s WHERE s.player_id=e.player_id AND s.skin_id::text=e.basis))
+  OR (e.type='office' AND NOT EXISTS(SELECT 1 FROM office_state s WHERE s.player_id=e.player_id AND s.events ? e.basis));
+ SELECT 'error_history_boundary_missing' AS issue WHERE NOT EXISTS(SELECT 1 FROM economic_history_boundary);
++-- Compensation operations must belong to an immutable approved package member.
++-- This query is installed separately for pre-015 copies; see reconcile-alpha.sql.
+ COMMIT;
+--- /dev/null
++++ b/test/alpha-points.test.js
+@@ -0,0 +1,172 @@
++const {test}=require('node:test');
++const assert=require('node:assert/strict');
++const {Pool}=require('pg');
++const {randomUUID,randomBytes,createHash}=require('node:crypto');
++const fs=require('node:fs'),path=require('node:path');
++const enabled=process.env.TYAGA_DB_TESTS==='1';
++test('Alpha points v2, HR, event attribution and manual compensation',{skip:!enabled},async t=>{
++ const config={host:process.env.DB_HOST||'127.0.0.1',port:Number(process.env.DB_PORT||55437),user:process.env.DB_USER||'tyaga_test',password:process.env.DB_PASSWORD||'tyaga_test_only'};
++ const admin=new Pool({...config,database:'postgres'}),name='tyaga_alpha_'+Date.now();
++ await admin.query('CREATE DATABASE '+name);
++ Object.assign(process.env,{DB_HOST:config.host,DB_PORT:String(config.port),DB_USER:config.user,DB_PASSWORD:config.password,DB_NAME:name});
++ const pool=require('../src/db');let app;
++ const root=path.join(__dirname,'..');
++ const rows=async(sql,args)=>(await pool.query(sql,args)).rows;
++ const json=async(sql,args)=>(await rows(sql,args))[0];
++ const diagnosticSql=fs.readFileSync(path.join(root,'ops/reconcile.sql'),'utf8').replace(/^BEGIN ISOLATION LEVEL.*;\n/m,'').replace(/^COMMIT;\n?/m,'');
++ const diagnostics=async c=>(await c.query(diagnosticSql)).flatMap(r=>r.rows).filter(r=>r.issue.startsWith('error_'));
++ try {
++  await pool.query(fs.readFileSync(path.join(root,'schema.sql'),'utf8'));
++  const migrations=fs.readdirSync(path.join(root,'migrations')).filter(n=>n.endsWith('.sql')).sort();
++  for(const file of migrations.filter(n=>n.startsWith('0')&&n<='012_automatic_achievements.sql'))await pool.query(fs.readFileSync(path.join(root,'migrations',file),'utf8'));
++  await pool.query("UPDATE global_quests SET starts_at=now()-interval '1 day',ends_at=now()+interval '1 day'");
++  // Synthetic pre-013 history: 14,881 rubles; 148 shift points plus 500 non-shift points.
++  const sample=(await json('INSERT INTO players(points) VALUES(648) RETURNING id')).id;
++  const legacy=randomUUID();
++  await pool.query('INSERT INTO shop_progress(player_id,money,completed_shifts) VALUES($1,14881,1)',[sample]);
++  await pool.query(`INSERT INTO shop_shifts(id,player_id,status,state,result) VALUES($1,$2,'completed','{}',$3)`,[legacy,sample,{success:true,shift_id:legacy,net:14881,points:148}]);
++  await pool.query("INSERT INTO points_transactions(player_id,amount,type) VALUES($1,148,'session_reward'),($1,500,'other')",[sample]);
++  await pool.query("INSERT INTO global_contributions(event_code,source,player_id,amount) VALUES('new_year_2027',$2,$1,148),('new_year_2027',$3,$1,500)",[sample,'shift:'+legacy,'skin:sample']);
++  await pool.query("UPDATE global_quests SET progress=648");
++  const secondSample=(await json('INSERT INTO players DEFAULT VALUES RETURNING id')).id;
++  await pool.query('INSERT INTO shop_progress(player_id,money) VALUES($1,30000)',[secondSample]);
++  const zero=(await json('INSERT INTO players DEFAULT VALUES RETURNING id')).id;
++  for(const file of migrations.filter(n=>n>'012_automatic_achievements.sql'))await pool.query(fs.readFileSync(path.join(root,'migrations',file),'utf8'));
++  app=require('../src/server').buildApp({logger:false});await app.ready();
++  t.diagnostic('PostgreSQL '+(await json('SHOW server_version')).server_version+'; last migration '+migrations.at(-1)+'; alpha_points_v2');
++  async function auth(id) {
++   const token=randomBytes(32).toString('hex'),p={id,token,device:randomBytes(32).toString('hex'),launch:randomUUID()};
++   await pool.query("INSERT INTO auth_sessions(player_id,token_hash,expires_at) VALUES($1,$2,now()+interval '1 hour')",[id,createHash('sha256').update(token).digest('hex')]);
++   assert.equal((await send(p,'POST','/me/game-launch',{generation:'1'})).statusCode,200);return p;
++  }
++  async function player(){return auth((await json('INSERT INTO players DEFAULT VALUES RETURNING id')).id);}
++  async function send(p,method,url,payload){return app.inject({method,url,payload,headers:{authorization:'Bearer '+p.token,'x-tyaga-device':p.device,'x-tyaga-launch':p.launch}});}
++  async function post(p,url,payload){const r=await send(p,'POST',url,payload);assert.equal(r.statusCode,200,r.body);return r.json();}
++  async function get(p,url){const r=await send(p,'GET',url);assert.equal(r.statusCode,200,r.body);return r.json();}
++  async function complete(p,gross=0,extra={}) {
++   const begin=await post(p,'/me/shifts',{request_id:randomUUID()});
++   const {state}=await json('SELECT state FROM shop_shifts WHERE id=$1',[begin.id]);
++   assert.equal(state.points_rules_version,'alpha_points_v2');
++   Object.assign(state,{gross,elapsed:180,phase:'gap',paused:true,last:Date.now()},extra);
++   if(extra.legacy)delete state.points_rules_version;
++   await pool.query('UPDATE shop_shifts SET state=$2 WHERE id=$1',[begin.id,state]);
++   return post(p,`/me/shifts/${begin.id}/complete`);
++  }
++  await t.test('approved compensation preview includes zero players, exact example and no writes',async()=>{
++   const before=await json('SELECT count(*) n FROM economic_operations');
++   const plan=await rows("SELECT * FROM alpha_points_plan('new_year_2027')");
++   const entry=plan.find(p=>p.player_id===sample);
++   assert.equal(entry.eligible,true,JSON.stringify(entry));assert.equal(entry.supplement,'1340');assert.equal(entry.expected_points,'1988');assert.equal(entry.other_points,'500');
++   assert(plan.some(p=>p.player_id===zero && p.money==='0' && p.supplement==='0'));
++   assert.deepEqual(await json('SELECT count(*) n FROM economic_operations'),before);
++   const preview=await pool.query(fs.readFileSync(path.join(root,'ops/alpha-points-preview.sql'),'utf8'));assert(preview.length>5);
++   t.diagnostic('dry-run sample '+JSON.stringify(entry));
++  });
++  await t.test('versioned settlements 0/debt/9/10/19/20, clean, fine, illegal no fine, rating independent',async()=>{
++   for(const [gross,points] of [[0,'0'],[9,'0'],[10,'1'],[19,'1'],[20,'2']]) {
++    const p=await player(),r=await complete(p,gross);assert.equal(r.points,points);assert.equal(r.points_breakdown.clean,'0');
++   }
++   const a=await player(),r=await complete(a,2000,{sales:1,checked_minor_refusals:1});
++   assert.equal(r.points,'230');assert.deepEqual(r.points_breakdown,{earning:'200',passport:'5',clean:'25'});
++   assert.deepEqual(r.contributions,[{event_code:'new_year_2027',amount:'230'}]);
++   const old=await complete(await player(),366,{legacy:true,rate:.803,initial_rate:.8});assert.equal(old.points,'6');assert.equal(old.points_rules_version,'legacy_v1');
++   for(const rate of [.3,1])assert.equal((await complete(await player(),2000,{rate,sales:1})).points,'225');
++   assert.equal((await complete(await player(),2000,{sales:1,fines:1})).points,'199');
++   assert.equal((await complete(await player(),2000,{sales:1,illegal_sales:1})).points,'200');
++   assert.equal((await complete(await player(),100,{fines:600})).points,'0');
++   const exact=await player(),huge=await complete(exact,'90071992547409930');assert.equal(huge.points,'9007199254740993');
++   assert.equal((await get(exact,'/me/progression')).points,'9007199254740993');
++   assert.equal(huge.contributions[0].amount,'9007199254740993');
++   const exactPlan=await json("SELECT evidence FROM alpha_points_plan('new_year_2027') WHERE player_id=$1",[exact.id]);
++   assert.equal(exactPlan.evidence.player.points,'9007199254740993');assert.equal(exactPlan.evidence.operations[0].points_delta,'9007199254740993');
++   assert.equal((await json('SELECT target FROM global_quests')).target,'1000000');
++   const repeat=await post(a,`/me/shifts/${r.shift_id}/complete`);assert.deepEqual(repeat,r);
++   assert.equal((await json("SELECT count(*) n FROM economic_operations WHERE type='shift' AND basis=$1",[r.shift_id])).n,'1');
++   t.diagnostic('settlement before '+JSON.stringify({money:'0',points:'0'})+' after '+JSON.stringify({player:a.id,receipt:r,progression:await get(a,'/me/progression')}));
++  });
++  await t.test('two players see shared progress and separate contribution; last zero shift, not last nonzero; legacy sources',async()=>{
++   const a=await player(),b=await player();await complete(a,1000);await complete(b,2000);await complete(a,0);
++   const pa=(await get(a,'/me/progression')).global_quests[0],pb=(await get(b,'/me/progression')).global_quests[0];
++   assert.equal(pa.progress,pb.progress);assert.equal(pa.player_contribution,'100');assert.equal(pb.player_contribution,'200');
++   assert.equal(pa.last_shift_contribution,'0');assert.equal(pb.last_shift_contribution,'200');assert(pa.last_shift_id);
++   const old=(await get(await auth(sample),'/me/progression')).global_quests[0];assert.equal(old.player_contribution,'648');assert.equal(old.last_shift_contribution,'148');
++   t.diagnostic('two players '+JSON.stringify({a:pa,b:pb,legacy:old}));
++  });
++  await t.test('closed campaign gives personal points only; complete retry preserves original contributions after deadline',async()=>{
++   const a=await player(),r=await complete(a,2000,{sales:1,checked_minor_refusals:1});
++   await pool.query("UPDATE global_quests SET ends_at=now()-interval '1 second'");
++   assert.deepEqual(await post(a,`/me/shifts/${r.shift_id}/complete`),r);
++   const b=await player(),without=await complete(b,2000,{sales:1});assert.equal(without.points,'225');assert.deepEqual(without.contributions,[]);
++   assert.equal((await get(b,'/me/progression')).global_quests[0].last_shift_contribution,'0');
++   await pool.query("UPDATE global_quests SET ends_at=now()+interval '1 day'");
++  });
++  await t.test('HR before/after real shift, irrespective of old intro, interrupted dialogue and no economic effects',async()=>{
++   for(const introduced of [false,true]) {
++    const p=await player();
++    const before=await get(p,'/me/office');assert.equal(before.interactions.find(i=>i.npc_id==='hr').event_id,'hr_intro');
++    if(introduced){const intro=await post(p,'/me/office/interact',{request_id:randomUUID(),npc_id:'hr'});await post(p,'/me/office/finish',{request_id:randomUUID(),dialogue_id:intro.dialogue_id});}
++    await complete(p,0);
++    const balance=await json('SELECT points FROM players WHERE id=$1',[p.id]);
++    let conversation=await post(p,'/me/office/interact',{request_id:randomUUID(),npc_id:'hr'});
++    assert(conversation.dialogue.some(l=>l.speaker==='coffee_clerk'));assert(!conversation.state.events.includes('hr_new_year_points_v1'));
++    assert.equal((await get(p,'/me/office')).interactions.find(i=>i.npc_id==='hr').event_id,'hr_new_year_points_v1');
++    conversation=await post(p,'/me/office/interact',{request_id:randomUUID(),npc_id:'hr'});
++    const receipt=await post(p,'/me/office/finish',{request_id:randomUUID(),dialogue_id:conversation.dialogue_id});
++    assert.equal(receipt.interactions.find(i=>i.npc_id==='hr').event_id,'');assert(receipt.state.events.includes('hr_new_year_points_v1'));
++    assert.deepEqual(await json('SELECT points FROM players WHERE id=$1',[p.id]),balance);
++    assert.equal((await json('SELECT count(*) n FROM economic_operations WHERE player_id=$1',[p.id])).n,'1');
++   }
++  });
++  await t.test('compensation excludes missing primary contributions, incomplete receipt and merge; frozen drift is rejected',async()=>{
++   const sampleAuth=await auth(sample);
++   const c=await pool.connect();try {
++    await c.query('BEGIN');await c.query("DELETE FROM global_contributions WHERE source=$1",['shift:'+legacy]);await c.query("UPDATE global_quests SET progress=progress-148");
++    const plan=(await c.query("SELECT * FROM alpha_points_plan('new_year_2027') WHERE player_id=$1",[sample])).rows[0];
++    assert.equal(plan.eligible,false);assert(plan.issues.includes('missing_expected_legacy_shift_contribution'));await c.query('ROLLBACK');
++    await c.query('BEGIN');await c.query('UPDATE shop_shifts SET result=NULL WHERE id=$1',[legacy]);
++    assert((await c.query("SELECT * FROM alpha_points_plan('new_year_2027') WHERE player_id=$1",[sample])).rows[0].issues.includes('incomplete_shift_receipts'));await c.query('ROLLBACK');
++    await c.query('BEGIN');await c.query('INSERT INTO account_merge_audit(source_player_id,target_player_id) VALUES($1,$2)',[zero,sample]);
++    assert((await c.query("SELECT * FROM alpha_points_plan('new_year_2027') WHERE player_id=$1",[sample])).rows[0].issues.includes('account_merge_history'));await c.query('ROLLBACK');
++   }finally{c.release();}
++   const batch=randomUUID(),digest=(await json("SELECT md5(alpha_points_snapshot('new_year_2027')::text) digest")).digest;
++   await pool.query("SELECT alpha_points_freeze($1,'new_year_2027',$2)",[batch,digest]);
++   const frozen=await json('SELECT snapshot FROM alpha_points_batches WHERE batch_id=$1',[batch]);assert(frozen.snapshot.players.some(p=>p.player_id===zero));
++   await pool.query('UPDATE shop_progress SET money=money+1 WHERE player_id=$1',[sample]);
++   await assert.rejects(pool.query('SELECT alpha_points_apply($1)',[batch]),/frozen_snapshot_changed/);
++   await pool.query('UPDATE shop_progress SET money=money-1 WHERE player_id=$1',[sample]);
++   // Inject failure after money-free accounting insert, verify whole package rollback.
++   await pool.query(`CREATE FUNCTION alpha_test_failure() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.player_id=${secondSample} AND NEW.amount=3000 THEN RAISE EXCEPTION 'injected_mid_batch'; END IF; RETURN NEW; END $$;
++    CREATE TRIGGER alpha_test_failure BEFORE INSERT ON global_contributions FOR EACH ROW EXECUTE FUNCTION alpha_test_failure()`);
++   await assert.rejects(pool.query('SELECT alpha_points_apply($1)',[batch]),/injected_mid_batch/);
++   assert.equal((await json('SELECT points FROM players WHERE id=$1',[sample])).points,'648');
++   assert.equal((await json("SELECT count(*) n FROM economic_operations WHERE type='alpha_compensation'")).n,'0');
++   await pool.query('DROP TRIGGER alpha_test_failure ON global_contributions; DROP FUNCTION alpha_test_failure()');
++   const rollback=await pool.connect();try{await rollback.query('BEGIN');await rollback.query('SELECT alpha_points_apply($1)',[batch]);
++    assert.equal((await rollback.query('SELECT points FROM players WHERE id=$1',[sample])).rows[0].points,'1988');
++    const pendingChecks=(await rollback.query(fs.readFileSync(path.join(root,'ops/reconcile-in-transaction.sql'),'utf8'))).flatMap(r=>r.rows).filter(r=>r.issue.startsWith('error_'));assert.deepEqual(pendingChecks,[]);
++    await rollback.query('ROLLBACK');
++   }finally{rollback.release();}
++   assert.equal((await json('SELECT points FROM players WHERE id=$1',[sample])).points,'648');
++   assert.equal((await json('SELECT count(*) n FROM alpha_points_applications')).n,'0');
++   // Both transactions must be waiting on independent PostgreSQL connections before release.
++   const gate=await pool.connect();await gate.query('BEGIN');await gate.query('SELECT batch_id FROM alpha_points_batches WHERE batch_id=$1 FOR UPDATE',[batch]);
++   const first=pool.query('SELECT alpha_points_apply($1) receipt',[batch]),second=pool.query('SELECT alpha_points_apply($1) receipt',[batch]);
++   let waits=0;for(let i=0;i<200;i++){waits=Number((await json("SELECT count(*) n FROM pg_stat_activity WHERE datname=current_database() AND wait_event_type='Lock'")).n);if(waits>=2)break;await new Promise(r=>setTimeout(r,10));}
++   await gate.query('COMMIT');gate.release();assert(waits>=2);
++   const both=await Promise.all([first,second]);assert.deepEqual(both[0].rows,both[1].rows);
++   assert.equal((await json('SELECT points FROM players WHERE id=$1',[sample])).points,'1988');
++   assert.equal((await json('SELECT money FROM shop_progress WHERE player_id=$1',[sample])).money,'14881');
++   assert.equal((await json('SELECT points FROM economic_opening_balances WHERE player_id=$1',[sample])).points,'648');
++   const newPlayer=await player();
++   assert.deepEqual((await pool.query('SELECT alpha_points_apply($1) receipt',[batch])).rows,both[0].rows);
++   assert.equal((await json('SELECT points FROM players WHERE id=$1',[newPlayer.id])).points,'0');
++   assert.equal((await json("SELECT count(*) n FROM economic_operations WHERE type='alpha_compensation' AND player_id=$1",[sample])).n,'1');
++   assert.equal((await json('SELECT points FROM players WHERE id=$1',[secondSample])).points,'3000');
++   assert.equal((await json("SELECT count(*) n FROM player_achievements pa JOIN achievements a ON a.id=pa.achievement_id WHERE pa.player_id=$1 AND a.code='three_hundred_bucks'",[secondSample])).n,'1');
++   assert((await json("SELECT issues FROM alpha_points_plan('new_year_2027') WHERE player_id=$1",[sample])).issues.includes('already_compensated_do_not_pay_again'));
++   const diag=await diagnostics(pool);assert.deepEqual(diag,[]);
++   const alphaDiag=(await pool.query(fs.readFileSync(path.join(root,'ops/reconcile-alpha.sql'),'utf8'))).flatMap(r=>r.rows);assert.deepEqual(alphaDiag,[]);
++   t.diagnostic('compensation COMMIT and repeat '+JSON.stringify({batch,receipt:both[0].rows,after:await get(sampleAuth,'/me/progression'),reconciliation_errors:diag}));
++  });
++ }finally{if(app)await app.close();await pool.end();await admin.query('DROP DATABASE '+name);await admin.end();}
++});
+--- /dev/null
++++ b/test/shift-points.test.js
+@@ -0,0 +1,39 @@
++const {test}=require('node:test');
++const assert=require('node:assert/strict');
++const {calculate,VERSION}=require('../src/services/shift-points');
++const engine=require('../src/services/shop-engine');
++const state=(gross=0,extra={})=>({...engine.start(.8,0),gross,...extra});
++test('alpha_points_v2 exact base, independent bonuses, debt, rating and legacy compatibility',()=>{
++ for(const [gross,points] of [[0,'0'],[9,'0'],[10,'1'],[19,'1'],[20,'2']])assert.equal(calculate(state(gross)).points,points);
++ assert.equal(calculate(state(100,{fines:600})).points,'0');
++ assert.equal(calculate(state(2000,{sales:1,checked_minor_refusals:1})).points,'230');
++ assert.equal(calculate(state(0,{checked_minor_refusals:1})).points,'5');
++ assert.equal(calculate(state(2000,{sales:1,fines:1})).points,'199');
++ assert.equal(calculate(state(2000,{sales:1,illegal_sales:1})).points,'200');
++ for(const rate of [.1,.8,1])assert.equal(calculate(state(2000,{sales:1,rate})).points,'225');
++ assert.equal(calculate(state('90071992547409930')).points,'9007199254740993');
++ const old=state(366,{rate:.803,initial_rate:.8});delete old.points_rules_version;
++ assert.equal(calculate(old).points,'6');
++ assert.throws(()=>calculate(state(90071992547409930)),/unsafe_economic_integer/);
++ assert.throws(()=>calculate(state(0,{points_rules_version:'invalid'})),/unknown_points_rules_version/);
++});
++test('server counts only an inspected minor refusal once per visit; illegal sale tracked even without fine',()=>{
++ function visit(age,inspected) {
++  const s=state();s.phase='counter';s.current={id:1,birth_year:2026-age,birth_month:1,birth_day:1,inspected,deadline:500};return s;
++ }
++ for(const [age,inspected,want] of [[17,true,1],[18,true,0],[17,false,0]]) {
++  const s=visit(age,inspected);engine.act(s,'refuse',[],0);
++  assert.equal(s.checked_minor_refusals,want);
++  assert.throws(()=>engine.act(s,'refuse',[],0),/invalid_action/);
++  assert.equal(s.checked_minor_refusals,want);
++ }
++ const lost=visit(17,true);lost.current.deadline=0;engine.advance(lost,0);assert.equal(lost.checked_minor_refusals,0);
++ let noFine;
++ for(let i=0;i<100;i++){const s=visit(17,true);engine.act(s,'sell',[],0);assert.equal(s.illegal_sales,1);if(s.fines===0){noFine=s;break;}}
++ assert(noFine,'Exercise a real illegal sale where random fine did not occur');
++ assert.equal(calculate(noFine).points_breakdown.clean,'0');
++ // Actual birthday at the simulation date, not just a nominal birth year.
++ const birthday=visit(18,true);birthday.current.birth_month=10;birthday.current.birth_day=29;
++ engine.act(birthday,'refuse',[],0);assert.equal(birthday.checked_minor_refusals,1);
++ assert.equal(engine.start(.8,0).points_rules_version,VERSION);
++});

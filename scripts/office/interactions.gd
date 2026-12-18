@@ -1,10 +1,13 @@
 extends Node
 
+const Numbers = preload("res://scripts/ui/game_numbers.gd")
+
 signal event_completed(event_id: String)
 
 var catalog := OfficeCatalog.new()
-var state := {"money":350,"shop_rate":0.8,"completed_shifts":0,"accepted":[],"completed":[],"events":[],"achievements":[]}
+var state := {"money":350,"shop_rate":0.8,"completed_shifts":0,"points":"0","accepted":[],"completed":[],"events":[],"achievements":[]}
 var online := false
+var debug_hr_unlocked := false
 var busy := false
 var lines: Array = []
 var line_index := 0
@@ -43,6 +46,8 @@ func _ready() -> void:
 	$"../UI/ConfirmReset".confirmed.connect(reset_achievements)
 	$NoticeTimer.timeout.connect(func(): $"../UI/AchievementNotice".hide())
 	bubble.hide()
+	# F6 skips auth/menu, so it must establish its own local training context.
+	if editor_office_launch():get_tree().set_meta("office_training",true)
 	online = not PlayerData.token.is_empty() and not get_tree().get_meta("office_training",false)
 	$"../UI/Achievements/Reset".visible=not online
 	if online:
@@ -53,6 +58,11 @@ func _ready() -> void:
 		update_markers()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and is_hr_preview_key(event):
+		if not online and get_tree().get_meta("office_training",false):
+			get_viewport().set_input_as_handled()
+			unlock_hr_preview()
+		return
 	if office.tutorial_blocked():return
 	if $"../UI/Profile".visible:return
 	if $"../UI/Menu".visible:return
@@ -91,6 +101,12 @@ func refresh() -> void:
 		$"../UI/Retry".show()
 		return
 	PlayerData.apply_server_profile(profile)
+	# Older office snapshots omit points, but progression already exposes the exact balance.
+	if not result.state.has("points"):
+		busy=true
+		var progression: Dictionary=await api.call_api(HTTPClient.METHOD_GET,"/me/progression")
+		busy=false
+		if progression.has("points"):result.state.points=progression.points
 	apply_response(result)
 
 func apply_response(result: Dictionary) -> void:
@@ -109,9 +125,12 @@ func apply_response(result: Dictionary) -> void:
 func update_markers() -> void:
 	for id in npcs:
 		var event := catalog.choose(id,state)
+		if id=="hr" and debug_hr_unlocked and not online:event=hr_preview_event()
 		npcs[id].set_interaction(remote_interactions.get(id,{}).get("marker", "") if online else event.get("marker", ""))
 		if active_shift:npcs[id].set_interaction("")
-	$"../UI/MoneyPaper/Money".text="%s ₽" % state.money
+	$"../UI/MoneyPaper/Money".text="%s ₽" % Numbers.short(state.money)
+	$"../UI/PointsPaper".text="★ %s очк." % Numbers.short(state.get("points","—") if online else "0")
+	office._layout_changed()
 	$"../UI/Status".text = ("Тренировка" if not online else "")
 
 func hit(point: Vector2) -> Sprite2D:
@@ -122,7 +141,7 @@ func hit(point: Vector2) -> Sprite2D:
 
 func interact(npc: Sprite2D) -> void:
 	if active_shift or blocked() or office.get_node("Composition").transitioning:return
-	var event := catalog.choose(npc.character_id,state)
+	var event := hr_preview_event() if npc.character_id=="hr" and debug_hr_unlocked and not online else catalog.choose(npc.character_id,state)
 	var has_event: bool = not remote_interactions.get(npc.character_id,{}).get("event_id","").is_empty() if online else not event.is_empty()
 	if npc.character_id == "archivist" and not has_event:
 		office.captured=false
@@ -250,16 +269,24 @@ func show_line() -> void:
 	bubble.size.y=height
 	var box := Vector2(clampf(point.x-width*0.5,safe.position.x,maxf(safe.position.x,safe.end.x-width)),point.y-height-30)
 	var side := false
-	if box.y < safe.position.y:
+	if line.speaker == "hr":
+		# HR stands above and left of the player: keep her cloud beside her own head.
+		side=true
+		var body: Rect2=speaker.get_global_transform()*speaker.get_rect()
+		box=Vector2(clampf(point.x-width*0.25,safe.position.x,maxf(safe.position.x,safe.end.x-width)),clampf(body.end.y+28,safe.position.y,maxf(safe.position.y,safe.end.y-height)))
+	elif box.y < safe.position.y:
 		# Upper-floor speakers: place the cloud alongside the pair, not over their bodies.
 		side=true
 		var player: Sprite2D=current_npc.get_parent().get_node("player")
 		var right_edge := maxf(current_npc.global_position.x,player.global_position.x)+70
 		box=Vector2(clampf(right_edge,safe.position.x,maxf(safe.position.x,safe.end.x-width)),clampf(point.y+12,safe.position.y,maxf(safe.position.y,safe.end.y-height)))
 	bubble.position=box
-	if side:
+	if line.speaker == "hr":
+		var tail_x := clampf(point.x-box.x,24,width-24)
+		bubble.get_node("Paper").polygon=PackedVector2Array([Vector2(tail_x-12,1),Vector2(tail_x,-22),Vector2(tail_x+12,1)])
+	elif side:
 		var tail_y := clampf(point.y-box.y+20,18,height-18)
-		bubble.get_node("Paper").polygon=PackedVector2Array([Vector2(1,tail_y-10),Vector2(-22,tail_y),Vector2(1,tail_y+10)])
+		bubble.get_node("Paper").polygon=PackedVector2Array([Vector2(1,tail_y-10),Vector2(point.x-box.x,point.y+20-box.y),Vector2(1,tail_y+10)])
 	else:
 		var tail_x := clampf(point.x-box.x,24,width-24)
 		bubble.get_node("Paper").polygon=PackedVector2Array([Vector2(tail_x-12,height-1),Vector2(tail_x,height+22),Vector2(tail_x+12,height-1)])
@@ -277,6 +304,7 @@ func advance() -> void:
 
 func finish_event() -> void:
 	var completed_id := current_event_id
+	if completed_id=="hr_new_year_points_v1":debug_hr_unlocked=false
 	close()
 	if not completed_id.is_empty() and completed_id in state.events:
 		event_completed.emit(completed_id)
@@ -338,3 +366,38 @@ func announce_new_achievements(previous: Array) -> void:
 			$"../UI/AchievementNotice".text="Достижение: "+str(names.get(code,code))
 			$"../UI/AchievementNotice".show()
 			$NoticeTimer.start()
+
+func open_quests() -> void:
+	if blocked():return
+	office.captured=false
+	await $"../UI/Profile".open(not online,state,reset_from_profile,2)
+
+func hr_preview_event() -> Dictionary:
+	for event in catalog.events:
+		if event.id=="hr_new_year_points_v1":return event
+	return {}
+
+func unlock_hr_preview() -> void:
+	if online or not get_tree().get_meta("office_training",false) or busy or not pending.is_empty() or active_shift:return
+	if office.tutorial_blocked() or $"../UI/Profile".visible or $"../UI/Menu".visible or $"../UI/Achievements".visible:return
+	close()
+	debug_hr_unlocked=true
+	office.captured=false
+	office.get_node("Composition").part=1
+	update_markers()
+	$"../UI/Status".text="Тренировка · проверка диалога HR"
+	while office.get_node("Composition").transitioning:await get_tree().process_frame
+	if debug_hr_unlocked and not online and get_tree().get_meta("office_training",false):await interact(npcs.hr)
+
+func is_hr_preview_key(event: InputEventKey) -> bool:
+	return event.physical_keycode in [KEY_BRACKETRIGHT] or event.keycode in [KEY_BRACKETRIGHT] or event.unicode in [93,125,1098,1066]
+
+func editor_office_launch() -> bool:
+	if not OS.has_feature("editor"):return false
+	for argument in OS.get_cmdline_args():
+		var path: String=argument
+		if path.begins_with("uid://"):
+			var id := ResourceUID.text_to_id(path)
+			if ResourceUID.has_id(id):path=ResourceUID.get_id_path(id)
+		if path=="res://scenes/office/main.tscn" or path.ends_with("/scenes/office/main.tscn"):return true
+	return false

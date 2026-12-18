@@ -1,4 +1,6 @@
 extends "res://scripts/shift/shift.gd"
+const Numbers = preload("res://scripts/ui/game_numbers.gd")
+const PointsText = preload("res://scripts/ui/points_text.gd")
 var force_training := false
 @export var return_to_office := true
 var online := false
@@ -95,7 +97,7 @@ func _begin_from_start() -> void:
 		$UI/Shell/Start/Title.text="СМЕНА ЗАВЕРШЕНА"
 		$UI/Shell/Start/RecoveryActions/Retry.text="Начать новую"
 		$UI/Shell/Start/RecoveryActions.show()
-		$UI/Shell/Start/Subtitle.text="Восстановлен итог: %s ₽, %s очков. Можно начать новую." % [result.recovered_complete.get("net",0),result.recovered_complete.get("points",0)]
+		_present_recovered_completion(result.recovered_complete)
 		starting=false;return
 	starting=false
 	passport_data_visit=-1
@@ -279,6 +281,7 @@ func _finalize() -> void:
 	$OnlinePoll.stop();online_started=false
 	session.mode=CounterShiftSession.Mode.FINISHED
 	super._show_results()
+	_render_confirmed_receipt(result)
 	$UI/Shell/Results/Receipt/Restart.text="В офис"
 	$UI/Shell/Status.text="Первая смена — достижение получено!" if result.first_shift else "Прогресс сохранён"
 func _begin_arrival() -> void:
@@ -323,13 +326,13 @@ func _show_progress() -> void:
 	$UI/Shell/Progress.show()
 	if online:await $GameAPI.refresh()
 	var p: Dictionary=$GameAPI.progression
-	var text := "Деньги: %s ₽\n\n" % p.get("money","—")
+	var text := "Деньги: %s ₽\n\n" % Numbers.short(p.get("money","—"))
 	var active_quests := 0
 	for q in p.get("quests",[]):
 		if q.get("completed_at")!=null or not q.get("accepted",false):continue
 		active_quests+=1
 		var status := "Выполнен" if q.get("completed_at")!=null else ("Выполняется" if q.get("accepted",false) else ("Доступен в офисе" if q.get("available",false) else "Пока недоступно"))
-		text+="%s\n%s\nНаграда: %s очков · %s\n\n" % [q.get("name",""),q.get("description",""),int(q.get("reward_points",0)),status]
+		text+="%s\n%s\nНаграда: %s очков · %s\n\n" % [q.get("name",""),q.get("description",""),Numbers.short(q.get("reward_points",0)),status]
 	if active_quests==0:text+="Нет активных квестов"
 	$UI/Shell/Progress/Tabs/Quests.text=text
 	text=""
@@ -338,9 +341,9 @@ func _show_progress() -> void:
 		if a.get("obtained_at")!=null:text+="Дата: %s\n" % a.obtained_at
 		text+="\n"
 	$UI/Shell/Progress/Tabs/Achievements.text=text
-	for event in p.get("global_quests",[]):
-		$UI/Shell/Progress/Tabs/Global/Event.text="%s\n%s / %s очков\n%s · до %s" % [event.name,event.progress,event.target,event.get("status",""),event.get("ends_at","")]
-		$UI/Shell/Progress/Tabs/Global/EventBar.value=minf(1,float(event.progress)/maxf(1,float(event.target)))
+	var event := PointsText.event_for(p)
+	$UI/Shell/Progress/Tabs/Global/Event.text="Нет актуального события" if event.is_empty() else str(event.name)+"\n"+PointsText.event_text(event)
+	$UI/Shell/Progress/Tabs/Global/EventBar.value=0 if event.is_empty() else clampf(float(event.progress)/maxf(1,float(event.target)),0,1)
 
 func _abandon() -> void:
 	if online and online_started:
@@ -381,6 +384,7 @@ func _present_recovered_completion(receipt: Dictionary) -> void:
 	session.mode=CounterShiftSession.Mode.FINISHED
 	session.gross_income=int(receipt.get("net",0));session.fines=0
 	super._show_results()
+	_render_confirmed_receipt(receipt)
 	$UI/Shell/Status.text="Смена уже завершена: %s ₽, %s очков" % [receipt.get("net",0),receipt.get("points",0)]
 
 func _update_phase(progress: float) -> void:
@@ -399,3 +403,14 @@ func _exit_game() -> void:
 			$UI/Shell/Pause/Exit.disabled=false
 			return
 	GameExit.leave(get_tree())
+
+func _render_confirmed_receipt(result: Dictionary) -> void:
+	var receipt := $UI/Shell/Results/Receipt
+	receipt.get_node("Points").text=PointsText.receipt(result)
+	receipt.get_node("Earnings").text="%s ₽" % Numbers.short(result.get("net",0))
+	if result.has("gross") and result.has("fines"):
+		receipt.get_node("Breakdown").text="Выручка %s ₽  /  Штрафы %s ₽" % [Numbers.short(result.gross),Numbers.short(result.fines)]
+	receipt.get_node("Rating").text="Рейтинг: %.2f / 5" % (float(result.get("shop_rate",session.shop_rate))*5)
+	if result.has("served"):
+		receipt.get_node("Served").text="Обслужено: %s    Продаж: %s" % [result.served,result.get("sales",0)]
+		receipt.get_node("Lost").text="Ушли, не дождавшись: %s" % result.get("lost",0)

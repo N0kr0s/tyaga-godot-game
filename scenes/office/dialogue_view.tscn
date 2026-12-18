@@ -60,4 +60,3 @@ theme_override_styles/panel = SubResource("Bubble")
 [node name="Voice" type="AudioStreamPlayer" parent="."]
 bus = &"ShiftVoice"
 volume_db = -12.0
-

@@ -1,6 +1,8 @@
 extends Control
 
 signal closed
+const Numbers = preload("res://scripts/ui/game_numbers.gd")
+const PointsText = preload("res://scripts/ui/points_text.gd")
 const ENTRY = preload("res://scenes/profile_entry.tscn")
 const MAIN = "Margin/Page/Tabs/Основное/Main"
 const ACH = "Margin/Page/Tabs/Достижения"
@@ -9,6 +11,7 @@ var profile: Dictionary = {}
 var progression: Dictionary = {}
 var training := false
 var loading := false
+var fitting := false
 var mutation_pending := false
 var previous_pause := false
 var chosen_skin: Dictionary = {}
@@ -20,6 +23,11 @@ var training_state: Dictionary = {}
 @onready var tabs: TabContainer = $Margin/Page/Tabs
 
 func _ready() -> void:
+	# Distance-field glyphs remain sharp when the profile cancels the game canvas scale.
+	var font: FontFile=load("res://assets/shift/ui/LiberationSans-Regular.ttf").duplicate()
+	font.multichannel_signed_distance_field=true
+	theme=theme.duplicate()
+	theme.default_font=font
 	$Margin/Page/Header/Audio.pressed.connect(func():$AudioPopup.popup_centered(Vector2i(420,280)))
 	$Margin/Page/Header/Close.pressed.connect(close)
 	get_node(MAIN+"/Identity/Nickname").pressed.connect(edit_name)
@@ -30,6 +38,7 @@ func _ready() -> void:
 	$ConfirmSkin.confirmed.connect(select_skin)
 	$RefreshTimer.timeout.connect(refresh)
 	resized.connect(fit)
+	get_viewport().size_changed.connect(fit)
 	for name in ["Yanibox","Nokros","GLaK"]:
 		get_node(MAIN+"/Details/Skins/"+name+"/Action").pressed.connect(skin_clicked.bind(name))
 	fit()
@@ -37,8 +46,23 @@ func _ready() -> void:
 		open(PlayerData.token.is_empty())
 
 func fit() -> void:
-	if not is_node_ready():return
-	var safe := ResponsiveLayout.safe_rect(get_viewport())
+	if not is_node_ready() or fitting:return
+	fitting=true
+	# The game world keeps its 1280x720 canvas; the profile stays readable in CSS pixels.
+	var viewport_size := get_viewport().get_visible_rect().size
+	var display_size := Vector2(get_window().size)
+	# A headless window may report a dummy 64x64 size; it has no physical UI scale.
+	if display_size.x<320 or display_size.y<320:display_size=viewport_size
+	if OS.has_feature("web"):
+		var css=JSON.parse_string(str(JavaScriptBridge.eval("JSON.stringify([innerWidth,innerHeight])")))
+		if css is Array and css.size()==2:display_size=Vector2(float(css[0]),float(css[1]))
+	var factor := maxf(1,viewport_size.x/maxf(1,display_size.x))
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
+	scale=Vector2.ONE*factor
+	size=viewport_size/factor
+	position=Vector2.ZERO
+	var viewport_safe := ResponsiveLayout.safe_rect(get_viewport())
+	var safe := Rect2(viewport_safe.position/factor,viewport_safe.size/factor)
 	$Margin.offset_left = safe.position.x
 	$Margin.offset_top = safe.position.y
 	$Margin.offset_right = safe.end.x - size.x
@@ -48,15 +72,16 @@ func fit() -> void:
 	get_node(MAIN+"/Identity/Avatar").custom_minimum_size.y = 180 if size.x < 760 else 300
 	tabs.add_theme_font_size_override("font_size",18 if size.x < 760 else 26)
 	$Margin/Page/Header/Title.add_theme_font_size_override("font_size",16 if size.x < 540 else 23)
+	fitting=false
 
-func open(demo: bool, data: Dictionary = {}, reset: Callable = Callable()) -> void:
+func open(demo: bool, data: Dictionary = {}, reset: Callable = Callable(), initial_tab: int = 0) -> void:
 	training=demo
 	training_state=data
 	reset_handler=reset
 	previous_pause=get_tree().paused
 	get_tree().paused=true
 	show()
-	tabs.current_tab=0
+	tabs.current_tab=initial_tab
 	await refresh()
 	if visible:$RefreshTimer.start()
 
@@ -118,7 +143,10 @@ func render() -> void:
 	var nickname = profile.get("nickname")
 	get_node(MAIN+"/Identity/Nickname").text=(str(nickname) if nickname != null and not str(nickname).is_empty() else "Без имени")+"  ✎"
 	get_node(MAIN+"/Identity/Nickname").disabled=training
-	get_node(MAIN+"/Details/Stats").text="Очки: %s    ₽ %s\nРейтинг: %.2f / 5    Смен: %s" % [progression.get("points",0),progression.get("money",0),float(progression.get("shop_rate",0.8))*5.0,progression.get("completed_shifts",0)]
+	set_stat("Points","★ ЛИЧНЫЕ ОЧКИ",progression.get("points","0"),Color(0.56,0.39,0.10))
+	set_stat("Cash","₽ НА БАЛАНСЕ",progression.get("money","0"),Color(0.17,0.39,0.27))
+	set_stat("Shifts","ЗАЧЁТНЫЕ СМЕНЫ",progression.get("completed_shifts","0"),Color(0.19,0.33,0.44))
+	set_stat("RatingCard","РЕЙТИНГ МАГАЗИНА","%.2f / 5" % (float(progression.get("shop_rate",0.8))*5),Color(0.56,0.39,0.10))
 	get_node(MAIN+"/Details/Rating").set_rating(float(progression.get("shop_rate",0.8)))
 	for name in ["Yanibox","Nokros","GLaK"]:
 		var card=get_node(MAIN+"/Details/Skins/"+name)
@@ -126,7 +154,7 @@ func render() -> void:
 		var owned: bool = skin.get("owned",name=="Yanibox")
 		card.get_node("Portrait").modulate=Color.WHITE if owned else Color(0.035,0.035,0.035,1)
 		var selected: bool = str(skin.get("id",-1))==str(profile.get("selected_skin_id",-2)) or (profile.get("selected_skin_id")==null and name=="Yanibox")
-		card.get_node("Action").text="ВЫБРАН" if selected else ("Выбрать" if owned else ("Закрыт" if skin.is_empty() or skin.get("requires_identity",false) or skin.get("requires_achievement",false) else "%s ₽" % skin.get("price",0)))
+		card.get_node("Action").text="ВЫБРАН" if selected else ("Выбрать" if owned else ("Закрыт" if skin.is_empty() or skin.get("requires_identity",false) or skin.get("requires_achievement",false) else "%s ₽" % Numbers.short(skin.get("price",0))))
 		card.get_node("Action").disabled=training or selected or skin.is_empty()
 		if selected:get_node(MAIN+"/Identity/Avatar").texture=card.get_node("Portrait").texture
 	var rows=get_node(ACH+"/Scroll/Rows")
@@ -143,20 +171,15 @@ func render() -> void:
 		var done: bool = item.get("completed_at") != null
 		if done or not item.get("accepted",false):continue
 		var status := "Выполнен" if done else ("Выполняется" if item.get("accepted",false) else "Доступен в офисе")
-		add_entry(rows,item.get("name",""),"%s\n%s — награда %s очков" % [item.get("description",""),status,item.get("reward_points",0)],done,"!")
+		add_entry(rows,item.get("name",""),"%s\n%s — награда %s очков" % [item.get("description",""),status,Numbers.short(item.get("reward_points",0))],done,"!")
 	if rows.get_child_count()==0:
 		add_entry(rows,"Нет активных квестов","Новые поручения можно получить у сотрудников офиса.",false,"")
-	var events: Array=progression.get("global_quests",[])
-	var event: Dictionary={}
-	for candidate in events:
-		if candidate.get("code")=="new_year_2027":event=candidate;break
+	var event := PointsText.event_for(progression)
 	get_node(QUESTS+"/Event").visible=not event.is_empty()
 	if not event.is_empty():
-		var progress:=float(event.progress)
-		var target:=maxf(1,float(event.target))
-		get_node(QUESTS+"/Event/Overlay/Text/Title").text="ГЛОБАЛЬНЫЙ КВЕСТ\n"+str(event.name).to_upper()
-		get_node(QUESTS+"/Event/Overlay/Text/Status").text="%s / %s очков — %s\n%s · до %s" % [event.progress,event.target,"Цель достигнута" if progress>=target else "Общая цель всех игроков",event.get("status",""),event.get("ends_at","")]
-		get_node(QUESTS+"/Event/Overlay/Text/Bar").value=clampf(progress/target*100,0,100)
+		get_node(QUESTS+"/Event/Overlay/Text/Title").text=str(event.name).to_upper()
+		get_node(QUESTS+"/Event/Overlay/Text/Status").text=PointsText.event_text(event)
+		get_node(QUESTS+"/Event/Overlay/Text/Bar").value=clampf(float(event.progress)/maxf(1,float(event.target))*100,0,100)
 
 func clear_rows(parent: Node) -> void:
 	for child in parent.get_children():
@@ -262,3 +285,9 @@ func reset_achievements() -> void:
 		await reset_handler.call()
 		mutation_pending=false
 		await refresh()
+
+func set_stat(key: String, caption: String, value: Variant, accent: Color) -> void:
+	var card=get_node(MAIN+"/Details/Stats/"+key)
+	card.get_node("Content/Caption").text=caption
+	card.get_node("Content/Value").text=Numbers.short(value)
+	card.get_node("Content/Value").add_theme_color_override("font_color",accent)

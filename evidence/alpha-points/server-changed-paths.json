@@ -1,0 +1,21 @@
+[
+  "INTEGRITY_RU.md",
+  "src/office-catalog.json",
+  "src/routes/office.js",
+  "src/routes/shop.js",
+  "src/services/achievements.js",
+  "src/services/economy.js",
+  "src/services/shift-points.js",
+  "src/services/shop-engine.js",
+  "migrations/015_alpha_points.sql",
+  "ops/ALPHA_POINTS_MANUAL_RU.md",
+  "ops/alpha-points-apply.sql",
+  "ops/alpha-points-freeze.sql",
+  "ops/alpha-points-preview.sql",
+  "ops/network-recovery-e2e.js",
+  "ops/reconcile-alpha.sql",
+  "ops/reconcile-in-transaction.sql",
+  "ops/reconcile.sql",
+  "test/alpha-points.test.js",
+  "test/shift-points.test.js"
+]

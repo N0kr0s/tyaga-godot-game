@@ -30,6 +30,9 @@ var player_anchors: Dictionary = {}
 
 func _ready() -> void:
 	AudioManager.play_office()
+	$UI/PointsPaper.pressed.connect($Interactions.open_quests)
+	$UI/Profile.closed.connect(func():
+		if $Interactions.online:$Interactions.refresh())
 	$Interactions.event_completed.connect(func(event_id: String):
 		if event_id == "archivist_intro":$Tutorial.start())
 	$Tutorial.dismissed.connect(func():
@@ -54,11 +57,27 @@ func _ready() -> void:
 	$Composition.layout_changed.connect(_layout_changed)
 	get_viewport().size_changed.connect(_layout_changed)
 	_update_navigation(screen_index)
+	_layout_changed()
 
 func _layout_changed() -> void:
+	var safe := ResponsiveLayout.safe_rect(get_viewport())
+	var width := minf(220,maxf(90,(safe.size.x-112)/2.0))
+	$UI/MoneyPaper.position=safe.position+Vector2(20,20)
+	$UI/MoneyPaper.size=Vector2(width,51)
+	$UI/MoneyPaper/Icon.visible=width>=180
+	var money: Label=$UI/MoneyPaper/Money
+	money.position.x=50 if width>=180 else 8
+	money.size.x=width-money.position.x-8
+	$UI/PointsPaper.position=safe.position+Vector2(30+width,20)
+	$UI/PointsPaper.size=Vector2(width,51)
+	for label in [money,$UI/PointsPaper]:
+		var font: Font=label.get_theme_font("font")
+		var font_size := 26
+		while font_size>8 and font.get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x>label.size.x-12:font_size-=1
+		label.add_theme_font_size_override("font_size",font_size)
 	captured = false
 	candidate = null
-	if $UI/Dialogue.visible and not $Interactions.lines.is_empty():
+	if $UI/Dialogue.visible and $Interactions.line_index < $Interactions.lines.size():
 		$Interactions.show_line()
 
 func apply_player_appearance() -> void:

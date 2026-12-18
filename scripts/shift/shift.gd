@@ -1,5 +1,7 @@
 extends Control
 
+const GameNumbers = preload("res://scripts/ui/game_numbers.gd")
+
 @export_group("Смена")
 @export_range(15, 600) var shift_seconds := 180.0
 @export_range(1, 10000) var sale_income := 150
@@ -346,7 +348,7 @@ func _minute_changed(datetime: Dictionary) -> void:
 	$Inspection/DeskLayer/Items/Phone.set_datetime(datetime)
 
 func _update_hud() -> void:
-	$UI/Shell/Money.text = "%d ₽" % (session.gross_income - session.fines)
+	$UI/Shell/Money.text = "%s ₽" % GameNumbers.short(session.gross_income - session.fines)
 
 func _update_phase(progress: float) -> void:
 	var phase := 3 if session.closing() else (2 if progress >= 0.8 else (1 if progress >= 0.45 else 0))
@@ -367,8 +369,9 @@ func _show_results() -> void:
 	receipt.get_node("RatingStars").set_rating(session.shop_rate)
 	receipt.get_node("Lost").text = "Ушли, не дождавшись: %d" % session.lost_customers
 	receipt.get_node("Rating").text = "Рейтинг: %.2f / 5" % (session.shop_rate * 5.0)
-	receipt.get_node("Earnings").text = "%d ₽" % (session.gross_income - session.fines)
-	receipt.get_node("Breakdown").text = "Выручка %d ₽  /  Штрафы %d ₽" % [session.gross_income, session.fines]
+	receipt.get_node("Earnings").text = "%s ₽" % GameNumbers.short(session.gross_income - session.fines)
+	receipt.get_node("Breakdown").text = "Выручка %s ₽  /  Штрафы %s ₽" % [GameNumbers.short(session.gross_income), GameNumbers.short(session.fines)]
+	receipt.get_node("Points").text = "Тренировка — 0 постоянных очков"
 	receipt.get_node("Reviews").text = "\n\n".join(session.reviews.slice(maxi(0, session.reviews.size() - 2)))
 	_update_customer_mood()
 	$UI/Shell/Results/Receipt/Restart.text = "В офис"

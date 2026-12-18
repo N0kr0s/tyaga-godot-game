@@ -1,0 +1,19 @@
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVE LOST COMPLETE JOURNALED 9302056d-05b7-4e73-94f9-e1b1f97e0230
+LIVE NETWORK STAGE PASS play
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVE RECOVERED {"recovered_complete":{"contributions":[{"amount":"35","event_code":"new_year_2027"}],"fines":"0","first_shift":true,"gross":"100","lost":0.0,"net":"100","points":"35","points_breakdown":{"clean":"25","earning":"10","passport":"0"},"points_rules_version":"alpha_points_v2","sales":1.0,"served":1.0,"shift_id":"9302056d-05b7-4e73-94f9-e1b1f97e0230","shop_rate":0.803,"success":true}}
+LIVE LEFT UNFINISHED fbb0e054-df44-424a-87b8-218a15e7375e
+LIVE NETWORK STAGE PASS recover
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVE NEW AFTER CANCEL 41656b04-7b03-4e18-9e3a-d0c860e453c6
+LIVE NETWORK STAGE PASS cancel_again
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIVE NEW SHIFT b76f34e7-035d-4a04-af17-f6d431409a8a
+LIVE NETWORK STAGE PASS new
+LIVE HTTP POSTGRESQL RECOVERY PASS {"postgres":"17.12 (Debian 17.12-1.pgdg13+1)","migration":"015","points_rules_version":"alpha_points_v2","completed_shift":"9302056d-05b7-4e73-94f9-e1b1f97e0230","receipt":{"net":"100","lost":0,"fines":"0","gross":"100","sales":1,"points":"35","served":1,"success":true,"shift_id":"9302056d-05b7-4e73-94f9-e1b1f97e0230","shop_rate":0.803,"first_shift":true,"contributions":[{"amount":"35","event_code":"new_year_2027"}],"points_breakdown":{"clean":"25","earning":"10","passport":"0"},"points_rules_version":"alpha_points_v2"},"operations":3,"points_transactions":3,"contributions":3,"http_requests":204,"process_restarts":3,"ready_state_fixture":false,"result":"PASS"}

@@ -1,0 +1,14 @@
+{
+  "server/src/server.js": "fa77a2680c952bb372ec27571f11ec5d1ca2985a3a527ccce722e3b02afbb410",
+  "server/src/routes/shop.js": "c0e8464ef4eaf6cd1e6625b6d2ce153da336e8a11cd330c918364a7a7afab406",
+  "server/src/services/shop-engine.js": "59438ffb8a6735f5cbdd238ce1622640311aec3303e839080a7de04f44b8ab40",
+  "server/src/services/economy.js": "021e48b8baa496fd4470338e09493e1eb714612a6d1667722aa45543ad85420d",
+  "server/migrations/013_economic_operations.sql": "8c08d341fb70dedeb3afe4ccd4595866ee2946ba1cc40a1dfb86880db09efba5",
+  "server/migrations/014_launch_owned_shifts.sql": "0e58aa246edeeeecd00cc4ba8dae2a40d004cbda129c4392dc6d383f981e7765",
+  "server/migrations/015_alpha_points.sql": "7924f1d657824d2c4341b0820e2f86baaba56237cd4cbd3a6485b4f3185df732",
+  "server/src/services/shift-points.js": "8e718b8b82d62781e60c6f5f88e4e2350aca1f6027d7de40c0964af9958f2f93",
+  "server/ops/network-recovery-e2e.js": "08f6f79767925f288308a125932dec9aa3085bc8fff7f1c746063bd7d427e8ea",
+  "client/scripts/network/game_api.gd": "2ccb26b565df32acdfa3c2a438aef03cad075106d36e53e336ef126d41915570",
+  "client/scripts/network/game_launch.gd": "e28e2c566d42c164442778a8e20c5c5a29b242f4d8606532a629e955221bd90d",
+  "client/tests/shift/live_network_recovery.gd": "e50754b1a9693c945d0fe78bc9eb4412a24e2bf110f30d091a5d42414615eb87"
+}

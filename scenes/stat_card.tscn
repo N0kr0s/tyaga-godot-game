@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3]
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.985,0.975,0.945,1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.70,0.71,0.67,1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 14.0
+content_margin_bottom = 14.0
+[node name="Stat" type="PanelContainer"]
+custom_minimum_size = Vector2(0,108)
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("card")
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+[node name="Caption" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.36,0.41,0.43,1)
+text = "ПОКАЗАТЕЛЬ"
+autowrap_mode = 2
+[node name="Value" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.12,0.20,0.24,1)
+text = "—"

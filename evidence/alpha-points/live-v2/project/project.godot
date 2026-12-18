@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="TYAGA_live_a0b5f10a-1d8a-47b4-bd75-fc431c7f500d"
+run/main_scene="res://main.tscn"
+[autoload]
+GameLaunch="*res://scripts/network/game_launch.gd"
+PlayerData="*res://player.gd"
+[rendering]
+renderer/rendering_method="gl_compatibility"

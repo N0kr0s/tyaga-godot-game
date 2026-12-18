@@ -1,5 +1,6 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://scripts/profile.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/stat_card.tscn" id="stat_card"]
 [ext_resource type="Script" path="res://scripts/network/game_api.gd" id="api"]
 [ext_resource type="Texture2D" path="res://images/yanibox/yanibox_profile.png" id="yanibox"]
 [ext_resource type="Texture2D" path="res://images/nokros/nokros_profile.png" id="nokros"]
@@ -199,10 +200,24 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 14
 
-[node name="Stats" type="Label" parent="Margin/Page/Tabs/Основное/Main/Details"]
+[node name="Stats" type="GridContainer" parent="Margin/Page/Tabs/Основное/Main/Details"]
 layout_mode = 2
-text = "Очки: —    ₽ —    Рейтинг: — / 5"
-autowrap_mode = 2
+columns = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="Points" parent="Margin/Page/Tabs/Основное/Main/Details/Stats" instance=ExtResource("stat_card")]
+layout_mode = 2
+
+[node name="Cash" parent="Margin/Page/Tabs/Основное/Main/Details/Stats" instance=ExtResource("stat_card")]
+layout_mode = 2
+
+[node name="Shifts" parent="Margin/Page/Tabs/Основное/Main/Details/Stats" instance=ExtResource("stat_card")]
+layout_mode = 2
+
+[node name="RatingCard" parent="Margin/Page/Tabs/Основное/Main/Details/Stats" instance=ExtResource("stat_card")]
+layout_mode = 2
 
 [node name="Rating" type="HBoxContainer" parent="Margin/Page/Tabs/Основное/Main/Details"]
 layout_mode = 2
@@ -394,6 +409,7 @@ autowrap_mode = 2
 theme_override_colors/font_color = Color(1,0.96,0.85,1)
 
 [node name="Bar" type="ProgressBar" parent="Margin/Page/Tabs/Квесты/Content/Event/Overlay/Text"]
+show_percentage = false
 layout_mode = 2
 custom_minimum_size = Vector2(0,30)
 

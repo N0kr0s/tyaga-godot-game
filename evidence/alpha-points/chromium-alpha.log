@@ -1,0 +1,17 @@
+CHECK 1280x720 profile
+CHECK 1280x720 quests
+CHECK 1280x720 hr:11
+CHECK 1280x720 receipt
+CHECK 844x390 profile
+CHECK 844x390 quests
+CHECK 844x390 hr:11
+CHECK 844x390 receipt
+CHECK 390x844 profile
+CHECK 390x844 quests
+CHECK 390x844 hr:11
+CHECK 390x844 receipt
+CHECK 1920x1080 profile
+CHECK 1920x1080 quests
+CHECK 1920x1080 hr:11
+CHECK 1920x1080 receipt
+WEB ALPHA UI PASS: actual office/profile/receipt scenes, K/M/B/T client formatting, bigint, HR coffee speaker, four viewport sizes including mobile portrait; zero production requests

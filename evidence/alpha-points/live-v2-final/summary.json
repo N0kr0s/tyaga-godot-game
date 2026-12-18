@@ -1,0 +1,38 @@
+{
+  "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+  "migration": "015",
+  "points_rules_version": "alpha_points_v2",
+  "completed_shift": "9302056d-05b7-4e73-94f9-e1b1f97e0230",
+  "receipt": {
+    "net": "100",
+    "lost": 0,
+    "fines": "0",
+    "gross": "100",
+    "sales": 1,
+    "points": "35",
+    "served": 1,
+    "success": true,
+    "shift_id": "9302056d-05b7-4e73-94f9-e1b1f97e0230",
+    "shop_rate": 0.803,
+    "first_shift": true,
+    "contributions": [
+      {
+        "amount": "35",
+        "event_code": "new_year_2027"
+      }
+    ],
+    "points_breakdown": {
+      "clean": "25",
+      "earning": "10",
+      "passport": "0"
+    },
+    "points_rules_version": "alpha_points_v2"
+  },
+  "operations": 3,
+  "points_transactions": 3,
+  "contributions": 3,
+  "http_requests": 204,
+  "process_restarts": 3,
+  "ready_state_fixture": false,
+  "result": "PASS"
+}

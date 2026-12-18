@@ -1,0 +1,504 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Инициализация проекта (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Сканирование структуры файлов…[39m[0m
+WARNING: Detected another project.godot at res://tests/web/integrity_harness. The folder will be ignored.
+     at: _should_skip_directory (editor/file_system/editor_file_system.cpp:3484)
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Загрузка глобальных имен классов…[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Проверка GDExtensions…[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Создание скриптов автозагрузки…[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Инициализация плагинов…[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Начало сканирование файлов…[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Регистрация глобальных классов… (3 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Загрузка редактора (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Загрузка макета редактора…[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Загрузка док-панели…[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Инициализация проекта (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Сканирование структуры файлов…[39m[0m
+WARNING: Detected another project.godot at res://tests/web/integrity_harness. The folder will be ignored.
+     at: _should_skip_directory (editor/file_system/editor_file_system.cpp:3484)
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Загрузка глобальных имен классов…[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Проверка GDExtensions…[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Создание скриптов автозагрузки…[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Инициализация плагинов…[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Начало сканирование файлов…[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Упаковывание (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/strawberry_192.png-f681ffc7768b4336c737196bb357d93c.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | Сохранение файла: res://android_icons/strawberry_192.png.import[39m[0m
+[   1% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/strawberry_432.png-081ceb68c6becf812b5aa2034a58022a.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | Сохранение файла: res://android_icons/strawberry_432.png.import[39m[0m
+[   1% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/1.png-bd50afb765a5ab377598567cf48e1d4d.ctex[39m[0m
+[   1% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/backgrounds/1.png.import[39m[0m
+[   2% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/2.png-efe16715dd943e60fdf4509e220eccc3.ctex[39m[0m
+[   2% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/backgrounds/2.png.import[39m[0m
+[   2% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/Без названия273_20261214220740.png-18791ed07847ec0078ec99bb54d7a9ac.ctex[39m[0m
+[   2% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/backgrounds/Без названия273_20261214220740.png.import[39m[0m
+[   3% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/Корпоративный лабиринт_ Тяга к порядку.png-b0482816648bf67cd7c759aa432a8d36.ctex[39m[0m
+[   3% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/backgrounds/Корпоративный лабиринт_ Тяга к порядку.png.import[39m[0m
+[   3% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/Корпоративный лабиринт_layer_1.png-cd5aed18ebf38a1bcc3c7f5136e2509e.ctex[39m[0m
+[   3% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/backgrounds/Корпоративный лабиринт_layer_1.png.import[39m[0m
+[   3% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/Архивариус с папкой «Дело»-5.png-663104ab087a3cf189ac80a2138b1c44.ctex[39m[0m
+[   3% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/characters/Архивариус с папкой «Дело»-5.png.import[39m[0m
+[   4% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/Кабан Кабаныч в кресле босса-2.png-433f15dd76606f58f23916c4dac3137e.ctex[39m[0m
+[   4% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/characters/Кабан Кабаныч в кресле босса-2.png.import[39m[0m
+[   4% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/Охранник с телефоном-3.png-b9d7b88c3fe71192f480d0d7f9b4ba2c.ctex[39m[0m
+[   4% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/characters/Охранник с телефоном-3.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/Самоуверенная HR-босс с сигаретой-1.png-5a97143270b2e1bce9d14b74fbf79a26.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/characters/Самоуверенная HR-босс с сигаретой-1.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/Успешный менеджер проверяет часы-6.png-190d49e0720f72317ad2a748ebf96808.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/characters/Успешный менеджер проверяет часы-6.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/Уставший клерк с кружкой кофе-4.png-7392b5b6ca7dde245605d4d6411bf5d0.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/assets/characters/Уставший клерк с кружкой кофе-4.png.import[39m[0m
+[   6% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/new_year_banner.png-acef94cf4b0df1c41e1b6b446af9f20c.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/profile/new_year_banner.png.import[39m[0m
+[   6% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/shaders/camera_blur.gdshader[39m[0m
+[   7% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/shaders/interactable.gdshader[39m[0m
+[   7% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/arrow_left.svg-677f2ac7119987d34fbc0065f6086adf.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/ui/arrow_left.svg.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/arrow_right.svg-c8e68e34b5a491b8978c7b481d561a82.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/ui/arrow_right.svg.import[39m[0m
+[   8% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/briefcase.svg-28019366c4e9de5687adfaede9748820.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/ui/briefcase.svg.import[39m[0m
+[   8% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/menu.svg-35b64b9fefab6ec7844f9dbf4e66a842.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | Сохранение файла: res://assets/office/ui/menu.svg.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-386a8cdc58bb9ac81b5aebcb9f90ea2e-01.res[39m[0m
+[   9% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-c1c9bb8284313cececcb223a840b58dc-02.res[39m[0m
+[   9% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-38be211346ebf5c8b393ec4914125191-03.res[39m[0m
+[  10% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-1512beb27781c59d0a40b60fa0f7d409-04.res[39m[0m
+[  10% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-09a637c9abcef9e20141243cb484a936-05.res[39m[0m
+[  11% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-35c3aede1591c04cd0aafab63a257605-06.res[39m[0m
+[  11% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-65e29d5863001524a630174a085acc73-glack.res[39m[0m
+[  12% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-5f5a7a83913abc2b79f403bdecdb79bf-nokros.res[39m[0m
+[  12% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-fde6e513e99ae3ed43fab79c19f2ec97-yanibox.res[39m[0m
+[  12% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-0c776ea90c571fb854883b1ee859e35b-bank.res[39m[0m
+[  13% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-f23033ff9cdca440646f181a5cac69bc-buses.res[39m[0m
+[  13% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/desk_sides_v1.png-953aaa8fd8aed4cf3faead6dba4ddf25.ctex[39m[0m
+[  13% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/backgrounds/desk_sides_v1.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/shop_revised.png-a7faa944574d869d3e5e0d76dce71355.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/backgrounds/shop_revised.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/glack.png-959fe5506f7f6ced16b1b680e723d4b8.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/players/glack.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/nokros.png-689473fd67cd70f678f3adc043c51d35.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/players/nokros.png.import[39m[0m
+[  15% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/yanibox.png-446be98e403a133e2eae733c0626f5d3.ctex[39m[0m
+[  15% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/players/yanibox.png.import[39m[0m
+[  15% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/01.png-ce5dc94924f87509fbf33af236ac6e39.ctex[39m[0m
+[  15% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/01.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/02.png-655636e98d55e291e5d72e6da98f46ae.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/02.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/03.png-6d339e130fa791d7d22de73035759690.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/03.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/04.png-9b4b8391515b9a51d669fffb0c6a71c9.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/04.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/05.png-b85201285bb95742a44b0d34be8ded2a.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/05.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/06.png-80aa8f1696bf747a89c963c5cb73c018.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/06.png.import[39m[0m
+[  18% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/paper_key.gdshader[39m[0m
+[  18% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/tyaga_desk_gray(1).png-bdadbdb7244cb090c866fdeaa15fd800.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/tyaga_desk_gray(1).png.import[39m[0m
+[  18% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/tyaga_desk_gray.png-c022329a19fa827eb42463ea61718cf4.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/characters/tyaga_desk_gray.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/oblozhka.png-8f70bec345188989a733ff886125e6d8.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/documents/oblozhka.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/pasport.png-8c7ed9b1c984272311bd2bb047dbd5e3.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/documents/pasport.png.import[39m[0m
+[  20% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/smartphone.png-8804057bf23cbe5f10e6853b500405f6.ctex[39m[0m
+[  20% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/documents/smartphone.png.import[39m[0m
+[  20% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/LiberationSans-Bold.ttf-f8debccf008370cd07f285931150d9f9.fontdata[39m[0m
+[  20% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/ui/LiberationSans-Bold.ttf.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/LiberationSans-Regular.ttf-5def172d9e034b1e41c7bc0e0b88ba2b.fontdata[39m[0m
+[  21% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/ui/LiberationSans-Regular.ttf.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/mood_sheet.svg-5fbc0ceb2b0d078eb3754f217a2e4e77.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/ui/mood_sheet.svg.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/rating_stars.svg-36157e8e2376da1b93779b6fb2813011.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/ui/rating_stars.svg.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-b7a993361fd64b305a285c0bbdca3f18-theme.res[39m[0m
+[  22% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-0854cdf91d8bd880f328869f34b4b5d1-case_01.res[39m[0m
+[  23% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-4b3a314f90b5de10a14a2aeb5024d4af-case_02.res[39m[0m
+[  23% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-f6543c29d34f8702cbdabf9ccecc3085-case_03.res[39m[0m
+[  23% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-cc8bb86a523dc8afcbcccabb871e188d-case_04.res[39m[0m
+[  24% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-7eca9b9d5841a1bdc1d0d0fbed286383-case_05.res[39m[0m
+[  24% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-1657845789ca1001e9bf283c1a6bae38-case_06.res[39m[0m
+[  25% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-fbc22b64501639eb7168dc0b4e9a87e1-case_07.res[39m[0m
+[  25% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-b0470e3574f63a98c346fa7ea8689b88-case_08.res[39m[0m
+[  25% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-5027eb9e079b2b9553953b3b1c382b5e-case_09.res[39m[0m
+[  26% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-e184865f5828afb6931d7d7a0c846af9-case_10.res[39m[0m
+[  26% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-3801af07e8e3970bb74713a1c8f91dc1-case_11.res[39m[0m
+[  27% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-52788ca983e7440438f914fa2c9ed0c2-case_12.res[39m[0m
+[  27% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/after-cancel_again.json[39m[0m
+[  27% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/after-new.json[39m[0m
+[  28% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/after-play.json[39m[0m
+[  28% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/after-recover.json[39m[0m
+[  29% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/before.json[39m[0m
+[  29% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/experiments.json[39m[0m
+[  29% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/final.json[39m[0m
+[  30% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/http-trace.json[39m[0m
+[  30% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/source-sha256.json[39m[0m
+[  31% ] [90m[1msavepack[22m | Сохранение файла: res://docs/integrity_reaudit_2026-12-17/summary.json[39m[0m
+[  31% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/after-cancel_again.json[39m[0m
+[  32% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/after-new.json[39m[0m
+[  32% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/after-play.json[39m[0m
+[  32% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/after-recover.json[39m[0m
+[  33% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/before.json[39m[0m
+[  33% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/collected-source-sha256.json[39m[0m
+[  33% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/final.json[39m[0m
+[  33% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/http-trace.json[39m[0m
+[  33% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/source-sha256.json[39m[0m
+[  34% ] [90m[1msavepack[22m | Сохранение файла: res://docs/launch_policy_2026-12-17/summary.json[39m[0m
+[  34% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/DejaVuSans.ttf-178e8f184caa85854adec7368964cca3.fontdata[39m[0m
+[  34% ] [90m[1msavepack[22m | Сохранение файла: res://fonts/DejaVuSans.ttf.import[39m[0m
+[  35% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/glak_profile.png-1843780942e0b08c313639a4b742846c.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | Сохранение файла: res://images/glak/glak_profile.png.import[39m[0m
+[  35% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/nokros_profile.png-76cae5bf1f86691a198cc056dd85f631.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | Сохранение файла: res://images/nokros/nokros_profile.png.import[39m[0m
+[  35% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/yanibox_profile.png-f7fb80786625311decdf22a0d7bf92e6.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | Сохранение файла: res://images/yanibox/yanibox_profile.png.import[39m[0m
+[  36% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/californication.ogg-d53137be2b8687d3d0cc3e1a15b00607.oggvorbisstr[39m[0m
+[  36% ] [90m[1msavepack[22m | Сохранение файла: res://music/californication.ogg.import[39m[0m
+[  36% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/encore.ogg-dbb651c6d46d135941d328b038645c51.oggvorbisstr[39m[0m
+[  36% ] [90m[1msavepack[22m | Сохранение файла: res://music/encore.ogg.import[39m[0m
+[  37% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/getaway.ogg-8ec82541c1bf7f1ecfcdb52080694599.oggvorbisstr[39m[0m
+[  37% ] [90m[1msavepack[22m | Сохранение файла: res://music/getaway.ogg.import[39m[0m
+[  37% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/jewels.ogg-8da42b639a2c78889a60b2cf2796daf4.oggvorbisstr[39m[0m
+[  37% ] [90m[1msavepack[22m | Сохранение файла: res://music/jewels.ogg.import[39m[0m
+[  37% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/otherside.ogg-3401e2b1d2d025f11f0a44bfb8cf8f06.oggvorbisstr[39m[0m
+[  37% ] [90m[1msavepack[22m | Сохранение файла: res://music/otherside.ogg.import[39m[0m
+[  38% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-bd6796f4225b0cb715982af430d7695a-dialogue_view.scn[39m[0m
+[  38% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-f398a85e2975a6a23db280b78e8884c4-event_marker.scn[39m[0m
+[  39% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-ba0ce524fc065d456dde8499301d4095-main.scn[39m[0m
+[  39% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-90c2fea31a91c99174a86239df0b842f-tutorial_overlay.scn[39m[0m
+[  40% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-7f5398dafb86b2da58149215a8cfa105-ui.scn[39m[0m
+[  40% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-ce4b29e1e3971fb5a949738afdc43381-audio.scn[39m[0m
+[  40% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-5abfb17d7e90f1a967379231b8d16fdb-character_actor.scn[39m[0m
+[  41% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-0ea3d973091a323cafa008e941d2e2a9-dialogue_view.scn[39m[0m
+[  41% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-d8a41c29194e3ceaa466b89b81bd1343-environment.scn[39m[0m
+[  42% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-bd48e0eff0fe6aa8330abfce7ec34a1b-inspection.scn[39m[0m
+[  42% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-062ef4cb6cfc5c024f5c80eb02c119ba-passport.scn[39m[0m
+[  42% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-d84fe05e0bac113dab6dba9c74aa42f8-phone.scn[39m[0m
+[  43% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-e3bd2656e359ab8a84ab1ad15f594727-shift.scn[39m[0m
+[  43% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-d0d685095b77b5c03be7d401b83014a6-shift_report.scn[39m[0m
+[  44% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-b1f2c211e5fde1f1901ee78733f775be-shop.scn[39m[0m
+[  44% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-f9a873655189730b04b7720acae5dfd9-audio_manager.scn[39m[0m
+[  44% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-a77e1a3dbbaae3ab5e32df20795947f0-audio_settings.scn[39m[0m
+[  45% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-d3ae932173ffd55a5041ecf96f41100a-auth-2.scn[39m[0m
+[  45% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-b0564a7d3719e78211bb874ed9aac3d2-auth.scn[39m[0m
+[  46% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-28c9202054a7309634d5902770d014fd-auth_land.scn[39m[0m
+[  46% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-7a46820bd138d24b4c424f4f9a2889d6-game_closed.scn[39m[0m
+[  46% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-1b31ea2fcd8a2259048baff08c5dc25c-lower_menu.scn[39m[0m
+[  47% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn[39m[0m
+[  47% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-6d7687942d9a3fc039853f10d10deb7f-profile.scn[39m[0m
+[  48% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-1c1972d256778479e89aeb8b0a25c41d-profile_entry.scn[39m[0m
+[  48% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-f49e3cbe121b9dff5d263d328f70a5de-stat_card.scn[39m[0m
+[  48% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/network/game_api.gdc[39m[0m
+[  49% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/network/game_launch.gdc[39m[0m
+[  49% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/catalog.gdc[39m[0m
+[  50% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/composition.gdc[39m[0m
+[  50% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/dialogue.gdc[39m[0m
+[  51% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/interactions.gdc[39m[0m
+[  51% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/menu_input.gdc[39m[0m
+[  51% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/npc.gdc[39m[0m
+[  52% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/office.gdc[39m[0m
+[  52% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/tutorial_overlay.gdc[39m[0m
+[  53% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/tutorial_progress.gdc[39m[0m
+[  53% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/audio.gdc[39m[0m
+[  53% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/audio_bank.gdc[39m[0m
+[  54% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/calendar.gdc[39m[0m
+[  54% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/character_actor.gdc[39m[0m
+[  55% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/character_appearance.gdc[39m[0m
+[  55% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/clock.gdc[39m[0m
+[  55% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/customer_case.gdc[39m[0m
+[  56% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/customer_catalog.gdc[39m[0m
+[  56% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/customer_dialogue.gdc[39m[0m
+[  57% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/desk_item.gdc[39m[0m
+[  57% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/dialogue_view.gdc[39m[0m
+[  57% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/environment_view.gdc[39m[0m
+[  58% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/feedback.gdc[39m[0m
+[  58% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/game_api.gdc[39m[0m
+[  59% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/gesture_controller.gdc[39m[0m
+[  59% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/impatience.gdc[39m[0m
+[  60% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/inspection.gdc[39m[0m
+[  60% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/mood.gdc[39m[0m
+[  60% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/online_shift.gdc[39m[0m
+[  61% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/passport.gdc[39m[0m
+[  61% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/pause_input.gdc[39m[0m
+[  62% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/phone.gdc[39m[0m
+[  62% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/progress.gdc[39m[0m
+[  62% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/receipt_layout.gdc[39m[0m
+[  63% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/session.gdc[39m[0m
+[  63% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/shift.gdc[39m[0m
+[  64% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/shop.gdc[39m[0m
+[  64% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/star_rating.gdc[39m[0m
+[  64% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/tutorial_sequence.gdc[39m[0m
+[  65% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/audio_settings.gdc[39m[0m
+[  65% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/fullscreen_button.gdc[39m[0m
+[  66% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/game_numbers.gdc[39m[0m
+[  66% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/points_text.gdc[39m[0m
+[  66% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/responsive_layout.gdc[39m[0m
+[  66% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/safe_area.gdc[39m[0m
+[  66% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/shop_artwork.gdc[39m[0m
+[  67% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/text_dialogue.gdc[39m[0m
+[  67% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/audio_manager.gdc[39m[0m
+[  67% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/auth.gdc[39m[0m
+[  68% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/auth_auto.gdc[39m[0m
+[  68% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/auth_client.gdc[39m[0m
+[  69% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/game_closed.gdc[39m[0m
+[  69% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/game_exit.gdc[39m[0m
+[  70% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/logout_button.gdc[39m[0m
+[  70% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/main.gdc[39m[0m
+[  70% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/PlayerData.gdc[39m[0m
+[  71% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/player_auth.gdc[39m[0m
+[  71% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/profile.gdc[39m[0m
+[  72% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/texture_rect2.gdc[39m[0m
+[  72% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/texture_rect.gdc[39m[0m
+[  72% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/bamboo-swing.wav-5560f5ef584eb8e01b57a3f876d2e8b0.sample[39m[0m
+[  72% ] [90m[1msavepack[22m | Сохранение файла: res://sounds/bamboo-swing.wav.import[39m[0m
+[  73% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/cash-register-purchase.mp3-f6bed9bdb5bd4f4fa027dc2e8d0f00d8.mp3str[39m[0m
+[  73% ] [90m[1msavepack[22m | Сохранение файла: res://sounds/cash-register-purchase.mp3.import[39m[0m
+[  73% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/fast_steps.ogg-27044e3b3ac83e00736f2a9517875312.oggvorbisstr[39m[0m
+[  73% ] [90m[1msavepack[22m | Сохранение файла: res://sounds/fast_steps.ogg.import[39m[0m
+[  74% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/pasport_open.ogg-d370bf8deed19b98b9edc9c3b5b0f837.oggvorbisstr[39m[0m
+[  74% ] [90m[1msavepack[22m | Сохранение файла: res://sounds/pasport_open.ogg.import[39m[0m
+[  74% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/perfect_beep.ogg-e111900f605b89201c604689d03be8ef.oggvorbisstr[39m[0m
+[  74% ] [90m[1msavepack[22m | Сохранение файла: res://sounds/perfect_beep.ogg.import[39m[0m
+[  74% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-ed70f16d6ac453f44e9d786397fa276c-main.scn[39m[0m
+[  75% ] [90m[1msavepack[22m | Сохранение файла: res://tests/alpha/test_points_ui.gdc[39m[0m
+[  75% ] [90m[1msavepack[22m | Сохранение файла: res://tests/alpha/web_harness.gdc[39m[0m
+[  76% ] [90m[1msavepack[22m | Сохранение файла: res://tests/audio/test_audio.gdc[39m[0m
+[  76% ] [90m[1msavepack[22m | Сохранение файла: res://tests/auth/auth_harness.gdc[39m[0m
+[  76% ] [90m[1msavepack[22m | Сохранение файла: res://tests/auth/fake_player_auth.gdc[39m[0m
+[  77% ] [90m[1msavepack[22m | Сохранение файла: res://tests/auth/test_auth_flow.gdc[39m[0m
+[  77% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/office_fixture.gdc[39m[0m
+[  78% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_catalog.gdc[39m[0m
+[  78% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_click_motion.gdc[39m[0m
+[  79% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_cycle.gdc[39m[0m
+[  79% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_interactions.gdc[39m[0m
+[  79% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_layout.gdc[39m[0m
+[  80% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_menu.gdc[39m[0m
+[  80% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_online.gdc[39m[0m
+[  81% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_player_visual.gdc[39m[0m
+[  81% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_pointer.gdc[39m[0m
+[  81% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_profile.gdc[39m[0m
+[  82% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_swipes.gdc[39m[0m
+[  82% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_tutorial.gdc[39m[0m
+[  83% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/fake_game_api.gdc[39m[0m
+[  83% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/fake_launch_api.gdc[39m[0m
+[  83% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/fake_recovery_api.gdc[39m[0m
+[  84% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/fake_startup_api.gdc[39m[0m
+[  84% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/live_network_recovery.gdc[39m[0m
+[  85% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/shift_fixture.gdc[39m[0m
+[  85% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_customer_catalog.gdc[39m[0m
+[  85% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_launch_policy.gdc[39m[0m
+[  86% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_network_recovery.gdc[39m[0m
+[  86% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_online_api.gdc[39m[0m
+[  87% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_online_recovery.gdc[39m[0m
+[  87% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_online_soak.gdc[39m[0m
+[  87% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_passport_return.gdc[39m[0m
+[  88% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_patience.gdc[39m[0m
+[  88% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_reputation.gdc[39m[0m
+[  89% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_responsive.gdc[39m[0m
+[  89% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_shift.gdc[39m[0m
+[  90% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_startup.gdc[39m[0m
+[  90% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_swipe_feedback.gdc[39m[0m
+[  90% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_tutorial_sequence.gdc[39m[0m
+[  91% ] [90m[1msavepack[22m | Сохранение файла: res://tools/export_office_catalog.gdc[39m[0m
+[  91% ] [90m[1msavepack[22m | Сохранение файла: res://tools/export_shop_catalog.gdc[39m[0m
+[  92% ] [90m[1msavepack[22m | Сохранение файла: res://videos/tutorial1.ogv[39m[0m
+[  92% ] [90m[1msavepack[22m | Сохранение файла: res://videos/tutorial2.ogv[39m[0m
+[  92% ] [90m[1msavepack[22m | Сохранение файла: res://videos/tutorial3.ogv[39m[0m
+[  93% ] [90m[1msavepack[22m | Сохранение файла: res://videos/tutorial4.ogv[39m[0m
+[  93% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/auth-landscape-v1.png-94bad926a39ceab1c2c5effca03355b3.ctex[39m[0m
+[  93% ] [90m[1msavepack[22m | Сохранение файла: res://web/assets/auth-landscape-v1.png.import[39m[0m
+[  94% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/loader-landscape-v1.png-d09ef12b05fde6a9f11c8c96b943c607.ctex[39m[0m
+[  94% ] [90m[1msavepack[22m | Сохранение файла: res://web/assets/loader-landscape-v1.png.import[39m[0m
+[  94% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/landscape2.png-15bcd7e6e3792fa0faed841d3b3af9b0.ctex[39m[0m
+[  94% ] [90m[1msavepack[22m | Сохранение файла: res://web/landscape2.png.import[39m[0m
+[  94% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/exported/133200997/export-87291f3b20eeee62ad840941228efb11-new_sprite_frames.res[39m[0m
+[  95% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/strawberry.png-7486312e2da3b0d2eb483f9e68d61a24.ctex[39m[0m
+[  95% ] [90m[1msavepack[22m | Сохранение файла: res://strawberry.png.import[39m[0m
+[  95% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/strawberry_sheet-2.png-2571aa4bf9384566b66f3b88b1db1061.ctex[39m[0m
+[  95% ] [90m[1msavepack[22m | Сохранение файла: res://strawberry_sheet-2.png.import[39m[0m
+[  96% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/st_144.png-545c5173b8c8396f1b6c2ed7df4bd250.ctex[39m[0m
+[  96% ] [90m[1msavepack[22m | Сохранение файла: res://st_144.png.import[39m[0m
+[  96% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/st_180.png-e10c9699a8d676e52444711fab3c2411.ctex[39m[0m
+[  96% ] [90m[1msavepack[22m | Сохранение файла: res://st_180.png.import[39m[0m
+[  96% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/st_512.png-18135c5f188d865fac6c39d2b983c614.ctex[39m[0m
+[  96% ] [90m[1msavepack[22m | Сохранение файла: res://st_512.png.import[39m[0m
+[  97% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/imported/tiles-3.png-7d7712025eca8f8220dc1d7d56b59698.ctex[39m[0m
+[  97% ] [90m[1msavepack[22m | Сохранение файла: res://tiles-3.png.import[39m[0m
+[  97% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/customers.cfg[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/office/characters.cfg[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/office/events.cfg[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/appearances/01.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/appearances/02.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/appearances/03.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/appearances/04.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/appearances/05.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/appearances/06.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/appearances/glack.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/appearances/nokros.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/appearances/yanibox.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/audio/bank.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/audio/buses.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://assets/shift/ui/theme.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_01.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_02.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_03.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_04.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_05.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_06.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_07.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_08.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_09.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_10.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_11.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://data/shift/case_12.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/office/dialogue_view.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/office/event_marker.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/office/main.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/office/tutorial_overlay.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/office/ui.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/audio.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/character_actor.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/dialogue_view.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/environment.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/inspection.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/passport.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/phone.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/shift.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/shift_report.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/shift/shop.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/audio_manager.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/audio_settings.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/auth-2.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/auth.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/auth_land.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/game_closed.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/lower_menu.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/main.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/profile.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/profile_entry.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scenes/stat_card.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/network/game_api.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/network/game_launch.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/catalog.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/composition.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/dialogue.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/interactions.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/menu_input.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/npc.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/office.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/tutorial_overlay.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/office/tutorial_progress.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/audio.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/audio_bank.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/calendar.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/character_actor.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/character_appearance.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/clock.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/customer_case.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/customer_catalog.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/customer_dialogue.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/desk_item.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/dialogue_view.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/environment_view.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/feedback.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/game_api.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/gesture_controller.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/impatience.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/inspection.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/mood.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/online_shift.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/passport.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/pause_input.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/phone.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/progress.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/receipt_layout.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/session.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/shift.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/shop.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/star_rating.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/shift/tutorial_sequence.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/audio_settings.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/fullscreen_button.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/game_numbers.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/points_text.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/responsive_layout.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/safe_area.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/shop_artwork.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/ui/text_dialogue.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/audio_manager.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/auth.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/auth_auto.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/auth_client.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/game_closed.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/game_exit.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/logout_button.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/main.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/PlayerData.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/player_auth.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/profile.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/texture_rect2.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://scripts/texture_rect.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/alpha/main.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/alpha/test_points_ui.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/alpha/web_harness.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/audio/test_audio.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/auth/auth_harness.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/auth/fake_player_auth.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/auth/test_auth_flow.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/office_fixture.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_catalog.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_click_motion.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_cycle.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_interactions.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_layout.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_menu.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_online.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_player_visual.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_pointer.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_profile.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_swipes.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/office/test_tutorial.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/fake_game_api.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/fake_launch_api.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/fake_recovery_api.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/fake_startup_api.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/live_network_recovery.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/shift_fixture.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_customer_catalog.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_launch_policy.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_network_recovery.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_online_api.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_online_recovery.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_online_soak.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_passport_return.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_patience.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_reputation.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_responsive.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_shift.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_startup.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_swipe_feedback.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tests/shift/test_tutorial_sequence.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tools/export_office_catalog.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://tools/export_shop_catalog.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://new_sprite_frames.tres.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/global_script_class_cache.cfg[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://web/assets/loader-landscape-v1.png[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://.godot/uid_cache.bin[39m[0m
+[  98% ] [90m[1msavepack[22m | Сохранение файла: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m

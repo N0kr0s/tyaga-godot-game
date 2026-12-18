@@ -1,0 +1,36 @@
+{
+  "label": "before",
+  "at": "2026-12-18T13:05:37.275Z",
+  "players": [
+    {
+      "id": "1",
+      "points": "0",
+      "created_at": "2026-12-18T13:05:37.115Z"
+    }
+  ],
+  "shop_progress": [
+    {
+      "player_id": "1",
+      "money": "2000",
+      "shop_rate": "0.800000",
+      "completed_shifts": "0",
+      "revision": "0",
+      "money_earned": "0"
+    }
+  ],
+  "shop_shifts": [],
+  "economic_opening_balances": [],
+  "economic_operations": [],
+  "points_transactions": [],
+  "global_contributions": [],
+  "global_quests": [
+    {
+      "code": "new_year_2027",
+      "name": "Новый год!",
+      "target": "1000000",
+      "progress": "0",
+      "starts_at": "2026-12-18T13:05:37.078Z",
+      "ends_at": "2026-12-31T21:00:00.000Z"
+    }
+  ]
+}

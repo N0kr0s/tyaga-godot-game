@@ -44,7 +44,7 @@ func _ready() -> void:
 		print("LIVE LOST COMPLETE JOURNALED ",api.run_id)
 	elif stage=="recover":
 		var restored: Dictionary=await api.begin()
-		if not check(restored.has("recovered_complete") and restored.recovered_complete.net>0,"saved completion not recovered by launch handshake"):return
+		if not check(restored.has("recovered_complete") and int(restored.recovered_complete.net)>0,"saved completion not recovered by launch handshake"):return
 		print("LIVE RECOVERED ",JSON.stringify(restored))
 		var fresh: Dictionary=await api.begin()
 		if not check(fresh.has("id"),"new shift after committed result failed"):return

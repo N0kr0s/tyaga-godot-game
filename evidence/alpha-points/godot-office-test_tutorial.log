@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+OFFICE TUTORIAL: PASS
+WARNING: Не удалось воспроизвести обучение: res://videos/missing-test.ogv
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _playback_failed (res://scripts/office/tutorial_overlay.gd:111)
+         [1] start (res://scripts/office/tutorial_overlay.gd:37)
+         [2] run (res://tests/office/test_tutorial.gd:121)

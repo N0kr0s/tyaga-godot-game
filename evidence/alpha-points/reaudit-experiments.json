@@ -1,0 +1,1142 @@
+{
+  "experiments": [
+    {
+      "name": "migration",
+      "postgres": "17.12 (Debian 17.12-1.pgdg13+1)",
+      "before": {
+        "players": [
+          {
+            "id": "1",
+            "points": "123",
+            "created_at": "2026-12-18T13:27:04.521Z"
+          },
+          {
+            "id": "2",
+            "points": "0",
+            "created_at": "2026-12-18T13:27:04.523Z"
+          }
+        ],
+        "shop_progress": [
+          {
+            "player_id": "1",
+            "money": "1000",
+            "shop_rate": "0.800000",
+            "completed_shifts": "0",
+            "revision": "0",
+            "money_earned": "0"
+          },
+          {
+            "player_id": "2",
+            "money": "0",
+            "shop_rate": "0.800000",
+            "completed_shifts": "0",
+            "revision": "0",
+            "money_earned": "0"
+          }
+        ],
+        "player_quests": [],
+        "player_achievements": [],
+        "office_state": [],
+        "office_requests": [],
+        "points_transactions": [
+          {
+            "id": "1",
+            "player_id": "1",
+            "amount": "123",
+            "type": "other",
+            "created_at": "2026-12-18T13:27:04.594Z"
+          }
+        ],
+        "global_contributions": [
+          {
+            "event_code": "new_year_2027",
+            "source": "legacy",
+            "player_id": "1",
+            "amount": "12",
+            "created_at": "2026-12-18T13:27:04.642Z"
+          }
+        ],
+        "global_quests": [
+          {
+            "code": "new_year_2027",
+            "name": "Новый год!",
+            "target": "1000000",
+            "progress": "12",
+            "starts_at": "2026-12-18T12:27:04.624Z",
+            "ends_at": "2026-12-18T14:27:04.624Z"
+          }
+        ],
+        "player_skins": [
+          {
+            "player_id": "1",
+            "skin_id": "2",
+            "source": "purchase",
+            "obtained_at": "2026-12-18T13:27:04.529Z"
+          }
+        ],
+        "player_profiles": [
+          {
+            "player_id": "1",
+            "nickname": null,
+            "avatar_url": null,
+            "selected_skin_id": "2"
+          },
+          {
+            "player_id": "2",
+            "nickname": null,
+            "avatar_url": null,
+            "selected_skin_id": "2"
+          }
+        ]
+      },
+      "preflight": [
+        {
+          "observed_at": "2026-12-18T13:27:04.671Z",
+          "database": "tyaga_reaudit_migration_1797600423341",
+          "postgres": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+        },
+        {
+          "selected_skins_to_reset": "1"
+        },
+        {
+          "player_id": "2",
+          "selected_skin_id": "2"
+        },
+        {
+          "id": "1",
+          "points": "123",
+          "money": "1000"
+        },
+        {
+          "id": "2",
+          "points": "0",
+          "money": "0"
+        }
+      ],
+      "after": {
+        "players": [
+          {
+            "id": "1",
+            "points": "123",
+            "created_at": "2026-12-18T13:27:04.521Z"
+          },
+          {
+            "id": "2",
+            "points": "0",
+            "created_at": "2026-12-18T13:27:04.523Z"
+          }
+        ],
+        "shop_progress": [
+          {
+            "player_id": "1",
+            "money": "1000",
+            "shop_rate": "0.800000",
+            "completed_shifts": "0",
+            "revision": "0",
+            "money_earned": "0"
+          },
+          {
+            "player_id": "2",
+            "money": "0",
+            "shop_rate": "0.800000",
+            "completed_shifts": "0",
+            "revision": "0",
+            "money_earned": "0"
+          }
+        ],
+        "player_quests": [],
+        "player_achievements": [],
+        "office_state": [],
+        "office_requests": [],
+        "points_transactions": [
+          {
+            "id": "1",
+            "player_id": "1",
+            "amount": "123",
+            "type": "other",
+            "created_at": "2026-12-18T13:27:04.594Z",
+            "operation_id": null
+          }
+        ],
+        "global_contributions": [
+          {
+            "event_code": "new_year_2027",
+            "source": "legacy",
+            "player_id": "1",
+            "amount": "12",
+            "created_at": "2026-12-18T13:27:04.642Z",
+            "operation_id": null
+          }
+        ],
+        "global_quests": [
+          {
+            "code": "new_year_2027",
+            "name": "Новый год!",
+            "target": "1000000",
+            "progress": "12",
+            "starts_at": "2026-12-18T12:27:04.624Z",
+            "ends_at": "2026-12-18T14:27:04.624Z"
+          }
+        ],
+        "player_skins": [
+          {
+            "player_id": "1",
+            "skin_id": "2",
+            "source": "purchase",
+            "obtained_at": "2026-12-18T13:27:04.529Z"
+          }
+        ],
+        "player_profiles": [
+          {
+            "player_id": "1",
+            "nickname": null,
+            "avatar_url": null,
+            "selected_skin_id": "2",
+            "selection_version": "0"
+          },
+          {
+            "player_id": "2",
+            "nickname": null,
+            "avatar_url": null,
+            "selected_skin_id": null,
+            "selection_version": "0"
+          }
+        ]
+      },
+      "initial_diagnostics": [
+        {
+          "issue": "legacy_points_without_operation",
+          "id": "1",
+          "player_id": "1",
+          "amount": "123",
+          "created_at": "2026-12-18T13:27:04.594Z"
+        },
+        {
+          "issue": "legacy_contribution_without_operation",
+          "event_code": "new_year_2027",
+          "source": "legacy",
+          "player_id": "1",
+          "amount": "12",
+          "created_at": "2026-12-18T13:27:04.642Z"
+        }
+      ],
+      "corruptions": [
+        {
+          "label": "unexplained new balance",
+          "expected": "error_balance_mismatch",
+          "detected": [
+            {
+              "issue": "error_balance_mismatch",
+              "player_id": "2",
+              "actual_money": "0",
+              "actual_points": "1",
+              "expected_money": "0",
+              "expected_points": "0"
+            },
+            {
+              "issue": "legacy_points_without_operation",
+              "id": "1",
+              "player_id": "1",
+              "amount": "123",
+              "created_at": "2026-12-18T13:27:04.594Z"
+            },
+            {
+              "issue": "legacy_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "legacy",
+              "player_id": "1",
+              "amount": "12",
+              "created_at": "2026-12-18T13:27:04.642Z"
+            }
+          ]
+        },
+        {
+          "label": "missing opening for nonzero balance",
+          "expected": "error_missing_opening_balance",
+          "detected": [
+            {
+              "issue": "error_missing_opening_balance",
+              "player_id": "4",
+              "actual_money": "0",
+              "actual_points": "1",
+              "expected_money": null,
+              "expected_points": null
+            },
+            {
+              "issue": "legacy_points_without_operation",
+              "id": "1",
+              "player_id": "1",
+              "amount": "123",
+              "created_at": "2026-12-18T13:27:04.594Z"
+            },
+            {
+              "issue": "legacy_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "legacy",
+              "player_id": "1",
+              "amount": "12",
+              "created_at": "2026-12-18T13:27:04.642Z"
+            }
+          ]
+        },
+        {
+          "label": "posting owner",
+          "expected": "error_points_owner_mismatch",
+          "detected": [
+            {
+              "issue": "error_points_owner_mismatch",
+              "operation_id": "e3dada69-c323-4639-9661-46dcf319727e",
+              "operation_player": "3",
+              "posting_player": "2",
+              "points_delta": "100",
+              "amount": "100"
+            },
+            {
+              "issue": "legacy_points_without_operation",
+              "id": "1",
+              "player_id": "1",
+              "amount": "123",
+              "created_at": "2026-12-18T13:27:04.594Z"
+            },
+            {
+              "issue": "legacy_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "legacy",
+              "player_id": "1",
+              "amount": "12",
+              "created_at": "2026-12-18T13:27:04.642Z"
+            }
+          ]
+        },
+        {
+          "label": "posting amount",
+          "expected": "error_points_amount_mismatch",
+          "detected": [
+            {
+              "issue": "error_points_amount_mismatch",
+              "operation_id": "e3dada69-c323-4639-9661-46dcf319727e",
+              "operation_player": "3",
+              "posting_player": "3",
+              "points_delta": "100",
+              "amount": "101"
+            },
+            {
+              "issue": "legacy_points_without_operation",
+              "id": "1",
+              "player_id": "1",
+              "amount": "123",
+              "created_at": "2026-12-18T13:27:04.594Z"
+            },
+            {
+              "issue": "legacy_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "legacy",
+              "player_id": "1",
+              "amount": "12",
+              "created_at": "2026-12-18T13:27:04.642Z"
+            }
+          ]
+        },
+        {
+          "label": "contribution owner",
+          "expected": "error_contribution_owner_mismatch",
+          "detected": [
+            {
+              "issue": "error_contribution_owner_mismatch",
+              "event_code": "new_year_2027",
+              "source": "e3dada69-c323-4639-9661-46dcf319727e",
+              "operation_id": "e3dada69-c323-4639-9661-46dcf319727e",
+              "contribution_player": "2",
+              "operation_player": "3",
+              "amount": "100",
+              "points_delta": "100"
+            },
+            {
+              "issue": "legacy_points_without_operation",
+              "id": "1",
+              "player_id": "1",
+              "amount": "123",
+              "created_at": "2026-12-18T13:27:04.594Z"
+            },
+            {
+              "issue": "legacy_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "legacy",
+              "player_id": "1",
+              "amount": "12",
+              "created_at": "2026-12-18T13:27:04.642Z"
+            }
+          ]
+        },
+        {
+          "label": "contribution amount",
+          "expected": "error_contribution_amount_mismatch",
+          "detected": [
+            {
+              "issue": "error_global_total_mismatch",
+              "code": "new_year_2027",
+              "progress": "112",
+              "recorded_contributions": "113"
+            },
+            {
+              "issue": "error_contribution_amount_mismatch",
+              "event_code": "new_year_2027",
+              "source": "e3dada69-c323-4639-9661-46dcf319727e",
+              "operation_id": "e3dada69-c323-4639-9661-46dcf319727e",
+              "contribution_player": "3",
+              "operation_player": "3",
+              "amount": "101",
+              "points_delta": "100"
+            },
+            {
+              "issue": "legacy_points_without_operation",
+              "id": "1",
+              "player_id": "1",
+              "amount": "123",
+              "created_at": "2026-12-18T13:27:04.594Z"
+            },
+            {
+              "issue": "legacy_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "legacy",
+              "player_id": "1",
+              "amount": "12",
+              "created_at": "2026-12-18T13:27:04.642Z"
+            }
+          ]
+        },
+        {
+          "label": "new missing posting basis",
+          "expected": "error_new_points_without_operation",
+          "detected": [
+            {
+              "issue": "legacy_points_without_operation",
+              "id": "1",
+              "player_id": "1",
+              "amount": "123",
+              "created_at": "2026-12-18T13:27:04.594Z"
+            },
+            {
+              "issue": "error_new_points_without_operation",
+              "id": "3",
+              "player_id": "3",
+              "amount": "1",
+              "created_at": "2026-12-18T13:27:05.435Z"
+            },
+            {
+              "issue": "legacy_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "legacy",
+              "player_id": "1",
+              "amount": "12",
+              "created_at": "2026-12-18T13:27:04.642Z"
+            }
+          ]
+        },
+        {
+          "label": "new missing contribution basis",
+          "expected": "error_new_contribution_without_operation",
+          "detected": [
+            {
+              "issue": "error_global_total_mismatch",
+              "code": "new_year_2027",
+              "progress": "112",
+              "recorded_contributions": "113"
+            },
+            {
+              "issue": "legacy_points_without_operation",
+              "id": "1",
+              "player_id": "1",
+              "amount": "123",
+              "created_at": "2026-12-18T13:27:04.594Z"
+            },
+            {
+              "issue": "legacy_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "legacy",
+              "player_id": "1",
+              "amount": "12",
+              "created_at": "2026-12-18T13:27:04.642Z"
+            },
+            {
+              "issue": "error_new_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "missing-new",
+              "player_id": "3",
+              "amount": "1",
+              "created_at": "2026-12-18T13:27:05.500Z"
+            }
+          ]
+        },
+        {
+          "label": "missing gameplay shift basis",
+          "detected": [
+            {
+              "issue": "legacy_points_without_operation",
+              "id": "1",
+              "player_id": "1",
+              "amount": "123",
+              "created_at": "2026-12-18T13:27:04.594Z"
+            },
+            {
+              "issue": "legacy_contribution_without_operation",
+              "event_code": "new_year_2027",
+              "source": "legacy",
+              "player_id": "1",
+              "amount": "12",
+              "created_at": "2026-12-18T13:27:04.642Z"
+            },
+            {
+              "issue": "error_operation_basis_missing",
+              "operation_id": "80e4876f-1610-4ef0-896c-b1ba37d12da3",
+              "player_id": "3",
+              "type": "shift",
+              "basis": "8a4f5faa-b16e-48d8-aae8-9c44b835ce7c"
+            }
+          ]
+        }
+      ],
+      "final_diagnostics": [
+        {
+          "issue": "legacy_points_without_operation",
+          "id": "1",
+          "player_id": "1",
+          "amount": "123",
+          "created_at": "2026-12-18T13:27:04.594Z"
+        },
+        {
+          "issue": "legacy_contribution_without_operation",
+          "event_code": "new_year_2027",
+          "source": "legacy",
+          "player_id": "1",
+          "amount": "12",
+          "created_at": "2026-12-18T13:27:04.642Z"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "name": "baseline-vs-current",
+      "comparison": [
+        {
+          "version": "baseline",
+          "request": {
+            "request_id": "11111111-1111-4111-a111-111111111111",
+            "npc_id": "coffee_clerk"
+          },
+          "coffee_http": 200,
+          "coffee_response": {
+            "version": "c19b6470c1c8f604bd397622af9b7491e235f9f4f9aeb54178b69c20d1e8676a",
+            "state": {
+              "player_id": "1",
+              "money": "0",
+              "shop_rate": "0.800000",
+              "completed_shifts": "0",
+              "revision": "1",
+              "money_earned": "0",
+              "accepted": [
+                "coconut_raf"
+              ],
+              "events": [
+                "coffee_buy"
+              ],
+              "completed": [],
+              "achievements": [
+                "coffee_for_clerk",
+                "happy_customers"
+              ],
+              "achievement_names": {
+                "coffee_for_clerk": "Раф на кокосовом",
+                "happy_customers": "Клиенты довольны"
+              }
+            },
+            "interactions": [
+              {
+                "npc_id": "archivist",
+                "event_id": "archivist_intro",
+                "marker": "!"
+              },
+              {
+                "npc_id": "boss",
+                "event_id": "boss_intro",
+                "marker": "!"
+              },
+              {
+                "npc_id": "coffee_clerk",
+                "event_id": "",
+                "marker": ""
+              },
+              {
+                "npc_id": "guard",
+                "event_id": "guard_intro",
+                "marker": "!"
+              },
+              {
+                "npc_id": "hr",
+                "event_id": "hr_intro",
+                "marker": "!"
+              },
+              {
+                "npc_id": "manager",
+                "event_id": "manager_intro",
+                "marker": "!"
+              }
+            ],
+            "dialogue": [
+              {
+                "speaker": "coffee_clerk",
+                "text": "О, ты реально принёс? Спасибо, мужик!"
+              },
+              {
+                "speaker": "player",
+                "text": "На здоровье. Мне теперь самому бы на кофе заработать."
+              }
+            ],
+            "dialogue_id": ""
+          },
+          "before": {
+            "players": [
+              {
+                "id": "1",
+                "points": "0",
+                "created_at": "2026-12-18T13:27:08.069Z"
+              }
+            ],
+            "shop_progress": [
+              {
+                "player_id": "1",
+                "money": "350",
+                "shop_rate": "0.800000",
+                "completed_shifts": "0",
+                "revision": "0",
+                "money_earned": "0"
+              }
+            ],
+            "player_quests": [],
+            "player_achievements": [],
+            "office_state": [
+              {
+                "player_id": "1",
+                "accepted": [
+                  "coconut_raf"
+                ],
+                "events": []
+              }
+            ],
+            "office_requests": [],
+            "points_transactions": [],
+            "global_contributions": [],
+            "global_quests": [
+              {
+                "code": "new_year_2027",
+                "name": "Новый год!",
+                "target": "1000000",
+                "progress": "0",
+                "starts_at": "2026-12-18T12:27:08.076Z",
+                "ends_at": "2026-12-18T14:27:08.076Z"
+              }
+            ],
+            "player_skins": [],
+            "player_profiles": []
+          },
+          "after_coffee": {
+            "players": [
+              {
+                "id": "1",
+                "points": "0",
+                "created_at": "2026-12-18T13:27:08.069Z"
+              }
+            ],
+            "shop_progress": [
+              {
+                "player_id": "1",
+                "money": "0",
+                "shop_rate": "0.800000",
+                "completed_shifts": "0",
+                "revision": "1",
+                "money_earned": "0"
+              }
+            ],
+            "player_quests": [],
+            "player_achievements": [
+              {
+                "player_id": "1",
+                "achievement_id": "2",
+                "obtained_at": "2026-12-18T13:27:08.239Z"
+              },
+              {
+                "player_id": "1",
+                "achievement_id": "4",
+                "obtained_at": "2026-12-18T13:27:08.239Z"
+              }
+            ],
+            "office_state": [
+              {
+                "player_id": "1",
+                "accepted": [
+                  "coconut_raf"
+                ],
+                "events": [
+                  "coffee_buy"
+                ]
+              }
+            ],
+            "office_requests": [
+              {
+                "player_id": "1",
+                "request_id": "11111111-1111-4111-a111-111111111111",
+                "payload": {
+                  "npc_id": "coffee_clerk",
+                  "operation": "interact",
+                  "request_id": "11111111-1111-4111-a111-111111111111"
+                },
+                "response": {
+                  "state": {
+                    "money": "0",
+                    "events": [
+                      "coffee_buy"
+                    ],
+                    "accepted": [
+                      "coconut_raf"
+                    ],
+                    "revision": "1",
+                    "completed": [],
+                    "player_id": "1",
+                    "shop_rate": "0.800000",
+                    "achievements": [
+                      "coffee_for_clerk",
+                      "happy_customers"
+                    ],
+                    "money_earned": "0",
+                    "completed_shifts": "0",
+                    "achievement_names": {
+                      "happy_customers": "Клиенты довольны",
+                      "coffee_for_clerk": "Раф на кокосовом"
+                    }
+                  },
+                  "version": "c19b6470c1c8f604bd397622af9b7491e235f9f4f9aeb54178b69c20d1e8676a",
+                  "dialogue": [
+                    {
+                      "text": "О, ты реально принёс? Спасибо, мужик!",
+                      "speaker": "coffee_clerk"
+                    },
+                    {
+                      "text": "На здоровье. Мне теперь самому бы на кофе заработать.",
+                      "speaker": "player"
+                    }
+                  ],
+                  "dialogue_id": "",
+                  "interactions": [
+                    {
+                      "marker": "!",
+                      "npc_id": "archivist",
+                      "event_id": "archivist_intro"
+                    },
+                    {
+                      "marker": "!",
+                      "npc_id": "boss",
+                      "event_id": "boss_intro"
+                    },
+                    {
+                      "marker": "",
+                      "npc_id": "coffee_clerk",
+                      "event_id": ""
+                    },
+                    {
+                      "marker": "!",
+                      "npc_id": "guard",
+                      "event_id": "guard_intro"
+                    },
+                    {
+                      "marker": "!",
+                      "npc_id": "hr",
+                      "event_id": "hr_intro"
+                    },
+                    {
+                      "marker": "!",
+                      "npc_id": "manager",
+                      "event_id": "manager_intro"
+                    }
+                  ]
+                }
+              }
+            ],
+            "points_transactions": [],
+            "global_contributions": [],
+            "global_quests": [
+              {
+                "code": "new_year_2027",
+                "name": "Новый год!",
+                "target": "1000000",
+                "progress": "0",
+                "starts_at": "2026-12-18T12:27:08.076Z",
+                "ends_at": "2026-12-18T14:27:08.076Z"
+              }
+            ],
+            "player_skins": [],
+            "player_profiles": []
+          },
+          "after_rewards": {
+            "players": [
+              {
+                "id": "1",
+                "points": "300",
+                "created_at": "2026-12-18T13:27:08.069Z"
+              }
+            ],
+            "shop_progress": [
+              {
+                "player_id": "1",
+                "money": "0",
+                "shop_rate": "0.800000",
+                "completed_shifts": "0",
+                "revision": "1",
+                "money_earned": "0"
+              }
+            ],
+            "player_quests": [],
+            "player_achievements": [
+              {
+                "player_id": "1",
+                "achievement_id": "2",
+                "obtained_at": "2026-12-18T13:27:08.239Z"
+              },
+              {
+                "player_id": "1",
+                "achievement_id": "4",
+                "obtained_at": "2026-12-18T13:27:08.239Z"
+              }
+            ],
+            "office_state": [
+              {
+                "player_id": "1",
+                "accepted": [
+                  "coconut_raf"
+                ],
+                "events": [
+                  "coffee_buy"
+                ]
+              }
+            ],
+            "office_requests": [
+              {
+                "player_id": "1",
+                "request_id": "11111111-1111-4111-a111-111111111111",
+                "payload": {
+                  "npc_id": "coffee_clerk",
+                  "operation": "interact",
+                  "request_id": "11111111-1111-4111-a111-111111111111"
+                },
+                "response": {
+                  "state": {
+                    "money": "0",
+                    "events": [
+                      "coffee_buy"
+                    ],
+                    "accepted": [
+                      "coconut_raf"
+                    ],
+                    "revision": "1",
+                    "completed": [],
+                    "player_id": "1",
+                    "shop_rate": "0.800000",
+                    "achievements": [
+                      "coffee_for_clerk",
+                      "happy_customers"
+                    ],
+                    "money_earned": "0",
+                    "completed_shifts": "0",
+                    "achievement_names": {
+                      "happy_customers": "Клиенты довольны",
+                      "coffee_for_clerk": "Раф на кокосовом"
+                    }
+                  },
+                  "version": "c19b6470c1c8f604bd397622af9b7491e235f9f4f9aeb54178b69c20d1e8676a",
+                  "dialogue": [
+                    {
+                      "text": "О, ты реально принёс? Спасибо, мужик!",
+                      "speaker": "coffee_clerk"
+                    },
+                    {
+                      "text": "На здоровье. Мне теперь самому бы на кофе заработать.",
+                      "speaker": "player"
+                    }
+                  ],
+                  "dialogue_id": "",
+                  "interactions": [
+                    {
+                      "marker": "!",
+                      "npc_id": "archivist",
+                      "event_id": "archivist_intro"
+                    },
+                    {
+                      "marker": "!",
+                      "npc_id": "boss",
+                      "event_id": "boss_intro"
+                    },
+                    {
+                      "marker": "",
+                      "npc_id": "coffee_clerk",
+                      "event_id": ""
+                    },
+                    {
+                      "marker": "!",
+                      "npc_id": "guard",
+                      "event_id": "guard_intro"
+                    },
+                    {
+                      "marker": "!",
+                      "npc_id": "hr",
+                      "event_id": "hr_intro"
+                    },
+                    {
+                      "marker": "!",
+                      "npc_id": "manager",
+                      "event_id": "manager_intro"
+                    }
+                  ]
+                }
+              }
+            ],
+            "points_transactions": [
+              {
+                "id": "1",
+                "player_id": "1",
+                "amount": "100",
+                "type": "other",
+                "created_at": "2026-12-18T13:27:08.255Z"
+              },
+              {
+                "id": "2",
+                "player_id": "1",
+                "amount": "100",
+                "type": "other",
+                "created_at": "2026-12-18T13:27:08.255Z"
+              },
+              {
+                "id": "3",
+                "player_id": "1",
+                "amount": "100",
+                "type": "other",
+                "created_at": "2026-12-18T13:27:08.255Z"
+              }
+            ],
+            "global_contributions": [
+              {
+                "event_code": "new_year_2027",
+                "source": "same",
+                "player_id": "1",
+                "amount": "100",
+                "created_at": "2026-12-18T13:27:08.255Z"
+              },
+              {
+                "event_code": "new_year_2027",
+                "source": "different",
+                "player_id": "1",
+                "amount": "100",
+                "created_at": "2026-12-18T13:27:08.255Z"
+              }
+            ],
+            "global_quests": [
+              {
+                "code": "new_year_2027",
+                "name": "Новый год!",
+                "target": "1000000",
+                "progress": "200",
+                "starts_at": "2026-12-18T12:27:08.076Z",
+                "ends_at": "2026-12-18T14:27:08.076Z"
+              }
+            ],
+            "player_skins": [],
+            "player_profiles": []
+          },
+          "operation_count": null
+        },
+        {
+          "version": "current",
+          "request": {
+            "request_id": "11111111-1111-4111-a111-111111111111",
+            "npc_id": "coffee_clerk"
+          },
+          "coffee_http": 409,
+          "coffee_response": {
+            "statusCode": 409,
+            "error": "Conflict",
+            "message": "quest_unavailable"
+          },
+          "before": {
+            "players": [
+              {
+                "id": "1",
+                "points": "0",
+                "created_at": "2026-12-18T13:27:08.630Z"
+              }
+            ],
+            "shop_progress": [
+              {
+                "player_id": "1",
+                "money": "350",
+                "shop_rate": "0.800000",
+                "completed_shifts": "0",
+                "revision": "0",
+                "money_earned": "0"
+              }
+            ],
+            "player_quests": [],
+            "player_achievements": [],
+            "office_state": [
+              {
+                "player_id": "1",
+                "accepted": [
+                  "coconut_raf"
+                ],
+                "events": []
+              }
+            ],
+            "office_requests": [],
+            "points_transactions": [],
+            "global_contributions": [],
+            "global_quests": [
+              {
+                "code": "new_year_2027",
+                "name": "Новый год!",
+                "target": "1000000",
+                "progress": "0",
+                "starts_at": "2026-12-18T12:27:08.637Z",
+                "ends_at": "2026-12-18T14:27:08.637Z"
+              }
+            ],
+            "player_skins": [],
+            "player_profiles": []
+          },
+          "after_coffee": {
+            "players": [
+              {
+                "id": "1",
+                "points": "0",
+                "created_at": "2026-12-18T13:27:08.630Z"
+              }
+            ],
+            "shop_progress": [
+              {
+                "player_id": "1",
+                "money": "350",
+                "shop_rate": "0.800000",
+                "completed_shifts": "0",
+                "revision": "0",
+                "money_earned": "0"
+              }
+            ],
+            "player_quests": [],
+            "player_achievements": [],
+            "office_state": [
+              {
+                "player_id": "1",
+                "accepted": [
+                  "coconut_raf"
+                ],
+                "events": []
+              }
+            ],
+            "office_requests": [],
+            "points_transactions": [],
+            "global_contributions": [],
+            "global_quests": [
+              {
+                "code": "new_year_2027",
+                "name": "Новый год!",
+                "target": "1000000",
+                "progress": "0",
+                "starts_at": "2026-12-18T12:27:08.637Z",
+                "ends_at": "2026-12-18T14:27:08.637Z"
+              }
+            ],
+            "player_skins": [],
+            "player_profiles": []
+          },
+          "after_rewards": {
+            "players": [
+              {
+                "id": "1",
+                "points": "200",
+                "created_at": "2026-12-18T13:27:08.630Z"
+              }
+            ],
+            "shop_progress": [
+              {
+                "player_id": "1",
+                "money": "350",
+                "shop_rate": "0.800000",
+                "completed_shifts": "0",
+                "revision": "0",
+                "money_earned": "0"
+              }
+            ],
+            "player_quests": [],
+            "player_achievements": [],
+            "office_state": [
+              {
+                "player_id": "1",
+                "accepted": [
+                  "coconut_raf"
+                ],
+                "events": []
+              }
+            ],
+            "office_requests": [],
+            "points_transactions": [
+              {
+                "id": "1",
+                "player_id": "1",
+                "amount": "100",
+                "type": "other",
+                "created_at": "2026-12-18T13:27:08.691Z",
+                "operation_id": "6ce75bf1-f22b-4f83-ba3b-b601312f8bce"
+              },
+              {
+                "id": "2",
+                "player_id": "1",
+                "amount": "100",
+                "type": "other",
+                "created_at": "2026-12-18T13:27:08.691Z",
+                "operation_id": "4adbcfe7-cf0c-42c3-9934-7fcbf1dc7b01"
+              }
+            ],
+            "global_contributions": [
+              {
+                "event_code": "new_year_2027",
+                "source": "6ce75bf1-f22b-4f83-ba3b-b601312f8bce",
+                "player_id": "1",
+                "amount": "100",
+                "created_at": "2026-12-18T13:27:08.691Z",
+                "operation_id": "6ce75bf1-f22b-4f83-ba3b-b601312f8bce"
+              },
+              {
+                "event_code": "new_year_2027",
+                "source": "4adbcfe7-cf0c-42c3-9934-7fcbf1dc7b01",
+                "player_id": "1",
+                "amount": "100",
+                "created_at": "2026-12-18T13:27:08.691Z",
+                "operation_id": "4adbcfe7-cf0c-42c3-9934-7fcbf1dc7b01"
+              }
+            ],
+            "global_quests": [
+              {
+                "code": "new_year_2027",
+                "name": "Новый год!",
+                "target": "1000000",
+                "progress": "200",
+                "starts_at": "2026-12-18T12:27:08.637Z",
+                "ends_at": "2026-12-18T14:27:08.637Z"
+              }
+            ],
+            "player_skins": [],
+            "player_profiles": []
+          },
+          "operation_count": "2"
+        }
+      ],
+      "result": "PASS"
+    }
+  ]
+}

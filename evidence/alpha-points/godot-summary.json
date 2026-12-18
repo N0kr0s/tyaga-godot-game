@@ -1,0 +1,98 @@
+[
+  {
+    "test": "alpha/test_points_ui",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "office/test_catalog",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "office/test_interactions",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "office/test_profile",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "office/test_cycle",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "office/test_menu",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "office/test_pointer",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "office/test_layout",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "office/test_swipes",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "office/test_tutorial",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "shift/test_shift",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "shift/test_startup",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "shift/test_network_recovery",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "shift/test_launch_policy",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "shift/test_responsive",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  },
+  {
+    "test": "shift/test_tutorial_sequence",
+    "exit_code": 0,
+    "result": "PASS",
+    "skipped": 0
+  }
+]

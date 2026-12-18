@@ -1,0 +1,25 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCRIPT ERROR: Out of bounds get index '2' (on base: 'Array')
+          at: show_line (res://scripts/office/interactions.gd:217)
+          GDScript backtrace (most recent call first):
+              [0] show_line (res://scripts/office/interactions.gd:217)
+              [1] _layout_changed (res://scripts/office/office.gd:81)
+              [2] update_markers (res://scripts/office/interactions.gd:116)
+              [3] local_effects (res://scripts/office/interactions.gd:174)
+              [4] advance (res://scripts/office/interactions.gd:277)
+              [5] run (res://tests/office/test_interactions.gd:37)
+SCRIPT ERROR: Out of bounds get index '2' (on base: 'Array')
+          at: show_line (res://scripts/office/interactions.gd:217)
+          GDScript backtrace (most recent call first):
+              [0] show_line (res://scripts/office/interactions.gd:217)
+              [1] _layout_changed (res://scripts/office/office.gd:81)
+              [2] update_markers (res://scripts/office/interactions.gd:116)
+              [3] local_effects (res://scripts/office/interactions.gd:174)
+              [4] advance (res://scripts/office/interactions.gd:277)
+              [5] run (res://tests/office/test_interactions.gd:59)
+OFFICE INTERACTIONS PASS
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

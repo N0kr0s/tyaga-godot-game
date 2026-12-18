@@ -1,0 +1,296 @@
+{
+  "label": "after-play",
+  "at": "2026-12-18T13:08:37.888Z",
+  "players": [
+    {
+      "id": "1",
+      "points": "66",
+      "created_at": "2026-12-18T13:05:37.115Z"
+    }
+  ],
+  "shop_progress": [
+    {
+      "player_id": "1",
+      "money": "2412",
+      "shop_rate": "0.803000",
+      "completed_shifts": "1",
+      "revision": "2",
+      "money_earned": "412"
+    }
+  ],
+  "shop_shifts": [
+    {
+      "id": "9dcf5602-795b-4734-bc5e-9a0dee4bebaa",
+      "player_id": "1",
+      "status": "completed",
+      "state": {
+        "seq": 183,
+        "last": 1797599317838,
+        "lost": 0,
+        "rate": 0.803,
+        "fines": 0,
+        "gross": 412,
+        "phase": "gap",
+        "sales": 1,
+        "visit": 1,
+        "paused": false,
+        "served": 1,
+        "catalog": [
+          {
+            "case_id": "case_01",
+            "type_id": "alex",
+            "birth_day": 28,
+            "last_name": "Орлов",
+            "birth_year": 2005,
+            "birthplace": "г. Тяговск",
+            "first_name": "Алексей",
+            "patronymic": "Сергеевич",
+            "birth_month": 10,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_02",
+            "type_id": "kira",
+            "birth_day": 12,
+            "last_name": "Серова",
+            "birth_year": 2009,
+            "birthplace": "г. Тяговск",
+            "first_name": "Кира",
+            "patronymic": "Игоревна",
+            "birth_month": 4,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_03",
+            "type_id": "nina",
+            "birth_day": 29,
+            "last_name": "Белова",
+            "birth_year": 1954,
+            "birthplace": "г. Тяговск",
+            "first_name": "Нина",
+            "patronymic": "Андреевна",
+            "birth_month": 5,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_04",
+            "type_id": "marina",
+            "birth_day": 8,
+            "last_name": "Зайцева",
+            "birth_year": 1998,
+            "birthplace": "г. Тяговск",
+            "first_name": "Марина",
+            "patronymic": "Олеговна",
+            "birth_month": 3,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_05",
+            "type_id": "igor",
+            "birth_day": 3,
+            "last_name": "Морозов",
+            "birth_year": 1963,
+            "birthplace": "г. Тяговск",
+            "first_name": "Игорь",
+            "patronymic": "Павлович",
+            "birth_month": 7,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_06",
+            "type_id": "maxim",
+            "birth_day": 17,
+            "last_name": "Волков",
+            "birth_year": 1984,
+            "birthplace": "г. Тяговск",
+            "first_name": "Максим",
+            "patronymic": "Дмитриевич",
+            "birth_month": 12,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_07",
+            "type_id": "alex",
+            "birth_day": 2,
+            "last_name": "Орлов",
+            "birth_year": 2009,
+            "birthplace": "г. Тяговск",
+            "first_name": "Алексей",
+            "patronymic": "Сергеевич",
+            "birth_month": 11,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_08",
+            "type_id": "kira",
+            "birth_day": 29,
+            "last_name": "Серова",
+            "birth_year": 2008,
+            "birthplace": "г. Тяговск",
+            "first_name": "Кира",
+            "patronymic": "Игоревна",
+            "birth_month": 10,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_09",
+            "type_id": "nina",
+            "birth_day": 28,
+            "last_name": "Белова",
+            "birth_year": 1958,
+            "birthplace": "г. Тяговск",
+            "first_name": "Нина",
+            "patronymic": "Андреевна",
+            "birth_month": 10,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_10",
+            "type_id": "marina",
+            "birth_day": 10,
+            "last_name": "Зайцева",
+            "birth_year": 1989,
+            "birthplace": "г. Тяговск",
+            "first_name": "Марина",
+            "patronymic": "Олеговна",
+            "birth_month": 6,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_11",
+            "type_id": "igor",
+            "birth_day": 24,
+            "last_name": "Морозов",
+            "birth_year": 1951,
+            "birthplace": "г. Тяговск",
+            "first_name": "Игорь",
+            "patronymic": "Павлович",
+            "birth_month": 2,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          },
+          {
+            "case_id": "case_12",
+            "type_id": "maxim",
+            "birth_day": 27,
+            "last_name": "Волков",
+            "birth_year": 1988,
+            "birthplace": "г. Тяговск",
+            "first_name": "Максим",
+            "patronymic": "Дмитриевич",
+            "birth_month": 10,
+            "patience_seconds": 12,
+            "refusal_shop_rate_cost": 0.03
+          }
+        ],
+        "current": null,
+        "elapsed": 180.34500000000008,
+        "version": 1,
+        "ready_at": 12.400699287499998,
+        "last_trap": -5,
+        "day_offset": 0,
+        "initial_rate": 0.8,
+        "last_outcome": {
+          "fine": 0,
+          "sold": true,
+          "delta": 0.0030000000000000027,
+          "amount": 412,
+          "customer": 1,
+          "violation": false
+        },
+        "illegal_sales": 0,
+        "points_rules_version": "alpha_points_v2",
+        "checked_minor_refusals": 0
+      },
+      "started_at": "2026-12-18T13:05:37.458Z",
+      "updated_at": "2026-12-18T13:08:37.837Z",
+      "result": {
+        "net": "412",
+        "lost": 0,
+        "fines": "0",
+        "gross": "412",
+        "sales": 1,
+        "points": "66",
+        "served": 1,
+        "success": true,
+        "shift_id": "9dcf5602-795b-4734-bc5e-9a0dee4bebaa",
+        "shop_rate": 0.803,
+        "first_shift": true,
+        "contributions": [
+          {
+            "amount": "66",
+            "event_code": "new_year_2027"
+          }
+        ],
+        "points_breakdown": {
+          "clean": "25",
+          "earning": "41",
+          "passport": "0"
+        },
+        "points_rules_version": "alpha_points_v2"
+      },
+      "owner_device_hash": "5b81ca7f227348464af0d839247af67487bfa276a64e738ab4a56c3d235c2924",
+      "owner_launch_id": "c843d44e-ad64-49fd-aa75-11b23c8f5c5d"
+    }
+  ],
+  "economic_opening_balances": [
+    {
+      "player_id": "1",
+      "money": "2000",
+      "points": "0",
+      "captured_at": "2026-12-18T13:08:37.839Z"
+    }
+  ],
+  "economic_operations": [
+    {
+      "operation_id": "33289f8b-30d2-4e8a-9f5e-54987c9227e9",
+      "player_id": "1",
+      "type": "shift",
+      "basis": "9dcf5602-795b-4734-bc5e-9a0dee4bebaa",
+      "created_at": "2026-12-18T13:08:37.839Z",
+      "money_delta": "412",
+      "points_delta": "66",
+      "correction_of": null
+    }
+  ],
+  "points_transactions": [
+    {
+      "id": "1",
+      "player_id": "1",
+      "amount": "66",
+      "type": "session_reward",
+      "created_at": "2026-12-18T13:08:37.837Z",
+      "operation_id": "33289f8b-30d2-4e8a-9f5e-54987c9227e9"
+    }
+  ],
+  "global_contributions": [
+    {
+      "event_code": "new_year_2027",
+      "source": "33289f8b-30d2-4e8a-9f5e-54987c9227e9",
+      "player_id": "1",
+      "amount": "66",
+      "created_at": "2026-12-18T13:08:37.837Z",
+      "operation_id": "33289f8b-30d2-4e8a-9f5e-54987c9227e9"
+    }
+  ],
+  "global_quests": [
+    {
+      "code": "new_year_2027",
+      "name": "Новый год!",
+      "target": "1000000",
+      "progress": "66",
+      "starts_at": "2026-12-18T13:05:37.078Z",
+      "ends_at": "2026-12-31T21:00:00.000Z"
+    }
+  ]
+}

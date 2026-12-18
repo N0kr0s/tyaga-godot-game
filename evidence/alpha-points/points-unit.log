@@ -1,0 +1,10 @@
+✔ alpha_points_v2 exact base, independent bonuses, debt, rating and legacy compatibility (1.508415ms)
+✔ server counts only an inspected minor refusal once per visit; illegal sale tracked even without fine (0.916957ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.309147
