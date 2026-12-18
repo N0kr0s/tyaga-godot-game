@@ -14,7 +14,7 @@ func pointer(down: bool, point: Vector2, touch: bool):
 	await process_frame
 func run():
 	set_meta("office_training",true)
-	var office=load("res://scenes/office/main.tscn").instantiate()
+	var office=load("res://tests/office/office_fixture.gd").create()
 	office.get_node("Composition").part=1
 	root.add_child(office)
 	await create_timer(0.5).timeout

@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="TYAGA recovery browser test"
+run/main_scene="res://main.tscn"
+[autoload]
+GameLaunch="*res://scripts/network/game_launch.gd"
+PlayerData="*res://player.gd"
+[rendering]
+renderer/rendering_method="gl_compatibility"

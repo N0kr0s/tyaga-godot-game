@@ -10,3 +10,5 @@ func complete() -> Dictionary:
 	if attempts==1:return {}
 	run_id=""
 	return {"success":true,"first_shift":true,"points":0,"net":0}
+
+func prepare_launch() -> bool:return true

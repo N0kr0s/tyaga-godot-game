@@ -8,7 +8,11 @@ var start := Vector2.ZERO
 var captured := false
 var captured_touch := -1
 
+func tutorial_blocked() -> bool:
+	return $Tutorial.blocks_office()
+
 func _input(event: InputEvent) -> void:
+	if tutorial_blocked():return
 	if not captured or event.device == InputEvent.DEVICE_ID_EMULATION:return
 	var release: bool = (event is InputEventScreenTouch and event.index == captured_touch and not event.pressed) or (event is InputEventMouseButton and captured_touch == -1 and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed)
 	if not release:return
@@ -26,6 +30,12 @@ var player_anchors: Dictionary = {}
 
 func _ready() -> void:
 	AudioManager.play_office()
+	$Interactions.event_completed.connect(func(event_id: String):
+		if event_id == "archivist_intro":$Tutorial.start())
+	$Tutorial.dismissed.connect(func():
+		captured=false
+		candidate=null
+		captured_touch=-1)
 	for group in ["Control","Control2","Control3"]:
 		var player: Sprite2D=$Composition.get_node(group+"/player")
 		var dimensions := player.texture.get_size()
@@ -98,6 +108,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			captured = true
 
 func set_menu(value: bool) -> void:
+	if tutorial_blocked():return
 	captured=false
 	$UI/Menu.visible=value
 	get_tree().paused=value

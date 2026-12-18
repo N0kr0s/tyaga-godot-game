@@ -93,7 +93,7 @@ func run() -> void:
 	audio.stop_all()
 	check(not audio.get_node("Cash").playing and not audio.get_node("Beep").playing,"Stopping scene clears sale effects")
 	root.get_node("PlayerData").token = ""
-	var online_view = load("res://scenes/shift/shift.tscn").instantiate()
+	var online_view = load("res://tests/shift/shift_fixture.gd").create()
 	online_view.auto_start=false
 	online_view.progress_path=""
 	online_view.customer_catalog_path=""

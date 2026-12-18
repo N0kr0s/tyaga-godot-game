@@ -3,7 +3,9 @@ func _initialize() -> void:
 	call_deferred("run")
 func run() -> void:
 	set_meta("office_training",true)
-	change_scene_to_file("res://scenes/office/main.tscn")
+	var initial_office=load("res://tests/office/office_fixture.gd").create()
+	root.add_child(initial_office)
+	current_scene=initial_office
 	await create_timer(0.7).timeout
 	var office=current_scene
 	var interactions=office.get_node("Interactions")
@@ -34,9 +36,9 @@ func run() -> void:
 	assert(profile.get_node(profile.QUESTS+"/Rows").get_child_count()==1)
 	assert(profile.get_node(profile.QUESTS+"/Rows").get_child(0).get_node("Row/Texts/Title").text=="Нет активных квестов")
 	profile.tabs.current_tab=2
-	profile.progression.global_quests=[{"name":"Новый год!","progress":1000000,"target":1000000}]
+	profile.progression.global_quests=[{"code":"new_year_2027","name":"Новый год!","progress":1000000,"target":1000000,"status":"active","ends_at":"2027-01-01T00:00:00+03:00"}]
 	profile.render()
-	assert("ВЫПОЛНЕН" in profile.get_node(profile.QUESTS+"/Event/Overlay/Text/Status").text)
+	assert("Цель достигнута" in profile.get_node(profile.QUESTS+"/Event/Overlay/Text/Status").text)
 	profile.close()
 	assert(not paused and not profile.visible)
 	assert(not interactions.blocked())

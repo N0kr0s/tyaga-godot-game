@@ -12,6 +12,9 @@ var loading := false
 var mutation_pending := false
 var previous_pause := false
 var chosen_skin: Dictionary = {}
+var skin_request: Dictionary = {}
+var skin_request_player := -1
+var skin_conflict := false
 var reset_handler: Callable
 var training_state: Dictionary = {}
 @onready var tabs: TabContainer = $Margin/Page/Tabs
@@ -89,6 +92,7 @@ func refresh() -> void:
 			"achievements":[{"name":"Раф на кокосовом","description":"Купить кофе клерку в офисе","obtained_at":"Тренировка" if "coffee_for_clerk" in training_state.get("achievements",[]) else null}],
 			"quests":[{"name":"Раф на кокосовом","description":"Купить кофе клерку — 350 ₽","reward_points":100,"available":true,"accepted":"coconut_raf" in training_state.get("accepted",[]),"completed_at":"Тренировка" if "coconut_raf" in training_state.get("completed",[]) else null}],"global_quests":[]}
 	else:
+		_load_skin_request()
 		var result: Dictionary = await $API.call_api(HTTPClient.METHOD_GET,"/me/profile")
 		if result.is_empty():
 			$Margin/Page/Status.text=$API.error_message
@@ -107,8 +111,10 @@ func refresh() -> void:
 		$Margin/Page/Status.text=""
 	render()
 	loading=false
+	if not training and not skin_request.is_empty() and not skin_conflict:await select_skin()
 
 func render() -> void:
+	get_node(ACH+"/Reset").visible=training
 	var nickname = profile.get("nickname")
 	get_node(MAIN+"/Identity/Nickname").text=(str(nickname) if nickname != null and not str(nickname).is_empty() else "Без имени")+"  ✎"
 	get_node(MAIN+"/Identity/Nickname").disabled=training
@@ -141,13 +147,15 @@ func render() -> void:
 	if rows.get_child_count()==0:
 		add_entry(rows,"Нет активных квестов","Новые поручения можно получить у сотрудников офиса.",false,"")
 	var events: Array=progression.get("global_quests",[])
-	get_node(QUESTS+"/Event").visible=not events.is_empty()
-	if not events.is_empty():
-		var event: Dictionary=events[0]
+	var event: Dictionary={}
+	for candidate in events:
+		if candidate.get("code")=="new_year_2027":event=candidate;break
+	get_node(QUESTS+"/Event").visible=not event.is_empty()
+	if not event.is_empty():
 		var progress:=float(event.progress)
 		var target:=maxf(1,float(event.target))
 		get_node(QUESTS+"/Event/Overlay/Text/Title").text="ГЛОБАЛЬНЫЙ КВЕСТ\n"+str(event.name).to_upper()
-		get_node(QUESTS+"/Event/Overlay/Text/Status").text="%s / %s очков — %s\nДо 01.01.2027, 00:00 МСК" % [event.progress,event.target,"ВЫПОЛНЕН" if progress>=target else "Общая цель всех игроков"]
+		get_node(QUESTS+"/Event/Overlay/Text/Status").text="%s / %s очков — %s\n%s · до %s" % [event.progress,event.target,"Цель достигнута" if progress>=target else "Общая цель всех игроков",event.get("status",""),event.get("ends_at","")]
 		get_node(QUESTS+"/Event/Overlay/Text/Bar").value=clampf(progress/target*100,0,100)
 
 func clear_rows(parent: Node) -> void:
@@ -187,23 +195,68 @@ func save_name() -> void:
 
 func skin_clicked(name: String) -> void:
 	if loading or training:return
+	if not skin_request.is_empty():
+		if skin_conflict:
+			$Margin/Page/Status.text="Конфликт сохранённой покупки. Повтор остановлен.";return
+		await select_skin();return
 	chosen_skin=skin_data(name)
 	if chosen_skin.is_empty():return
-	$ConfirmSkin.dialog_text="Выбрать "+name+"?" if chosen_skin.get("owned",false) else "Купить %s за %s ₽?\nЗа покупку: +500 очков." % [name,chosen_skin.price]
+	$ConfirmSkin.dialog_text="Выбрать "+name+"?" if chosen_skin.get("owned",false) else "Купить %s за %s ₽?\nЗа покупку: +%s очков." % [name,chosen_skin.price,chosen_skin.get("purchase_bonus",0)]
 	$ConfirmSkin.popup_centered()
 
 func select_skin() -> void:
-	if loading or training or chosen_skin.is_empty():return
+	if loading or training or (chosen_skin.is_empty() and skin_request.is_empty()) or skin_conflict:return
 	mutation_pending=true
 	loading=true
-	var result: Dictionary=await $API.call_api(HTTPClient.METHOD_POST,"/me/profile/skin",{"skin_id":int(chosen_skin.id)})
+	if skin_request.is_empty():
+		var operation := "select" if chosen_skin.get("owned",false) else "purchase"
+		var body := {"request_id":$API.uuid(),"skin_id":str(chosen_skin.id)}
+		if operation=="purchase":body.offer_version=str(chosen_skin.offer_version)
+		else:body.selection_version=str(profile.get("selection_version",0))
+		skin_request={"operation":operation,"body":body}
+		skin_request_player=PlayerData.player_id
+		_save_skin_request()
+	var sent_player := skin_request_player
+	var result: Dictionary=await $API.call_api(HTTPClient.METHOD_POST,"/me/profile/skins/"+skin_request.operation,skin_request.body)
+	if sent_player!=PlayerData.player_id:
+		loading=false;mutation_pending=false;return
+	if $API.error_code=="request_conflict":skin_conflict=true
+	elif not result.is_empty() or $API.status_code in [400,409,410]:skin_request={}
+	_save_skin_request()
 	loading=false
 	mutation_pending=false
-	if result.is_empty():$Margin/Page/Status.text=$API.error_message;return
+	if result.is_empty():
+		var message: String=$API.error_message
+		if $API.error_code in ["offer_changed","selection_conflict"]:await refresh()
+		$Margin/Page/Status.text="Предложение изменилось. Подтверди новую цену." if message=="offer_changed" else message
+		return
 	await refresh()
 
+func _load_skin_request() -> void:
+	if skin_request_player==PlayerData.player_id:return
+	skin_request={};skin_conflict=false;skin_request_player=PlayerData.player_id
+	var path := "user://skin_request_%d.json" % PlayerData.player_id
+	var content := FileAccess.get_file_as_string(path) if FileAccess.file_exists(path) else ""
+	if OS.has_feature("web"):
+		var saved=JavaScriptBridge.eval("(function(){try{return localStorage.getItem('tyaga_skin_%d');}catch(e){return null;}})()" % skin_request_player)
+		if saved is String:content=saved
+	var value=JSON.parse_string(content) if not content.is_empty() else null
+	if value is Dictionary and int(value.get("player_id",-1))==PlayerData.player_id:
+		skin_request=value.get("request",{})
+		skin_conflict=bool(value.get("conflict",false))
+
+func _save_skin_request() -> void:
+	if skin_request_player!=PlayerData.player_id:return
+	var content := JSON.stringify({"player_id":skin_request_player,"request":skin_request,"conflict":skin_conflict})
+	var file=FileAccess.open("user://skin_request_%d.json" % PlayerData.player_id,FileAccess.WRITE)
+	if file:
+		file.store_string(content);file.close()
+	if OS.has_feature("web"):
+		var saved=JavaScriptBridge.eval("(function(){try{localStorage.setItem('tyaga_skin_%d',%s);return true;}catch(e){return false;}})()" % [skin_request_player,JSON.stringify(content)])
+		if not saved:$Margin/Page/Status.text="Хранилище недоступно: восстановление покупки после закрытия не гарантируется."
+
 func reset_achievements() -> void:
-	if loading:return
+	if loading or not training:return
 	if reset_handler.is_valid():
 		mutation_pending=true
 		await reset_handler.call()

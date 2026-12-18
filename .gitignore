@@ -7,3 +7,10 @@
 *.jks
 .godot/
 export_credentials.cfg
+
+# Local server dependencies and runtime secrets
+server/node_modules/
+server/.env
+server/public/game/
+
+/docs/

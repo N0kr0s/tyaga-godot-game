@@ -113,7 +113,7 @@ func _run() -> void:
 	config = example_config()
 	config.set_value("case:broken", "type", "missing_type")
 	check(not catalog.load_config(config), "Missing case type rejected")
-	var game = load("res://scenes/shift/shift.tscn").instantiate()
+	var game = load("res://tests/shift/shift_fixture.gd").create()
 	game.fine_chance = 1.0
 	game.progress_path = ""
 	game.auto_start = true

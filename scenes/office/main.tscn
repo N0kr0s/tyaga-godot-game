@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://55lxakuj3pq4" path="res://scripts/office/office.gd" id="office"]
 [ext_resource type="Script" uid="uid://d203wwmrvoexk" path="res://scripts/office/npc.gd" id="office_npc"]
 [ext_resource type="PackedScene" path="res://scenes/office/ui.tscn" id="office_ui"]
+[ext_resource type="PackedScene" path="res://scenes/office/tutorial_overlay.tscn" id="tutorial"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6f4ap"]
 resource_local_to_scene = true
@@ -289,3 +290,5 @@ one_shot = true
 [node name="MenuInput" type="Node" parent="." unique_id=992520739]
 process_mode = 3
 script = ExtResource("menu_input")
+
+[node name="Tutorial" parent="." instance=ExtResource("tutorial")]

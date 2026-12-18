@@ -27,6 +27,11 @@ func _ready() -> void:
 	auto_start=false
 	super._ready()
 	auto_start=requested_auto_start
+	$UI/Shell/Start/RecoveryActions/Retry.pressed.connect(_begin_from_start)
+	$UI/Shell/Start/RecoveryActions/Office.pressed.connect(func():
+		if starting:return
+		get_tree().set_meta("office_training",false)
+		get_tree().change_scene_to_file("res://scenes/office/main.tscn"))
 	$OnlinePoll.timeout.connect(_poll)
 	$ProgressPoll.timeout.connect(func():
 		if $UI/Shell/Progress.visible and not $GameAPI.busy:_show_progress())
@@ -40,6 +45,8 @@ func _ready() -> void:
 	var from_office: bool=get_tree().get_meta("office_start_work",false)
 	if from_office:
 		get_tree().remove_meta("office_start_work")
+	# Do not create a server shift or start the training clock while reading the tutorial.
+	if $Tutorial.running:await $Tutorial.finished
 	if auto_start:
 		_begin_from_start()
 	elif session.mode==CounterShiftSession.Mode.READY and (from_office or get_tree().current_scene==self):
@@ -55,8 +62,11 @@ func _training(connection_failed := false) -> void:
 	$UI/Shell/Results/Receipt/Title.text="Офлайн-смена завершена."
 	super._begin_from_start()
 func _begin_from_start() -> void:
-	if starting or session.mode!=CounterShiftSession.Mode.READY:return
+	if $Tutorial.running or starting or session.mode!=CounterShiftSession.Mode.READY:return
 	starting=true
+	$UI/Shell/Start/Title.text="ПОДГОТОВКА СМЕНЫ"
+	$UI/Shell/Start/RecoveryActions.hide()
+	$UI/Shell/Start/RecoveryActions/Retry.text="Повторить"
 	$Shop.stop_presentation()
 	if not force_training and not PlayerData.token.is_empty():
 		online=true
@@ -65,6 +75,11 @@ func _begin_from_start() -> void:
 		_training();starting=false;return
 	$UI/Shell/Offline.hide()
 	$UI/Shell/Start/Subtitle.text="Подключение к серверу…"
+	if not await $GameAPI.prepare_launch():
+		$UI/Shell/Start/Title.text="НЕ УДАЛОСЬ ОТКРЫТЬ СМЕНУ"
+		$UI/Shell/Start/Subtitle.text=$GameAPI.error_message
+		$UI/Shell/Start/RecoveryActions.show()
+		starting=false;return
 	var profile: Dictionary=await $GameAPI.call_api(HTTPClient.METHOD_GET,"/me/profile")
 	if profile.is_empty():
 		_training(true);starting=false;return
@@ -72,7 +87,16 @@ func _begin_from_start() -> void:
 	$UI/Shell/Results/Receipt/Title.text="Смена закрыта."
 	var result: Dictionary = await $GameAPI.begin()
 	if result.is_empty():
-		_training(true);starting=false;return
+		$UI/Shell/Start/Title.text="НЕ УДАЛОСЬ ОТКРЫТЬ СМЕНУ"
+		$UI/Shell/Start/Subtitle.text=$GameAPI.error_message if not $GameAPI.error_message.is_empty() else "Не удалось получить состояние смены. Повтори подключение."
+		$UI/Shell/Start/RecoveryActions.show()
+		starting=false;return
+	if result.has("recovered_complete"):
+		$UI/Shell/Start/Title.text="СМЕНА ЗАВЕРШЕНА"
+		$UI/Shell/Start/RecoveryActions/Retry.text="Начать новую"
+		$UI/Shell/Start/RecoveryActions.show()
+		$UI/Shell/Start/Subtitle.text="Восстановлен итог: %s ₽, %s очков. Можно начать новую." % [result.recovered_complete.get("net",0),result.recovered_complete.get("points",0)]
+		starting=false;return
 	starting=false
 	passport_data_visit=-1
 	finish_pending=false
@@ -83,6 +107,8 @@ func _begin_from_start() -> void:
 	$GapTimer.stop();$OnlinePoll.start()
 	_apply_state()
 	if result.state.paused:super.set_paused(true)
+	if not $GameAPI.storage_available:
+		$UI/Shell/Status.text="Хранилище недоступно: после закрытия восстановление команды не гарантируется."
 func _save_shop_rate(value: float) -> void:
 	# Only the server may commit progression; training never writes a balance.
 	pass
@@ -249,6 +275,7 @@ func _finalize() -> void:
 	completing=false
 	if result.is_empty():return
 	finish_pending=false
+	$GameAPI.take_completed_receipt()
 	$OnlinePoll.stop();online_started=false
 	session.mode=CounterShiftSession.Mode.FINISHED
 	super._show_results()
@@ -285,6 +312,7 @@ func set_paused(value: bool) -> void:
 			await get_tree().process_frame
 		if serial!=pause_sequence:return
 		if not $GameAPI.pending.is_empty():
+			if $GameAPI.pending_kind!="action":return
 			await _send(str($GameAPI.pending.action))
 			if not $GameAPI.error_message.is_empty():return
 		await _send("pause" if value else "resume")
@@ -311,14 +339,15 @@ func _show_progress() -> void:
 		text+="\n"
 	$UI/Shell/Progress/Tabs/Achievements.text=text
 	for event in p.get("global_quests",[]):
-		$UI/Shell/Progress/Tabs/Global/Event.text="%s\n%s / %s очков\nДо 01.01.2027, 00:00 МСК" % [event.name,event.progress,event.target]
+		$UI/Shell/Progress/Tabs/Global/Event.text="%s\n%s / %s очков\n%s · до %s" % [event.name,event.progress,event.target,event.get("status",""),event.get("ends_at","")]
 		$UI/Shell/Progress/Tabs/Global/EventBar.value=minf(1,float(event.progress)/maxf(1,float(event.target)))
 
 func _abandon() -> void:
 	if online and online_started:
-		var result: Dictionary = await $GameAPI.call_api(HTTPClient.METHOD_POST,"/me/shifts/%s/abandon" % $GameAPI.run_id)
+		var result: Dictionary = await $GameAPI.abandon()
 		if result.is_empty():return
-		$GameAPI.run_id=""
+		if result.get("status")=="completed":
+			_present_recovered_completion($GameAPI.take_completed_receipt());return
 		$OnlinePoll.stop()
 		online_started=false
 	super.set_paused(false)
@@ -342,8 +371,17 @@ func _return_to_office() -> void:
 		$UI/Shell/Pause/Help.text="Не удалось отменить смену: "+$GameAPI.error_message
 		$OnlinePoll.start()
 		return
+	if session.mode==CounterShiftSession.Mode.FINISHED:return
 	return_to_office=true
 	_restart()
+
+func _present_recovered_completion(receipt: Dictionary) -> void:
+	$OnlinePoll.stop();online_started=false;finish_pending=false
+	super.set_paused(false)
+	session.mode=CounterShiftSession.Mode.FINISHED
+	session.gross_income=int(receipt.get("net",0));session.fines=0
+	super._show_results()
+	$UI/Shell/Status.text="Смена уже завершена: %s ₽, %s очков" % [receipt.get("net",0),receipt.get("points",0)]
 
 func _update_phase(progress: float) -> void:
 	super._update_phase(progress)
@@ -355,5 +393,9 @@ func _exit_game() -> void:
 	while $GameAPI.busy or command_waiting:
 		await get_tree().process_frame
 	if online and online_started and not $GameAPI.run_id.is_empty() and not finish_pending:
-		await $GameAPI.call_api(HTTPClient.METHOD_POST,"/me/shifts/%s/abandon" % $GameAPI.run_id)
+		var result: Dictionary=await $GameAPI.abandon()
+		if result.get("status")=="completed":
+			_present_recovered_completion($GameAPI.take_completed_receipt())
+			$UI/Shell/Pause/Exit.disabled=false
+			return
 	GameExit.leave(get_tree())

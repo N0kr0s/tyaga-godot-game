@@ -15,7 +15,7 @@ func touch(pressed: bool, point: Vector2):
 func run():
 	root.get_node("PlayerData").token=""
 	set_meta("office_training",true)
-	var scene=load("res://scenes/office/main.tscn").instantiate()
+	var scene=load("res://tests/office/office_fixture.gd").create()
 	scene.get_node("Composition").part=0
 	root.add_child(scene)
 	await create_timer(0.5).timeout

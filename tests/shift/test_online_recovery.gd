@@ -2,7 +2,7 @@ extends SceneTree
 func _initialize():call_deferred("run")
 func run():
 	root.get_node("PlayerData").token="fake"
-	var game=load("res://scenes/shift/shift.tscn").instantiate()
+	var game=load("res://tests/shift/shift_fixture.gd").create()
 	game.pause_when_unfocused=false
 	game.get_node("GameAPI").set_script(load("res://tests/shift/fake_game_api.gd"))
 	game.get_node("GameAPI").persist_cache=false

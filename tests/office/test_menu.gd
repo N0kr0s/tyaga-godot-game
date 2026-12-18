@@ -19,7 +19,7 @@ func click(button: Control, touch := false):
 func run():
 	root.get_node("PlayerData").token=""
 	set_meta("office_training",true)
-	var scene=load("res://scenes/office/main.tscn").instantiate()
+	var scene=load("res://tests/office/office_fixture.gd").create()
 	root.add_child(scene)
 	await create_timer(0.4).timeout
 	var npc=scene.get_node("Interactions").npcs.guard
@@ -64,7 +64,7 @@ func run():
 	assert(not npc.click_active)
 	assert(scene.get_node("UI/Menu/Buttons/Exit").text=="Выйти из игры")
 	scene.queue_free();await process_frame
-	var shop=load("res://scenes/shift/shift.tscn").instantiate()
+	var shop=load("res://tests/shift/shift_fixture.gd").create()
 	assert(shop.has_node("UI/Shell/Pause/Exit"))
 	assert(not shop.has_node("UI/Shell/Pause/Progress"))
 	shop.free()

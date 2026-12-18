@@ -23,6 +23,8 @@ buses/default_bus_layout="res://assets/shift/audio/buses.tres"
 
 [autoload]
 
+GameLaunch="*res://scripts/network/game_launch.gd"
+
 PlayerData="*res://scripts/PlayerData.gd"
 AudioManager="*res://scenes/audio_manager.tscn"
 

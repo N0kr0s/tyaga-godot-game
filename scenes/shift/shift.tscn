@@ -31,6 +31,9 @@
 [ext_resource type="Theme" uid="uid://cenh6o8svxm3u" path="res://assets/shift/ui/theme.tres" id="theme"]
 [ext_resource type="Texture2D" uid="uid://cpv44aebg2nmt" path="res://tiles-3.png" id="tiles"]
 
+[ext_resource type="PackedScene" path="res://scenes/office/tutorial_overlay.tscn" id="tutorial_scene"]
+[ext_resource type="Script" path="res://scripts/shift/tutorial_sequence.gd" id="tutorial_sequence"]
+
 [sub_resource type="AtlasTexture" id="Happy"]
 atlas = ExtResource("mood_sheet")
 region = Rect2(0, 0, 256, 256)
@@ -309,11 +312,36 @@ anchor_right = 0.5
 offset_left = -330.0
 offset_top = 315.0
 offset_right = 330.0
-offset_bottom = 365.0
+offset_bottom = 420.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 25
 text = "Подключение…"
 horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RecoveryActions" type="HBoxContainer" parent="UI/Shell/Start"]
+visible = false
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 435.0
+offset_right = 300.0
+offset_bottom = 489.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Retry" type="Button" parent="UI/Shell/Start/RecoveryActions"]
+custom_minimum_size = Vector2(270, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Повторить"
+
+[node name="Office" type="Button" parent="UI/Shell/Start/RecoveryActions"]
+custom_minimum_size = Vector2(270, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Вернуться в офис"
 
 [node name="CatalogError" type="Label" parent="UI/Shell/Start" unique_id=894572452]
 visible = false
@@ -591,6 +619,9 @@ wait_time = 0.5
 [node name="ProgressPoll" type="Timer" parent="." unique_id=1230894313]
 process_mode = 3
 wait_time = 15.0
+
+[node name="Tutorial" parent="." instance=ExtResource("tutorial_scene")]
+script = ExtResource("tutorial_sequence")
 
 [editable path="Shop"]
 [editable path="Shop/Seller"]

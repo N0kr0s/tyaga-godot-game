@@ -16,9 +16,9 @@ func check(value: bool, message: String) -> void:
 func run() -> void:
 	root.get_node("PlayerData").token = ""
 	set_meta("office_training", true)
-	var office = load("res://scenes/office/main.tscn").instantiate()
+	var office = load("res://tests/office/office_fixture.gd").create()
 	root.add_child(office)
-	var game = load("res://scenes/shift/shift.tscn").instantiate()
+	var game = load("res://tests/shift/shift_fixture.gd").create()
 	game.auto_start = false
 	game.progress_path = ""
 	game.pause_when_unfocused = false

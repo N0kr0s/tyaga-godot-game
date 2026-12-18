@@ -1,5 +1,7 @@
 extends Node
 
+signal event_completed(event_id: String)
+
 var catalog := OfficeCatalog.new()
 var state := {"money":350,"shop_rate":0.8,"completed_shifts":0,"accepted":[],"completed":[],"events":[],"achievements":[]}
 var online := false
@@ -7,6 +9,7 @@ var busy := false
 var lines: Array = []
 var line_index := 0
 var dialogue_id := ""
+var current_event_id := ""
 var local_event: Dictionary = {}
 var active_shift := false
 var available := false
@@ -41,20 +44,16 @@ func _ready() -> void:
 	$NoticeTimer.timeout.connect(func(): $"../UI/AchievementNotice".hide())
 	bubble.hide()
 	online = not PlayerData.token.is_empty() and not get_tree().get_meta("office_training",false)
+	$"../UI/Achievements/Reset".visible=not online
 	if online:
 		await refresh()
-		if not available and (api.status_code==0 or api.status_code>=500):
-			online=false
-			available=true
-			get_tree().set_meta("office_training",true)
-			get_tree().set_meta("office_offline_fallback",true)
-			$"../UI/Retry".hide()
-			update_markers()
+
 	else:
 		available=true
 		update_markers()
 
 func _input(event: InputEvent) -> void:
+	if office.tutorial_blocked():return
 	if $"../UI/Profile".visible:return
 	if $"../UI/Menu".visible:return
 	if event.device == InputEvent.DEVICE_ID_EMULATION:return
@@ -75,7 +74,7 @@ func _input(event: InputEvent) -> void:
 	else:advance()
 
 func blocked() -> bool:
-	return not available or busy or not lines.is_empty() or not pending.is_empty() or $"../UI/Achievements".visible or $"../UI/Menu".visible or $"../UI/Profile".visible
+	return office.tutorial_blocked() or not available or busy or not lines.is_empty() or not pending.is_empty() or $"../UI/Achievements".visible or $"../UI/Menu".visible or $"../UI/Profile".visible
 
 func refresh() -> void:
 	busy = true
@@ -113,7 +112,7 @@ func update_markers() -> void:
 		npcs[id].set_interaction(remote_interactions.get(id,{}).get("marker", "") if online else event.get("marker", ""))
 		if active_shift:npcs[id].set_interaction("")
 	$"../UI/MoneyPaper/Money".text="%s ₽" % state.money
-	$"../UI/Status".text = ("Тренировка" if not online else "") + (" · Есть незавершённая смена — вернись на работу" if active_shift else "")
+	$"../UI/Status".text = ("Тренировка" if not online else "")
 
 func hit(point: Vector2) -> Sprite2D:
 	for id in npcs:
@@ -132,6 +131,7 @@ func interact(npc: Sprite2D) -> void:
 	if online:
 		if remote_interactions.get(npc.character_id,{}).get("event_id", "").is_empty():return
 	elif event.is_empty():return
+	current_event_id = str(remote_interactions.get(npc.character_id,{}).get("event_id","")) if online else str(event.id)
 	current_npc = npc
 	var player: Sprite2D = npc.get_parent().get_node("player")
 	saved_player=player
@@ -147,6 +147,7 @@ func interact(npc: Sprite2D) -> void:
 			if not OfficeCatalog.matches(requirement.condition,state):
 				start_lines(event.failure_replies.get(requirement.reason,event.failure_replies.get("default",[])))
 				local_event = {}
+				current_event_id = ""
 				denied = true
 				break
 		if not denied:
@@ -177,11 +178,11 @@ func send(operation: String, data: Dictionary) -> void:
 	var result: Dictionary = await api.call_api(HTTPClient.METHOD_POST,"/me/office/"+str(pending.operation),pending.data)
 	busy = false
 	if result.is_empty():
-		if api.status_code == 409:
+		if api.status_code == 409 and api.error_code not in ["request_conflict","request_id_conflict"]:
 			pending={}
 			close()
 			await refresh()
-			$"../UI/Status".text="Условия изменились. Начни разговор заново."
+			$"../UI/Status".text="Покупка отклонена: задание недоступно." if api.error_code=="quest_unavailable" else "Условия изменились. Начни разговор заново."
 			return
 		$"../UI/Status".text=api.error_message
 		$"../UI/Retry".show()
@@ -195,6 +196,8 @@ func send(operation: String, data: Dictionary) -> void:
 	elif op == "reset-achievements":
 		close()
 		await show_achievements(true)
+	elif op == "finish":
+		finish_event()
 	else:close()
 
 func retry() -> void:
@@ -270,7 +273,13 @@ func advance() -> void:
 	if online and not dialogue_id.is_empty():await send("finish",{"dialogue_id":dialogue_id})
 	else:
 		if not local_event.is_empty():local_effects(local_event)
-		close()
+		finish_event()
+
+func finish_event() -> void:
+	var completed_id := current_event_id
+	close()
+	if not completed_id.is_empty() and completed_id in state.events:
+		event_completed.emit(completed_id)
 
 func close() -> void:
 	if busy or not pending.is_empty():return
@@ -280,6 +289,7 @@ func close() -> void:
 	saved_player=null
 	lines=[]
 	dialogue_id=""
+	current_event_id=""
 	local_event={}
 	bubble.stop()
 	bubble.hide()
@@ -307,7 +317,7 @@ func reset_achievements() -> void:
 	if busy:return
 	$NoticeTimer.stop()
 	$"../UI/AchievementNotice".hide()
-	if online:await send("reset-achievements",{})
+	if online:return
 	else:
 		state.achievements=[]
 		update_markers()
@@ -315,7 +325,7 @@ func reset_achievements() -> void:
 
 func reset_from_profile() -> void:
 	if busy:return
-	if online:await send("reset-achievements",{})
+	if online:return
 	else:
 		state.achievements=[]
 		update_markers()

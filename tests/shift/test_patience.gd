@@ -23,7 +23,7 @@ func next_customer(model: CounterShiftSession) -> void:
 	arrive(model)
 
 func make_game() -> Control:
-	var scene = load("res://scenes/shift/shift.tscn").instantiate()
+	var scene = load("res://tests/shift/shift_fixture.gd").create()
 	scene.return_to_office = false
 	scene.progress_path = ""
 	scene.auto_start = true
@@ -266,7 +266,7 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 	# Controller-level save round-trip across complete scene instances.
-	game = load("res://scenes/shift/shift.tscn").instantiate()
+	game = load("res://tests/shift/shift_fixture.gd").create()
 	game.progress_path = path
 	game.auto_start = true
 	game.shuffle_customers = false
@@ -279,7 +279,7 @@ func _run() -> void:
 	check(not FileAccess.file_exists(path), "Training never persists unverified rate")
 	game.queue_free()
 	await process_frame
-	game = load("res://scenes/shift/shift.tscn").instantiate()
+	game = load("res://tests/shift/shift_fixture.gd").create()
 	game.progress_path = path
 	root.add_child(game)
 	await process_frame

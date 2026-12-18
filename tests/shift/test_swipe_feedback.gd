@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
 	root.get_node("PlayerData").token = ""
-	var game = load("res://scenes/shift/shift.tscn").instantiate()
+	var game = load("res://tests/shift/shift_fixture.gd").create()
 	game.pause_when_unfocused = false
 	root.add_child(game)
 	await process_frame

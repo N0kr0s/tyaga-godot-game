@@ -9,7 +9,7 @@ func run():
 	if OS.get_environment("TYAGA_TEST_API").is_empty():
 		print("ONLINE TEST SKIPPED: set TYAGA_TEST_API to isolated fixture server");quit();return
 	root.get_node("PlayerData").token="stage-test"
-	game=load("res://scenes/shift/shift.tscn").instantiate()
+	game=load("res://tests/shift/shift_fixture.gd").create()
 	game.pause_when_unfocused=false
 	game.get_node("GameAPI").base_url=OS.get_environment("TYAGA_TEST_API")
 	game.get_node("GameAPI").persist_cache=false

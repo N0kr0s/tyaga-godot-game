@@ -3,7 +3,7 @@ func _initialize():call_deferred("run")
 func run():
 	root.get_node("PlayerData").token="test-token-no-network"
 	set_meta("office_training",true)
-	var office=load("res://scenes/office/main.tscn").instantiate()
+	var office=load("res://tests/office/office_fixture.gd").create()
 	root.add_child(office)
 	current_scene=office
 	await create_timer(0.5).timeout

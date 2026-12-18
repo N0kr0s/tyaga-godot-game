@@ -4,7 +4,7 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
-	var scene = load("res://scenes/office/main.tscn").instantiate()
+	var scene = load("res://tests/office/office_fixture.gd").create()
 	root.add_child(scene)
 	await process_frame
 	var composition = scene.get_node("Composition")

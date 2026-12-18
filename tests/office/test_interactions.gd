@@ -3,7 +3,7 @@ func _initialize() -> void:call_deferred("run")
 func run() -> void:
 	root.get_node("PlayerData").token=""
 	set_meta("office_training",true)
-	var scene=load("res://scenes/office/main.tscn").instantiate()
+	var scene=load("res://tests/office/office_fixture.gd").create()
 	root.add_child(scene)
 	await process_frame
 	var controller=scene.get_node("Interactions")
@@ -39,7 +39,7 @@ func run() -> void:
 	assert(npc.get_node("Marker/Price").text=="350 ₽")
 	controller.state.money=349
 	controller.interact(npc)
-	assert(controller.lines[0].text.contains("не хватает"))
+	assert(controller.lines==controller.catalog.choose("coffee_clerk",controller.state).failure_replies.money,"Insufficient funds use the configured refusal dialogue")
 	while not controller.lines.is_empty():controller.advance()
 	assert(controller.state.money==349 and controller.state.completed.is_empty())
 	controller.state.money=350

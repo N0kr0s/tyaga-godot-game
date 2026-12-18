@@ -1,7 +1,7 @@
 extends SceneTree
 func _initialize():call_deferred("run")
 func make_game(unavailable: bool):
-	var game=load("res://scenes/shift/shift.tscn").instantiate()
+	var game=load("res://tests/shift/shift_fixture.gd").create()
 	game.pause_when_unfocused=false
 	game.progress_path=""
 	var api=game.get_node("GameAPI")
@@ -39,5 +39,16 @@ func run():
 	assert(not game.get_node("UI/Shell/Start").visible,"Entering from office starts without a choice screen")
 	game.queue_free()
 	await process_frame
+	game=make_game(false)
+	game.get_node("GameAPI").begin_error=true
+	await game._begin_from_start()
+	assert(not game.online_started and game.online and not game.offline_fallback)
+	assert(game.get_node("UI/Shell/Start/RecoveryActions").visible,"Failure offers retry and office instead of a dead end")
+	assert(game.get_node("UI/Shell/Start/Subtitle").text!="Not Found")
+	game.get_node("GameAPI").begin_error=false
+	game.get_node("UI/Shell/Start/RecoveryActions/Retry").pressed.emit()
+	await process_frame
+	assert(game.online_started and not game.get_node("UI/Shell/Start").visible,"Retry starts the restored shift")
+	game.queue_free();await process_frame
 	print("SHIFT STARTUP PASS")
 	quit()

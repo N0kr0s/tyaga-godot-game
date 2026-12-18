@@ -5,7 +5,7 @@ func run():
 	if url.is_empty():print("OFFICE ONLINE SKIPPED (TYAGA_TEST_API)");quit();return
 	root.get_node("PlayerData").token="stage-test"
 	set_meta("office_training",false)
-	var game=load("res://scenes/office/main.tscn").instantiate()
+	var game=load("res://tests/office/office_fixture.gd").create()
 	game.get_node("Interactions/API").base_url=url
 	root.add_child(game)
 	var controller=game.get_node("Interactions")

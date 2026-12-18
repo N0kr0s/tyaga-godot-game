@@ -4,7 +4,9 @@ func run():
 	var player_data=root.get_node("PlayerData")
 	set_meta("office_training",true)
 	player_data.token=""
-	change_scene_to_file("res://scenes/office/main.tscn")
+	var initial_office=load("res://tests/office/office_fixture.gd").create()
+	root.add_child(initial_office)
+	current_scene=initial_office
 	await create_timer(0.5).timeout
 	var office=current_scene
 	var anchors: Dictionary=office.player_anchors.duplicate(true)
